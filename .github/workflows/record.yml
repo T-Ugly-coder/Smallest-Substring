@@ -1,0 +1,78 @@
+name: record
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+# One run at a time. A run that fires while another is going waits for it.
+concurrency:
+  group: recorder
+  cancel-in-progress: false
+
+env:
+  END_DATE: "2027-01-01T18:00:00Z"   # stop recording 14 days after 2026-12-18
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Stop after end date
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(date -u +%s)" -ge "$(date -u -d "$END_DATE" +%s)" ]; then
+            echo "Past $END_DATE, disabling this workflow."
+            gh workflow disable record.yml --repo "$GITHUB_REPOSITORY" || true
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Only the code and the small state file are checked out, never the data,
+      # so the job stays fast as the data grows.
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.go == 'true'
+        with:
+          ref: ${{ github.ref_name }}   # latest commit, not the one the run was queued at
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            .github
+            state
+
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.go == 'true'
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        if: steps.gate.outputs.go == 'true'
+        run: pip install --quiet websockets==15.0.1
+
+      - name: Record (about 5 minutes)
+        if: steps.gate.outputs.go == 'true'
+        run: python recorder.py --seconds 285 --out "$RUNNER_TEMP/out" --state state/wallets.json
+
+      - name: Commit data
+        if: always() && steps.gate.outputs.go == 'true'
+        run: |
+          [ -d "$RUNNER_TEMP/out/data" ] || { echo "no data written"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git fetch -q --depth=1 --filter=blob:none origin "$GITHUB_REF_NAME"
+            git reset -q --hard FETCH_HEAD
+            cp -r "$RUNNER_TEMP/out/." .
+            git add --sparse data state
+            git commit -q -m "data $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "nothing to commit"; exit 0; }
+            if git push -q origin "HEAD:$GITHUB_REF_NAME"; then echo "pushed"; exit 0; fi
+            sleep $((RANDOM % 10 + 5))
+          done
+          echo "push failed 5 times"; exit 1
