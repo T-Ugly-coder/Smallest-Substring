@@ -34,6 +34,7 @@ jobs:
           else
             echo "go=true" >> "$GITHUB_OUTPUT"
           fi
+          echo "started=$(date -u +%s)" >> "$GITHUB_OUTPUT"
 
       # Only the code and the small state file are checked out, never the data,
       # so the job stays fast as the data grows.
@@ -76,3 +77,18 @@ jobs:
             sleep $((RANDOM % 10 + 5))
           done
           echo "push failed 5 times"; exit 1
+
+      # GitHub's cron often doesn't fire, so each run starts the next one.
+      # The concurrency group keeps it to one running and one waiting, the cron
+      # stays as a backup, and the gate above stops the chain after END_DATE.
+      # A run that ended in under 200 s (something broke early) does not chain,
+      # so a fault can't turn into a fast loop of failing runs.
+      - name: Start next run
+        if: always() && steps.gate.outputs.go == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          elapsed=$(( $(date -u +%s) - ${{ steps.gate.outputs.started }} ))
+          if [ "$elapsed" -lt 200 ]; then echo "run lasted ${elapsed}s, not chaining"; exit 0; fi
+          gh workflow run record.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
+          echo "next run requested"
