@@ -162,12 +162,22 @@ class Bucket:
         self.ts = time.monotonic()
         self.lock = asyncio.Lock()
 
-    async def take(self, w):
+    def refill(self):
+        n = time.monotonic()
+        self.tokens = min(self.cap, self.tokens + (n - self.ts) * self.rate)
+        self.ts = n
+
+    async def take(self, w, urgent=False):
+        """Waits until `w` can be spent. Urgent calls (the minute snapshots) go
+        straight through and leave the balance negative, so the wallet calls
+        queued behind them wait longer instead and the total stays in budget."""
+        if urgent:
+            self.refill()
+            self.tokens -= w
+            return
         async with self.lock:
             while True:
-                n = time.monotonic()
-                self.tokens = min(self.cap, self.tokens + (n - self.ts) * self.rate)
-                self.ts = n
+                self.refill()
                 if self.tokens >= w:
                     self.tokens -= w
                     return
@@ -178,15 +188,22 @@ HL_BUCKET = None
 LIGHT = {"l2Book", "clearinghouseState", "spotClearinghouseState", "orderStatus"}
 
 
-async def hl(body, timeout=20):
+async def hl(body, timeout=20, urgent=False, tries=3):
     global HL_BUCKET
     if HL_BUCKET is None:
         HL_BUCKET = Bucket(HL_WEIGHT_PER_MIN)
-    await HL_BUCKET.take(2 if body.get("type") in LIGHT else 20)
-    r = await fetch(HL, body, timeout=timeout)
+    await HL_BUCKET.take(2 if body.get("type") in LIGHT else 20, urgent)
+    r = await fetch(HL, body, timeout=timeout, tries=tries)
     if isinstance(r, list) and len(r) >= 20:  # list responses cost extra per item
-        await HL_BUCKET.take(min(len(r) // 20, 200))
+        await HL_BUCKET.take(min(len(r) // 20, 200), urgent)
     return r
+
+
+async def stamped(coro):
+    """(receive time in ms, result): `t` in the files is when the request was
+    sent, `recv` is when the answer was in hand and could be acted on."""
+    r = await coro
+    return now_ms(), r
 
 
 # ---------------------------------------------------------------- OKX REST
@@ -216,15 +233,16 @@ async def okx_minute(sink, minute_ts):
         "index_candles_1m": "/api/v5/market/index-candles?instId=BTC-USDT&bar=1m&limit=3",
     }
     names = list(jobs)
-    res = await asyncio.gather(*(okx(jobs[n]) for n in names), return_exceptions=True)
+    res = await asyncio.gather(*(stamped(okx(jobs[n], tries=2)) for n in names), return_exceptions=True)
     for n, r in zip(names, res):
         if isinstance(r, Exception):
             err(f"okx/{n}", r)
             continue
+        recv, r = r
         if n.startswith("book_"):
-            sink.rec("okx", "orderbook", {"t": t, "minute": minute_ts, "inst": SWAP if n == "book_swap" else SPOT, **okx_book(r)})
+            sink.rec("okx", "orderbook", {"t": t, "recv": recv, "minute": minute_ts, "inst": SWAP if n == "book_swap" else SPOT, **okx_book(r)})
         else:
-            sink.rec("okx", "market", {"t": t, "minute": minute_ts, "src": n, "data": r})
+            sink.rec("okx", "market", {"t": t, "recv": recv, "minute": minute_ts, "src": n, "data": r})
 
 
 async def okx_per_run(sink, state):
@@ -290,23 +308,25 @@ async def hl_minute(sink, minute_ts):
              "sig3": {"type": "l2Book", "coin": "BTC", "nSigFigs": 3},
              "sig2": {"type": "l2Book", "coin": "BTC", "nSigFigs": 2}}
     names = list(books)
-    res = await asyncio.gather(*(hl(books[n]) for n in names), return_exceptions=True)
+    res = await asyncio.gather(*(stamped(hl(books[n], urgent=True, tries=2)) for n in names), return_exceptions=True)
     for n, r in zip(names, res):
         if isinstance(r, Exception):
             err(f"hl/l2Book/{n}", r)
         else:
-            sink.rec("hyperliquid", "orderbook", {"t": t, "minute": minute_ts, "agg": n, **hl_book(r)})
+            recv, r = r
+            sink.rec("hyperliquid", "orderbook", {"t": t, "recv": recv, "minute": minute_ts, "agg": n, **hl_book(r)})
     try:
-        meta, ctxs = await hl({"type": "metaAndAssetCtxs"})
+        recv, (meta, ctxs) = await stamped(hl({"type": "metaAndAssetCtxs"}, urgent=True, tries=2))
         names = [u["name"] for u in meta["universe"]]
         btc = ctxs[names.index("BTC")]
-        sink.rec("hyperliquid", "market", {"t": t, "minute": minute_ts, "src": "btc_asset_ctx", "data": btc})
+        sink.rec("hyperliquid", "market", {"t": t, "recv": recv, "minute": minute_ts, "src": "btc_asset_ctx", "data": btc})
     except Exception as e:
         err("hl/metaAndAssetCtxs", e)
     try:
-        c = await hl({"type": "candleSnapshot", "req": {"coin": "BTC", "interval": "1m",
-                                                         "startTime": t - 180_000, "endTime": t}})
-        sink.rec("hyperliquid", "market", {"t": t, "minute": minute_ts, "src": "candles_1m", "data": c})
+        recv, c = await stamped(hl({"type": "candleSnapshot", "req": {"coin": "BTC", "interval": "1m",
+                                                                       "startTime": t - 180_000, "endTime": t}},
+                                   urgent=True, tries=2))
+        sink.rec("hyperliquid", "market", {"t": t, "recv": recv, "minute": minute_ts, "src": "candles_1m", "data": c})
     except Exception as e:
         err("hl/candles_1m", e)
 
@@ -375,8 +395,30 @@ async def okx_ws(sink, stop):
             await asyncio.sleep(2)
 
 
-async def hl_ws(sink, stop, big_traders, since_ms):
-    seen = set()
+HL_CATCHUP_MS = 10 * 60_000
+
+
+def hl_resume(state, start_ms):
+    """(since_ms, seen): where the trade stream should pick up. Hyperliquid opens
+    each connection with its last ~30 trades, which reach back into the hole
+    since the previous run, so keep everything after the last trade on file."""
+    last = state.get("hl_last_trade") or {}
+    if last.get("time", 0) >= start_ms - HL_CATCHUP_MS:
+        return last["time"], set(last.get("tids", []))
+    return start_ms, set()
+
+
+def hl_mark(state, time_ms, tid):
+    """Remember the newest trade on file, with every trade id at that time."""
+    last = state.get("hl_last_trade") or {"time": 0, "tids": []}
+    if time_ms > last["time"]:
+        state["hl_last_trade"] = {"time": time_ms, "tids": [tid]}
+    elif time_ms == last["time"]:
+        last["tids"].append(tid)
+
+
+async def hl_ws(sink, stop, big_traders, state, start_ms):
+    since_ms, seen = hl_resume(state, start_ms)
     while not stop.is_set():
         try:
             async with websockets.connect(HL_WS, ping_interval=20, max_size=2**23) as ws:
@@ -393,10 +435,11 @@ async def hl_ws(sink, stop, big_traders, since_ms):
                     r = now_ms()
                     for x in m.get("data", []):
                         # each (re)connect starts with a snapshot of recent trades:
-                        # drop anything from before this run and anything already seen
+                        # drop anything already on file or already seen
                         if x["time"] < since_ms or x["tid"] in seen:
                             continue
                         seen.add(x["tid"])
+                        hl_mark(state, x["time"], x["tid"])
                         users = x.get("users") or ["", ""]
                         # users = [buyer, seller] per Hyperliquid docs
                         sink.row("hyperliquid", "trades", TRADE_HDR_HL,
@@ -427,31 +470,56 @@ def is_system_address(a):
     return body.count("0") >= 30 or len(set(body)) == 1
 
 
+def active_in(state, source):
+    return [(k, w) for k, w in state.get("wallets", {}).items() if w["source"] == source and w.get("active", True)]
+
+
+def eviction_order(source, group):
+    """Which wallets of a full group go first: for `transfer`, only those that
+    have gone empty, oldest first; for `big_trade`, the oldest. `leaderboard`
+    is managed hourly and `vault` never evicts."""
+    if source == "transfer":
+        group = [x for x in group if (x[1].get("last_account_value") or 0) < 1000]
+    elif source != "big_trade":
+        return []
+    return sorted(group, key=lambda x: x[1]["first_seen"])
+
+
 def wallet_add(state, addr, source, hop, parent=None, note=None):
+    """Start (or resume) tracking a wallet, never going over the group's cap.
+    Returns True only for a wallet that was not known before."""
     addr = addr.lower()
     W = state.setdefault("wallets", {})
-    if addr in W or is_system_address(addr):
-        if addr in W and W[addr]["source"] == source and not W[addr].get("active", True) and source != "leaderboard":
-            W[addr]["active"] = True
-            W[addr]["first_seen"] = now_ms()
+    old = W.get(addr)
+    if is_system_address(addr) or (old and old.get("active", True)):
         return False
-    act = [(k, w) for k, w in W.items() if w["source"] == source and w.get("active", True)]
+    act = active_in(state, source)
     if len(act) >= CAPS.get(source, 0):
-        # make room: retire the oldest wallet of this group that has gone empty
-        # (transfer) or the oldest one (big_trade); leaderboard is managed hourly
-        if source == "transfer":
-            empty = [x for x in act if (x[1].get("last_account_value") or 0) < 1000]
-            if not empty:
-                return False
-            victim = min(empty, key=lambda x: x[1]["first_seen"])
-        elif source == "big_trade":
-            victim = min(act, key=lambda x: x[1]["first_seen"])
-        else:
+        out = eviction_order(source, act)
+        if not out:
             return False
-        victim[1]["active"] = False
+        out[0][1]["active"] = False
+    if old:  # paused earlier: resume it under the reason it is wanted for now
+        if old["source"] != source:
+            old.update(source=source, hop=hop, parent=parent, note=note)
+        old.update(active=True, first_seen=now_ms())
+        return False
     W[addr] = {"source": source, "hop": hop, "parent": parent, "note": note,
                "first_seen": now_ms(), "active": True}
     return True
+
+
+def enforce_caps(state):
+    """Pause whatever is over a group's cap: empty wallets first, then those
+    with the smallest accounts. Nothing is deleted, so cursors are kept."""
+    for source in ("transfer", "big_trade"):
+        act = active_in(state, source)
+        extra = len(act) - CAPS[source]
+        if extra > 0:
+            act.sort(key=lambda x: x[1].get("last_account_value") or 0)
+            for _, w in act[:extra]:
+                w["active"] = False
+            log(f"paused {extra} {source} wallets over the cap of {CAPS[source]}")
 
 
 def pick_leaderboard(rows):
@@ -500,10 +568,10 @@ async def leaderboard(sink, state):
         if w["source"] == "leaderboard":
             w["active"] = a in topset
     for i, a in enumerate(top):
-        if a in W:
+        if a in W and W[a].get("active", True):
             if W[a]["source"] == "leaderboard":
                 W[a]["note"] = f"rank {i + 1} by 30d pnl"
-        else:
+        else:  # new, or paused under another reason (e.g. a big trade a day ago)
             wallet_add(state, a, "leaderboard", 0, note=f"rank {i + 1} by 30d pnl")
 
 
@@ -586,6 +654,7 @@ async def wallets(sink, state, deadline):
     W = state.setdefault("wallets", {})
     wallet_add(state, HLP_VAULT, "vault", 0, note="HLP parent vault")
     await hlp_children(state)
+    enforce_caps(state)
     lb = asyncio.create_task(guarded("leaderboard", leaderboard(sink, state)))
     t0 = now_ms()
 
@@ -611,11 +680,12 @@ async def wallets(sink, state, deadline):
     active = sorted(a for a, w in W.items() if w.get("active", True))
     cur = state.get("rotation", 0) % max(len(active), 1)
     batch = [active[(cur + i) % len(active)] for i in range(min(FILLS_LEDGER_PER_RUN, len(active)))] if active else []
-    state["rotation"] = (cur + len(batch)) % max(len(active), 1)
-    for a in batch:
+    for i, a in enumerate(batch):
         if time.time() > deadline:
             err("wallets", RuntimeError("rotation cut off at deadline"))
             break
+        # moved on one wallet at a time, so a cut-off wallet is first next run
+        state["rotation"] = (cur + i + 1) % len(active)
         w = W[a]
         try:
             fills = await paged(w, "fills", lambda st: {"type": "userFillsByTime", "user": a, "startTime": st,
@@ -703,19 +773,21 @@ async def main():
     stop = asyncio.Event()
     big_traders = {}
 
-    streams = [asyncio.create_task(okx_ws(sink, stop)), asyncio.create_task(hl_ws(sink, stop, big_traders, int(start.timestamp() * 1000)))]
+    streams = [asyncio.create_task(okx_ws(sink, stop)), asyncio.create_task(hl_ws(sink, stop, big_traders, state, int(start.timestamp() * 1000)))]
     once = [asyncio.create_task(guarded("okx_per_run", okx_per_run(sink, state))),
             asyncio.create_task(guarded("hl_per_run", hl_per_run(sink)))]
     if not args.no_wallets:
         once.append(asyncio.create_task(guarded("wallets", wallets(sink, state, deadline - 10))))
 
     # one snapshot now, then one at the top of every minute until the deadline
+    # (each runs as its own task, so a slow answer can't make the next one late)
     minutes = 0
     nxt = time.time()
     while nxt < deadline:
         await asyncio.sleep(max(0, nxt - time.time()))
         m = int(time.time() // 60 * 60_000)
-        await asyncio.gather(guarded("okx_minute", okx_minute(sink, m)), guarded("hl_minute", hl_minute(sink, m)))
+        once += [asyncio.create_task(guarded("okx_minute", okx_minute(sink, m))),
+                 asyncio.create_task(guarded("hl_minute", hl_minute(sink, m)))]
         minutes += 1
         nxt = (time.time() // 60 + 1) * 60 + 1
 
@@ -726,7 +798,7 @@ async def main():
     done, pending = await asyncio.wait(once, timeout=30)
     for t in pending:
         t.cancel()
-        err("timeout", RuntimeError("per-run task cut off at deadline"))
+        err("timeout", RuntimeError("task still running 30 s after the deadline, cut off"))
     await asyncio.gather(*streams, *pending, return_exceptions=True)
 
     add_big_traders(state, big_traders)
