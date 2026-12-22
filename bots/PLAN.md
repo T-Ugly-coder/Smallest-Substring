@@ -9,8 +9,8 @@ Checked from GitHub's own servers on 22 Dec 2026.
 
 | What | Source | Works from GitHub? |
 |---|---|---|
-| Indian share prices, volume, delivery % | NSE's official end-of-day file | Yes, 2020 to yesterday |
-| Nifty 50 level | NSE's official index file | Yes |
+| Indian share prices, volume, delivery % | NSE's official end-of-day file | Yes, 2017 to yesterday (delivery % from Oct 2019) |
+| Nifty 50 | NIFTYBEES, the oldest Nifty 50 fund, in the same NSE file | Yes |
 | Bitcoin price and volume | OKX | Yes |
 | Indian market news | Economic Times, Mint, BusinessLine, Business Standard feeds | Yes |
 | Bitcoin news | Cointelegraph, Decrypt, Bitcoin Magazine feeds | Yes |
@@ -34,7 +34,7 @@ It looks at the 200 most traded NSE shares, chosen again every month from what w
 past tests can't cheat by knowing which companies did well later.
 
 A pick made at about 6:50 AM India time is filled at that day's 9:15 AM opening price. A Bitcoin pick is filled
-at the next full hour. The bots never use a price that wasn't known when the pick was made.
+at 8:30 AM India time. The bots never use a price that wasn't known when the pick was made.
 
 ## 3. How it learns
 
@@ -42,8 +42,9 @@ It changes its own numbers. It never rewrites its own code.
 
 1. **Votes move weekly.** Each bot runs a small paper book of its own. Bots whose book did better lately, after costs, get more say.
 2. **Models retrain every four weeks** on the last three years.
-3. **A new model must win its place.** It is trained without the latest three months, then both old and new are
-   graded on those three months. The new one takes over only if it does better.
+3. **A new model must win its place.** It is trained without the latest year, then both old and new are
+   graded on that year. The new one takes over only if it is better by two standard errors.
+   *(Changed after the first test. The plan first said three months and any better score, and that made results worse. See RESULTS.md.)*
 4. **Limits, so it doesn't chase noise.** No bot goes under 10% or over 70% of the vote, and a vote moves at most
    5 points a week. Models start from a common-sense setting and need evidence to move away from it.
 5. **The Indian news bot starts with a small 10% vote**, because old headlines aren't available to test it on. It keeps that
@@ -61,7 +62,7 @@ Every change of vote or model goes in a log with the reason.
 These rules are fixed before that test. Anything changed after seeing results is listed in the results file.
 
 **Then live on paper.** The same comparisons run every day. The page says "too early to tell" until there are at least
-6 months *and* 100 closed trades in shares. After that it counts as working only if it beats simply holding, after costs,
+6 months *and* 100 closed trades in shares. For Bitcoin, which trades rarely, it is 12 months. After that it counts as working only if it beats simply holding, after costs,
 by more than luck would explain (95% range above zero). Until then no result is a reason to use real money.
 
 **Costs counted:** for shares, brokerage, STT, stamp duty, exchange fees, GST, the depository fee and slippage.

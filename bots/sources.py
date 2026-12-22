@@ -16,7 +16,7 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import pandas as pd
 
-CACHE = os.environ.get("BOTS_CACHE", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".bots_cache"))
+CACHE = os.environ.get("BOTS_CACHE", os.path.join(os.path.dirname(os.path.abspath(__file__)), ".cache"))
 NSE = "https://nsearchives.nseindia.com/"
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 START = dt.date(2017, 1, 2)

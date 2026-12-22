@@ -115,6 +115,8 @@ class Book:
     def decide(self, day, score):
         """After the close: `score` holds today's pickable names. Writes the orders for the next open."""
         self.picked, self.buys = day, []
+        # Ties are common, because scores are built from ranks. Rounding makes every machine break them the same way.
+        score = {k: round(float(v), 9) for k, v in score.items()}
         if self.r.kind == "level":
             for sym, v in score.items():
                 if sym in self.pos and v < self.r.leave:

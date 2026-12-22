@@ -254,3 +254,128 @@ def test_a_holiday_file_with_the_day_before_inside_is_refused():
           b"RELIANCE, EQ, 28-Mar-2024, 2679.60, 2687.00, 2688.70, 2644.00, 2656.30, 2655.70, 2659.80, 9298748, 247328.26, 388238, 5955260, 64.04\n"
     with pytest.raises(sources.Missing):
         sources.parse_nse(raw, dt.date(2024, 3, 29))
+
+
+# --- the live run
+
+from bots import news, page, paper  # noqa: E402
+
+
+def live(tmp_path, runs, p=None, full=None):
+    """Calls the live step as the daily job would. `runs` = (sessions known, time of the run)."""
+    p, state = p or fake_panel(), {}
+    for t, now in runs:
+        m = team.shares_market(cut(p, t))
+        paper.step(m, team.run(m), state, now, str(tmp_path))
+        state = __import__("json").loads(__import__("json").dumps(state, default=float))
+    return state["shares"], paper.read("trades.csv", str(tmp_path)), paper.read("daily.csv", str(tmp_path))
+
+
+def morning(p, t, hour=1, minute=17):
+    """The morning on which the first `t` sessions are known: the day of session t."""
+    return dt.datetime.combine(p.dates[t].date(), dt.time(hour, minute), dt.timezone.utc)
+
+
+def test_live_run_matches_the_test_on_past_prices(tmp_path):
+    p = fake_panel()
+    a, b = 500, 570
+    s, trades, daily = live(tmp_path, [(t, morning(p, t)) for t in range(a, b + 1)])
+    m = team.shares_market(cut(p, b))
+    value, past, *_ = replay(m, team.run(m, extras=False).score["team"], SHARES, a - 1)
+    assert float(daily[daily.book == "team"].value.iloc[-1]) == pytest.approx(value[-1], abs=0.01)
+    assert (trades.book == "team").sum() == len(past) > 5
+
+
+def test_a_late_run_gets_no_price_from_before_it(tmp_path):
+    p = fake_panel()
+    late = morning(p, 500, 6)                             # 11:30 AM in India, after the open
+    s, trades, daily = live(tmp_path, [(500, late), (501, morning(p, 501))])
+    assert not s["books"]["team"]["pos"] and s["books"]["team"]["buys"]     # that open was missed, new orders wait
+    s, *_ = live(tmp_path / "x" if (tmp_path / "x").mkdir() is None else 0, [(500, morning(p, 500)), (501, morning(p, 501))])
+    assert s["books"]["team"]["pos"]
+
+
+def test_orders_are_not_rewritten_after_an_open_whose_prices_are_missing(tmp_path):
+    p = fake_panel()
+    s, *_ = live(tmp_path, [(500, morning(p, 500)), (500, morning(p, 501))])
+    assert s["made_at"].startswith(str(p.dates[500].date()))
+
+
+def test_a_split_does_not_change_what_a_position_is_worth(tmp_path):
+    p = fake_panel()
+    m = team.shares_market(cut(p, 501))
+    state = {}
+    paper.step(team.shares_market(cut(p, 500)), team.run(team.shares_market(cut(p, 500))), state, morning(p, 500), str(tmp_path))
+    paper.step(m, team.run(m), state, morning(p, 501), str(tmp_path))
+    pos = state["shares"]["books"]["team"]["pos"][0]
+    j = list(p.symbols).index(pos["symbol"])
+    q = cut(p, 502)
+    before = pos["qty"] * p.close[501, j]
+    for x in (q.open, q.high, q.low, q.close):
+        x[:, j] *= 0.5                                    # a 1:1 bonus: all earlier prices are halved
+    m = team.shares_market(q)
+    paper.step(m, team.run(m), state, morning(p, 502), str(tmp_path))
+    k = [x for x in state["shares"]["books"]["team"]["pos"] if x["symbol"] == pos["symbol"]]
+    assert k and k[0]["qty"] == pytest.approx(2 * pos["qty"]) and k[0]["qty"] * k[0]["last"] == pytest.approx(before)
+
+
+def test_weekend_orders_wait_for_monday():
+    fri = dt.datetime(2026, 12, 18, 1, 17, tzinfo=dt.timezone.utc)
+    assert paper.next_open("shares", fri).date() == dt.date(2026, 12, 18)
+    assert paper.next_open("shares", fri + dt.timedelta(days=1)).date() == dt.date(2026, 12, 21)
+    assert paper.next_open("bitcoin", fri).hour == 3
+
+
+# --- news
+
+@pytest.mark.parametrize("title,sign", [
+    ("Suzlon wins 500 MW order from NTPC", 1), ("Yes Bank Q3 profit falls 20%", -1), ("Vodafone Idea narrows loss in Q3", 1),
+    ("HAL shares jump 7% to fresh high", 1), ("CBI raids offices in fraud case", -1), ("Sensex ends flat", 0),
+    ("Infosys denies fraud claims", 1), ("Profit booking drags Titan", -1)])
+def test_tone(title, sign):
+    assert np.sign(news.tone(title)) == sign
+
+
+def test_headlines_reach_the_right_company():
+    names = {"RELIANCE": "Reliance Industries Limited", "RPOWER": "Reliance Power Limited", "SUZLON": "Suzlon Energy Limited", "HDFCBANK": "HDFC Bank Limited",
+             "HDFCLIFE": "HDFC Life Insurance Company Limited", "M&M": "Mahindra & Mahindra Limited", "M&MFIN": "Mahindra & Mahindra Financial Services Limited",
+             "TATASTEEL": "Tata Steel Limited", "TATAPOWER": "Tata Power Company Limited"}
+    h = [{"title": t, "source": "x"} for t in ("Suzlon wins big order", "Reliance Power surges 10%", "Tata Steel profit falls", "HDFC Life misses estimates",
+                                               "Suzlon, Tata Steel, HDFC Bank, Tata Power among stocks that gained")]
+    s = news.score_shares(h, [{"symbol": "TATAPOWER", "title": "Award of order: Tata Power has received an order"}], names, list(names))
+    assert s["SUZLON"][0] > 0 and s["SUZLON"][1] == 1 and s["RPOWER"][0] > 0 and s["TATASTEEL"][0] < 0 and s["HDFCLIFE"][0] < 0 and s["TATAPOWER"][0] > 0
+    assert "RELIANCE" not in s and "HDFCBANK" not in s
+
+
+def test_feeds_and_page_text_are_made_harmless():
+    raw = b'<rss><item><title><![CDATA[A &amp; B <b>wins</b> [x](http://evil.example) | <script>]]></title><pubDate>Mon, 21 Dec 2026 10:00:00 +0530</pubDate></item></rss>'
+    x = sources.parse_feed(raw, "s")
+    assert len(x) == 1 and str(x[0]["time"]) == "2026-12-21 04:30:00+00:00"
+    t = page.clean(x[0]["title"])
+    assert not set("|<>[]()") & set(t) and "http" not in t and "wins" in t
+
+
+def test_money():
+    assert page.money(200000) == "₹2,00,000" and page.money(12345678) == "₹1,23,45,678" and page.money(999) == "₹999"
+
+
+def test_the_page_says_too_early(tmp_path):
+    p = fake_panel()
+    home = tmp_path / "paper"
+    home.mkdir()
+    state = {}
+    log = pd.DataFrame({"date": [str(p.dates[499].date())], "symbol": ["S01"], "score": [0.8]})
+    for t in range(500, 506):
+        m = team.shares_market(cut(p, t), log)
+        r = team.run(m)
+        books, _ = paper.step(m, r, state, morning(p, t), str(home))
+        paper.learned(m, r, state, str(home))
+    d, h, tone = fake_btc()
+    b = team.btc_market(d, h, tone)
+    rb = team.run(b)
+    bb, _ = paper.step(b, rb, state, dt.datetime(2026, 12, 22, 1, tzinfo=dt.timezone.utc), str(home))
+    text = page.make(morning(p, 505), {"shares": m, "bitcoin": b}, {"shares": r, "bitcoin": rb}, {"shares": books, "bitcoin": bb}, state,
+                     [{"date": str(m.dates[-1].date()), "symbol": "S01", "score": 0.8, "title": "S01 wins"}], (0.1, 0.2), [{"title": "x", "source": "y"}], ["a problem"], str(home))
+    assert text.count("Too early to tell") == 2 and "a problem" in text and "Holding now" in text
+    assert "nan" not in text.lower().replace("finan", "")
+    assert r.votes[-1, r.bots.index("news")] == pytest.approx(0.10)

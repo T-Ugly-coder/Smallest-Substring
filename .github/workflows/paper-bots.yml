@@ -1,0 +1,77 @@
+name: paper-bots
+
+# Once a day: read prices and news, fill yesterday's paper orders, write today's picks.
+# Paper only. There is no broker, no key and no way to place an order in this code.
+on:
+  schedule:
+    - cron: "17 1 * * *"    # 6:47 AM in India, before the 9:15 open
+    - cron: "17 2 * * *"    # second try on another machine; does nothing if the first one worked
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "What to run"
+        type: choice
+        options: [daily, backtest]
+        default: daily
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper-bots
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # Only the code, never the recorder's data.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            bots
+            quant
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet -r bots/requirements.txt
+
+      # Past prices are kept between runs, so a normal day downloads one new file.
+      - uses: actions/cache/restore@v4
+        with:
+          path: bots/.cache
+          key: none
+          restore-keys: paper-bots-
+      - name: Run the bots
+        env:
+          WHAT: ${{ inputs.what || 'daily' }}
+        run: |
+          if [ "$WHAT" = backtest ]; then python -u -m bots backtest; else python -u -m bots; fi
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: bots/.cache
+          key: paper-bots-${{ github.run_id }}
+
+      # The recorder saves to the same branch every five minutes, so try again when it got there first.
+      - name: Save the results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir "$RUNNER_TEMP/keep"
+          cp -r bots/paper "$RUNNER_TEMP/keep/"
+          for f in TODAY.md RESULTS.md; do [ -f "bots/$f" ] && cp "bots/$f" "$RUNNER_TEMP/keep/"; done
+          for i in 1 2 3 4 5 6 7 8; do
+            git fetch -q --depth=1 --filter=blob:none origin "$GITHUB_REF_NAME"
+            git reset -q --hard FETCH_HEAD
+            cp -r "$RUNNER_TEMP/keep/." bots/
+            git add bots/paper bots/*.md
+            git commit -q -m "paper trades $(date -u +%Y-%m-%d)" || { echo "nothing new"; exit 0; }
+            if git push -q origin "HEAD:$GITHUB_REF_NAME"; then echo "saved"; exit 0; fi
+            sleep $((RANDOM % 10 + 5))
+          done
+          echo "could not save after 8 tries"; exit 1

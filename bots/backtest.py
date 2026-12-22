@@ -115,3 +115,74 @@ def numbers(m, r, since=None):
     return {"team": summary(r.value["team"][s:], k), "fixed": summary(r.value["fixed"][s:], k), "hold": summary(m.bench_close[s:], k), "edge": e, "learn": f,
             "trades": len(t), "wins": 100 * (res > 0).mean(), "win": res[res > 0].mean(), "loss": res[res <= 0].mean(), "days": np.median(days),
             "charges": sum(x["charges"] for x in t) / max(1e-9, sum(x["amount"] for x in t)) * 100, "from": m.dates[s], "to": m.dates[-1]}
+
+
+FIRST = """The first full run used an easier exam: a new model took over if it scored better on the last 60 days (90 for Bitcoin).
+That made the share team **worse**:
+
+| First run, shares, 2018 to 2026 | Per year | Worst fall |
+|---|---|---|
+| The team, learning | +8.6% | 52% |
+| Same bots, equal votes, never learning | +18.3% | 45% |
+| Only the models learn | +9.9% | 53% |
+| Only the votes move | +23.9% | 44% |
+| Holding a Nifty 50 fund | +11.5% | 36% |
+
+Models that kept retraining chased noise and cost about 9 points a year. So one rule was changed: a new model must now win a
+**one-year** exam by two standard errors. That is the only change to the rules made after seeing share results. It was chosen with hindsight,
+so the figures below flatter the team a little, and only new days on paper can settle it."""
+
+
+def _short(n, what):
+    e, team_, hold = n["edge"], n["team"], n["hold"]
+    sure = "more than luck would explain" if e[1] > 0 else "but luck could explain it" if e[0] > 0 else "so it did worse"
+    return (f"- **{what}:** the team made {team_['yearly']:+.1f}% a year after costs against {hold['yearly']:+.1f}% for holding, {sure} "
+            f"(lead {e[0]:+.1f} points a year, 95% range {e[1]:+.1f} to {e[2]:+.1f}). Its worst fall was {team_['worst']:.0f}% against {hold['worst']:.0f}%.")
+
+
+def _learn(n, what):
+    e = n["learn"]
+    word = "helped" if e[1] > 0 else "hurt" if e[2] < 0 else "made no difference we can be sure of"
+    return f"- **Did learning help with {what}?** It {word}: {e[0]:+.1f} points a year against never learning (95% range {e[1]:+.1f} to {e[2]:+.1f})."
+
+
+def report(shares, bitcoin, notes, tone, now):
+    out, num, res = [], {}, {}
+    for m in (shares, bitcoin):
+        res[m.name] = study(m)
+        num[m.name] = numbers(m, res[m.name])
+    s, b = num["shares"], num["bitcoin"]
+    no_news = team.run(team.Market(**{**{k: getattr(bitcoin, k) for k in ("name", "dates", "symbols", "open", "high", "low", "close", "member", "bench_open", "bench_close")},
+                                      "features": {k: v for k, v in bitcoin.features.items() if k != "news"}}), extras=False) if "news" in bitcoin.features else None
+    taxed, i = after_crypto_tax(res["bitcoin"].trades["team"], 1.0), res["bitcoin"].start + 1
+    held = bitcoin.bench_close[-1] / bitcoin.bench_close[i]
+    out += [f"# Test on past prices\n\nWritten by `python -m bots backtest` on {now:%d %b %Y}. Past prices only. Not a forecast and not advice.\n", "## In short\n",
+            _short(s, "Indian shares"), _short(b, "Bitcoin"), _learn(s, "shares"), _learn(b, "Bitcoin"),
+            "- **The Indian news bot is not in this test.** Nobody gives away an archive of old headlines per share, so it starts on trial with a 10% vote.",
+            "- **Not a reason to use real money yet.** The bots follow patterns that are famous because they worked in the past, so any test on the past flatters them.\n",
+            "## What was changed after seeing results\n", FIRST, "",
+            f"## Indian shares, {s['from']:%b %Y} to {s['to']:%b %Y}\n",
+            f"The 200 most traded NSE shares at each date, including those that later collapsed. {SHARES.slots} slots in a paper account of ₹2,00,000. "
+            f"A buy and a sale together cost about {s['charges']:.2f}% of the trade. No interest on idle cash, no income tax.\n", table(shares, res["shares"]), "",
+            "**Since 2022 only:**\n", table(shares, res["shares"], "2022-01-01"), "", "**Year by year** (* = part of a year):\n", by_year(shares, res["shares"]), "",
+            f"The team closed {s['trades']} trades, {s['wins']:.0f}% with a profit. The average winner made {s['win']:+.1f}%, the average loser {s['loss']:+.1f}%, and half were held under {s['days']:.0f} days.\n",
+            learning(shares, res["shares"]), "",
+            f"## Bitcoin, {b['from']:%b %Y} to {b['to']:%b %Y}\n",
+            f"Holds Bitcoin or cash, never short, no borrowing. A buy and a sale together cost {b['charges']:.2f}%, near what Indian exchanges charge.\n", table(bitcoin, res["bitcoin"]), "",
+            "**Since 2022 only:**\n", table(bitcoin, res["bitcoin"], "2022-01-01"), "", "**Year by year** (* = part of a year):\n", by_year(bitcoin, res["bitcoin"]), "",
+            f"The team closed {b['trades']} trades, {b['wins']:.0f}% with a profit. The average winner made {b['win']:+.1f}%, the average loser {b['loss']:+.1f}%.\n",
+            learning(bitcoin, res["bitcoin"])]
+    if no_news is not None:
+        v = summary(no_news.value["team"][i:], 365)
+        out.append(f"- **Without the news bot** the team would have made {v['yearly']:+.1f}% a year with a worst fall of {v['worst']:.0f}%.")
+    out += [f"- **Tax in India changes the picture.** Every Bitcoin gain is taxed at 30% plus 4% cess and losses can't be set against it. After that, ₹1 traded by the team became "
+            f"₹{taxed:.1f}, against ₹{(held - 0.312 * max(0, held - 1)):.1f} for holding and selling once at the end.\n",
+            "## Limits of this test\n",
+            "- Orders fill at the official opening price plus 0.10% for shares and 0.05% for Bitcoin. A share locked at its daily limit can't be bought, or sold if it is falling.",
+            "- Dividends are missing for shares the team held, while the index fund's price includes them. That counts against the team by about 1 point a year.",
+            "- Profit tax on shares (20% on gains within a year) is not counted. Active trading pays it far more often than holding does.",
+            "- Shares count from the day they have a year of history, so new listings are missing at first.",
+            f"- Bitcoin news tone comes from GDELT ({len(tone):,} days). On some days it rests on few articles, so the bot uses medians.",
+            f"- {len(notes)} price gaps had no announcement behind them. Each was treated as a split only if it had the size of one.\n",
+            "<details><summary>Those gaps</summary>\n", *[f"- {n}" for n in notes], "\n</details>\n"]
+    return "\n".join(out)
