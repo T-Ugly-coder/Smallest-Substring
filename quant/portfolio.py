@@ -45,7 +45,6 @@ class Panel:
         self.lc = np.log(self.close)
         self.ret = np.vstack([np.full(len(self.coins), np.nan), np.diff(self.lc, axis=0)])
         # paid on a weight decided at close t: open t+1 to open t+2, less that day's funding
-        T = len(days)
         self.fwd = np.full(self.close.shape, np.nan)
         self.fwd[:-2] = self.open[2:] / self.open[1:-1] - 1 - fund[1:-1]
         # the most traded coins at the time, not the ones that did well since

@@ -7,7 +7,7 @@ import pandas as pd
 import pytest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from quant import backtest as B, features as F, search as Q  # noqa: E402
+from quant import backtest as B, search as Q  # noqa: E402
 
 
 def bars(n=2400, seed=0):
