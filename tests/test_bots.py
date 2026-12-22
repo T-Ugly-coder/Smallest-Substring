@@ -1,0 +1,242 @@
+"""Checks of the paper-trading bots. No network."""
+import datetime as dt
+import os
+import sys
+
+import numpy as np
+import pandas as pd
+import pytest
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from bots import panel as P, signals as S, sources, team  # noqa: E402
+from bots.book import BITCOIN, SHARES, Book, replay, share_charges  # noqa: E402
+from bots.learn import Settings, cap, votes, walk  # noqa: E402
+
+
+def fake_panel(T=700, N=60, seed=0, drift=None):
+    r = np.random.default_rng(seed)
+    ret = r.normal(0, 0.02, (T, N)) + (0 if drift is None else drift)
+    c = 100 * np.exp(np.cumsum(ret, 0))
+    o = np.vstack([c[:1], c[:-1]]) * np.exp(r.normal(0, 0.004, (T, N)))
+    hi, lo = np.maximum(o, c) * 1.005, np.minimum(o, c) * 0.995
+    dates = pd.bdate_range("2020-01-01", periods=T)
+    member = np.zeros((T, N), bool)
+    member[250:] = True
+    f = c.mean(1)
+    return P.Panel(dates, np.array([f"S{i:02d}" for i in range(N)]), o, hi, lo, c, r.lognormal(18, 0.5, (T, N)), r.uniform(0.2, 0.8, (T, N)),
+                   member, f, f, [])
+
+
+def fake_btc(T=1500, seed=1):
+    r = np.random.default_rng(seed)
+    c = 10_000 * np.exp(np.cumsum(r.normal(0, 0.03, T)))
+    o = np.concatenate([[10_000], c[:-1]])
+    ts = pd.date_range("2018-01-01", periods=T).as_unit("ms").astype("int64").to_numpy()
+    day = pd.DataFrame({"ts": ts, "open": o, "high": np.maximum(o, c) * 1.01, "low": np.minimum(o, c) * 0.99, "close": c, "volume": 1.0,
+                        "turnover": r.lognormal(18, 0.3, T)})
+    hour = pd.DataFrame({"ts": ts + 3 * 3_600_000, "open": o * 1.001})
+    return day, hour, pd.Series(r.normal(0, 1, T), pd.date_range("2018-01-01", periods=T))
+
+
+def cut(p, t):
+    return P.Panel(p.dates[:t], p.symbols, *(getattr(p, k)[:t] for k in ("open", "high", "low", "close", "turnover", "delivery", "member",
+                                                                       "fund_open", "fund_close")), [])
+
+
+# --- nothing looks ahead
+
+@pytest.mark.parametrize("t", [560, 641])
+def test_shares_do_not_see_the_future(t):
+    p = fake_panel()
+    a, b = team.run(team.shares_market(p)), team.run(team.shares_market(cut(p, t)))
+    for k in a.score:
+        assert np.allclose(a.score[k][:t], b.score[k]), k
+        assert np.allclose(a.value[k][:t], b.value[k]), k
+    assert np.allclose(a.votes[:t], b.votes)
+
+
+def test_bitcoin_does_not_see_the_future():
+    d, h, tone = fake_btc()
+    t = 1200
+    a, b = team.run(team.btc_market(d, h, tone)), team.run(team.btc_market(d[:t], h[:t], tone[:t]))
+    for k in a.score:
+        assert np.allclose(a.score[k][:t], b.score[k]), k
+        assert np.allclose(a.value[k][:t], b.value[k]), k
+
+
+def test_tomorrows_prices_do_not_change_todays_score():
+    p, t = fake_panel(), 600
+    a = team.run(team.shares_market(p))
+    for x in (p.open, p.high, p.low, p.close, p.turnover, p.delivery):
+        x[t + 1:] *= np.random.default_rng(9).uniform(0.5, 2, x[t + 1:].shape)
+    b = team.run(team.shares_market(p))
+    assert np.allclose(a.score["team"][: t + 1], b.score["team"][: t + 1])
+
+
+# --- learning
+
+def test_a_model_learns_a_real_pattern_and_needs_to_win_its_place():
+    r = np.random.default_rng(0)
+    x = r.uniform(-0.5, 0.5, (900, 50, 2))
+    y = -0.3 * x[..., 0] + r.normal(0, 0.2, (900, 50))     # the first signal works the other way round
+    s = Settings(days=5)
+    _, betas, log = walk(x, y, np.ones((900, 50), bool), np.array([1.0, 1.0]), s)
+    assert betas[0, 0] > 0 and betas[-1, 0] < -0.1
+    assert log[0][3] and all(won == (new > old + s.margin) for _, old, new, won in log)
+    _, still, none = walk(x, y, np.ones((900, 50), bool), np.array([1.0, 1.0]), s, learn=False)
+    assert not none and (still == still[0]).all()
+
+
+def test_votes_follow_results_slowly_and_within_limits():
+    r = np.random.default_rng(0)
+    ret = r.normal(0, 0.01, (1000, 3))
+    ret[:500, 0] += 0.004
+    ret[500:, 1] += 0.004
+    v = votes(ret)
+    assert np.allclose(v.sum(1), 1)
+    assert v.min() >= 0.10 - 1e-9 and v.max() <= 0.70 + 1e-9
+    assert np.abs(np.diff(v, axis=0)).max() <= 0.05 + 1e-9
+    assert v[499].argmax() == 0 and v[-1].argmax() == 1
+
+
+def test_a_late_bot_gets_a_trial_vote_then_joins():
+    r = np.random.default_rng(0)
+    ret = r.normal(0, 0.01, (300, 3))
+    ret[200:, 2] += 0.01
+    v = votes(ret, start=[0, 0, 200])
+    assert (v[:200, 2] == 0).all() and np.allclose(v[200:240, 2], 0.10)
+    assert v[-1, 2] > 0.2 and np.allclose(v.sum(1), 1)
+
+
+def test_cap():
+    w = cap(np.array([0.98, 0.01, 0.01]), np.array([True] * 3), 0.1, 0.7)
+    assert np.allclose(w, [0.7, 0.15, 0.15])
+
+
+# --- the paper account
+
+def test_charges_for_a_20000_rupee_order():
+    # 0.1% brokerage 20, exchange 0.594, SEBI 0.02, GST 3.71, STT 20, slippage 20, then stamp 3 or depository 23.6
+    assert share_charges(20_000, True) == pytest.approx(67.32, abs=0.02)
+    assert share_charges(20_000, False) == pytest.approx(87.92, abs=0.02)
+
+
+def test_a_trade_fills_next_morning_and_pays_both_ways():
+    b = Book(BITCOIN)
+    b.decide("d0", {"BTC": 0.5})
+    assert b.cash == 200_000 and b.buys == ["BTC"]
+    b.fill("d1", {"BTC": 100.0}, {"BTC": 101.0}, {"BTC": 99.0}, 100.0)
+    b.mark({"BTC": 110.0})
+    assert b.value() == pytest.approx(200_000 * (1 - 0.0025 * 1) * 1.1, rel=2e-3)
+    b.decide("d1", {"BTC": -0.1})
+    t = b.fill("d2", {"BTC": 120.0}, {"BTC": 121.0}, {"BTC": 119.0}, 120.0)
+    assert len(t) == 1 and not b.pos
+    assert t[0]["result_pct"] == pytest.approx(20 - 0.25 - 0.30, abs=0.01) and t[0]["index_pct"] == pytest.approx(20)
+    assert b.cash == pytest.approx(200_000 + t[0]["profit"])
+
+
+def test_locked_and_missing_shares_do_not_trade():
+    b = Book(SHARES)
+    b.decide("d0", {"A": 0.5, "B": 0.4, "C": -0.4})
+    b.fill("d1", {"A": 105.0, "B": 50.0}, {"A": 105.0, "B": 51.0}, {"A": 105.0, "B": 49.0}, 1.0)
+    assert list(b.pos) == ["B"]                         # A is locked at its upper limit
+    b.sells = {"B": "x"}
+    assert b.fill("d2", {"B": 45.0}, {"B": 45.0}, {"B": 45.0}, 1.0) == []   # locked at its lower limit
+    assert b.fill("d3", {}, {}, {}, 1.0) == [] and "B" in b.pos
+    b.pos["B"].quiet = 10
+    assert b.fill("d9", {}, {}, {}, 1.0)[0]["sell_price"] == 50.0           # gone for good: last price seen
+
+
+def test_a_saved_book_carries_on_where_it_stopped():
+    import json
+    m = team.shares_market(fake_panel())
+    sc = team.run(m, extras=False).score["team"]
+    whole, _, b1, _ = replay(m, sc, SHARES, 260)
+    _, _, b, _ = replay(m, sc, SHARES, 260, 500)
+    b = Book(SHARES, json.loads(json.dumps(b.state())))
+    for t in range(500, len(m.dates)):
+        want = set(b.buys) | set(b.sells)
+        at = lambda x: {k: x[t, m.col[k]] for k in want}  # noqa: E731
+        b.fill(str(m.dates[t].date()), at(m.open), at(m.high), at(m.low), m.bench_open[t])
+        b.mark({k: m.close[t, m.col[k]] for k in b.pos})
+        j = np.flatnonzero(m.member[t])
+        b.decide(str(m.dates[t].date()), dict(zip(m.symbols[j], sc[t, j])))
+    assert b.value() == pytest.approx(whole[-1])
+
+
+# --- the share table
+
+def test_split_and_bonus_wording():
+    f = sources._action_factor
+    assert f("Bonus 1:1") == 0.5
+    assert f("Bonus 3:2") == pytest.approx(0.4)
+    assert f("Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share") == pytest.approx(0.2)
+    assert f("Face Value Split (Sub-Division) - From Rs 2/- Per Share To Re 1/- Per Share/Bonus 4:1") == pytest.approx(0.1)
+    assert f("Interim Dividend - Rs 5 Per Share") == 1.0
+    assert f("Rights 1:2 @ Premium Re 1/-") == 1.0
+
+
+def raw_table(T=320, split_at=300, factor=0.5, gap=None):
+    days = pd.bdate_range("2020-01-01", periods=T)
+    rows = []
+    for name, base in (("AAA", 100.0), ("BBB", 50.0), ("NIFTYBEES", 10.0)):
+        last = base
+        for i, d in enumerate(days):
+            c = base * (1 + 0.001 * i)
+            o = last
+            if name == "AAA" and i >= split_at:
+                c *= gap or factor
+                if i == split_at:
+                    o = c
+            rows.append((d, name, True, o, max(o, c), min(o, c), c, last, 1000.0, 1e8, 500.0))
+            last = c
+    return pd.DataFrame(rows, columns=["date", "symbol", "eq"] + sources.COLS)
+
+
+NAMES = {"names": {}, "changes": pd.DataFrame({"old": [], "new": [], "date": pd.to_datetime([])}), "funds": {"NIFTYBEES"}}
+
+
+def test_a_bonus_is_not_a_crash():
+    raw = raw_table()
+    acts = pd.DataFrame({"symbol": ["AAA"], "date": [raw.date.unique()[300]], "factor": [0.5], "subject": ["Bonus 1:1"]})
+    p = P.build(raw, acts, NAMES)
+    c = p.close[:, list(p.symbols).index("AAA")]
+    assert np.abs(c[1:] / c[:-1] - 1).max() < 0.01
+    assert "NIFTYBEES" not in p.symbols and np.isfinite(p.fund_close).all()
+
+
+def test_an_announced_factor_that_the_price_contradicts_is_ignored():
+    raw = raw_table(gap=0.98)
+    acts = pd.DataFrame({"symbol": ["AAA"], "date": [raw.date.unique()[300]], "factor": [0.5], "subject": ["Bonus 1:1"]})
+    p = P.build(raw, acts, NAMES)
+    c = p.close[:, list(p.symbols).index("AAA")]
+    assert np.abs(c[1:] / c[:-1] - 1).max() < 0.03 and any("not applied" in n for n in p.notes)
+
+
+def test_a_new_symbol_keeps_its_history():
+    raw = raw_table()
+    when = raw.date.unique()[310]
+    raw.loc[(raw.symbol == "BBB") & (raw.date >= when), "symbol"] = "NEW"
+    names = dict(NAMES, changes=pd.DataFrame({"old": ["BBB"], "new": ["NEW"], "date": [pd.Timestamp(when)]}))
+    p = P.build(raw, pd.DataFrame(columns=["symbol", "date", "factor", "subject"]), names)
+    assert "BBB" not in p.symbols and np.isfinite(p.close[:, list(p.symbols).index("NEW")]).all()
+
+
+def test_the_list_of_shares_uses_only_the_past():
+    T, N = 400, 30
+    r = np.random.default_rng(0)
+    v = r.lognormal(10, 1, (T, N))
+    age = np.cumsum(np.ones((T, N)), 0)
+    a = P.members(v, np.ones((T, N), bool), np.full((T, N), 10.0), age, size=5)
+    v[321:] = v[321:, ::-1]
+    b = P.members(v, np.ones((T, N), bool), np.full((T, N), 10.0), age, size=5)
+    assert (a[:321] == b[:321]).all() and (a[-1] != b[-1]).any() and a[-1].sum() == 5
+
+
+def test_nse_files_old_and_new():
+    new = b"SYMBOL, SERIES, DATE1, PREV_CLOSE, OPEN_PRICE, HIGH_PRICE, LOW_PRICE, LAST_PRICE, CLOSE_PRICE, AVG_PRICE, TTL_TRD_QNTY, TURNOVER_LACS, NO_OF_TRADES, DELIV_QTY, DELIV_PER\n" \
+          b"RELIANCE, EQ, 25-Oct-2024, 2679.60, 2687.00, 2688.70, 2644.00, 2656.30, 2655.70, 2659.80, 9298748, 247328.26, 388238, 5955260, 64.04\n" \
+          b"SOMEBOND, N1, 25-Oct-2024, 1, 1, 1, 1, 1, 1, 1, 1, 9.0, 1, -, -\n"
+    d = sources.parse_nse(new, dt.date(2024, 10, 25))
+    assert len(d) == 1 and d.turnover[0] == pytest.approx(2.4732826e10, rel=1e-5) and d.delivered[0] == 5955260
+    assert sources.nse_url(dt.date(2017, 1, 2)).endswith("/2017/JAN/cm02JAN2017bhav.csv.zip")

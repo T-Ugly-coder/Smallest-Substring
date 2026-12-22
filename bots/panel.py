@@ -8,7 +8,7 @@ import pandas as pd
 UNIVERSE = 200       # most traded shares the bots may pick from
 REFRESH = 20         # sessions between refreshes of that list
 FUND = "NIFTYBEES"   # the oldest Nifty 50 index fund: what "just hold the index" means here
-FUNDS = re.compile(r"BEES|ETF|LIQUID|^LIQ|GILT|SENSEX|NIFTY|^GOLD(?!IAM)|^SILVER(?!TUC)|^MOM\d|^MON100|^HNGSNG|^MAFANG|GOLD\d?$|SILVER$|^SETF|^ICICIB22|^CPSE|^ABSLNN|^AXISGOLD|^GROWW(GOLD|SLVR)")
+FUNDS = re.compile(r"BEES|ETF|LIQUID|^LIQ|GILT|SENSEX|NIFTY|^GOLD(?!IAM)|^SILVER(?!TUC)|^MOM\d|^MON100|^HNGSNG|^MAFANG|GOLD\d?$|SILVER$|^SETF|^ICICIB22|^CPSE|^ABSLNN|^AXISGOLD|^GROWWGOLD|^GROWWSLVR")
 
 
 @dataclass

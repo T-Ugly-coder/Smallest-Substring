@@ -66,9 +66,9 @@ def load(name):
 COLS = ["open", "high", "low", "close", "prev", "volume", "turnover", "delivered"]
 
 
-def parse_nse(raw, day):
+def parse_nse(raw, day, old=None):
     """One day of the exchange's file as symbol, eq, open ... delivered (rupees and shares)."""
-    if day >= DELIVERY_FROM:
+    if not (day < DELIVERY_FROM if old is None else old):
         d = pd.read_csv(io.BytesIO(raw), skipinitialspace=True)
         d.columns = d.columns.str.strip()
         d = d.rename(columns={"SYMBOL": "symbol", "SERIES": "series", "OPEN_PRICE": "open", "HIGH_PRICE": "high", "LOW_PRICE": "low",
@@ -92,8 +92,8 @@ def parse_nse(raw, day):
     return d[["date", "symbol", "eq"] + COLS].reset_index(drop=True)
 
 
-def nse_url(day):
-    if day >= DELIVERY_FROM:
+def nse_url(day, old=False):
+    if day >= DELIVERY_FROM and not old:
         return f"{NSE}products/content/sec_bhavdata_full_{day:%d%m%Y}.csv"
     m = f"{day:%b}".upper()
     return f"{NSE}content/historical/EQUITIES/{day:%Y}/{m}/cm{day:%d}{m}{day:%Y}bhav.csv.zip"
@@ -107,9 +107,15 @@ def nse_days(today, start=START):
 
     def one(day):
         try:
-            return day, parse_nse(get(nse_url(day)), day)
-        except Missing:
-            return day, None
+            try:
+                return day, parse_nse(get(nse_url(day)), day)
+            except Missing:
+                return day, None
+            except ValueError:
+                # On 8 Aug 2022 NSE put a spreadsheet under the usual name. The older file has the prices.
+                if not DELIVERY_FROM <= day < dt.date(2024, 7, 1):
+                    raise
+                return day, parse_nse(get(nse_url(day, old=True)), day, old=True)
         except Exception as e:
             return day, e
 
@@ -198,23 +204,20 @@ def _okx(bar, before_ms):
     return [(int(r[0]), *map(float, r[1:6]), float(r[7])) for r in d["data"] if r[8] == "1"]
 
 
-def btc_candles(bar, now_ms, start="2018-01-01"):
+def btc_candles(bar, now_ms, start="2018-01-11"):
     """Finished candles, oldest first. `ts` is when the candle OPENED."""
     step = {"1Dutc": 86_400_000, "1H": 3_600_000}[bar]
     kept = load(f"btc_{bar}.pkl")
     have = -1 if kept is None or not len(kept) else int(kept.ts.iloc[-1])
     floor = max(int(pd.Timestamp(start, tz="UTC").timestamp() * 1000), have + 1)
-    rows, end = [], now_ms // step * step + step
-    while end > floor:
-        page = _okx(bar, end)
-        if not page:
-            break
-        rows += page
-        nxt = min(r[0] for r in page)
-        if nxt >= end:
-            break
-        end = nxt
-        time.sleep(0.12)
+    ends = range(now_ms // step * step + step, floor, -300 * step)
+
+    def page(end):
+        time.sleep(0.4)            # 4 at a time stays well under OKX's 10 a second
+        return _okx(bar, end)
+
+    with ThreadPoolExecutor(4) as ex:
+        rows = [r for p in ex.map(page, ends) for r in p]
     d = pd.DataFrame(rows, columns=["ts", "open", "high", "low", "close", "volume", "turnover"])
     d = d[d.ts >= floor]
     d = (d if kept is None else pd.concat([kept, d])).drop_duplicates("ts").sort_values("ts").reset_index(drop=True)
@@ -223,31 +226,32 @@ def btc_candles(bar, now_ms, start="2018-01-01"):
     return d
 
 
-def news_tone(today, seed=None):
+def news_tone(today, seed=None, budget=240):
     """GDELT's average tone of world news that mentions Bitcoin, one number per finished UTC day.
-    `seed` is the copy kept in the repository, used when the cache is empty."""
+    `seed` is the copy kept in the repository. GDELT is slow and often busy, so this gives up after
+    `budget` seconds and the news bot works with what it has."""
     kept = load("tone.pkl")
     if kept is None:
         kept = seed if seed is not None else pd.Series(dtype=float)
-    notes, year = [], 2017
-    while year <= today.year:
-        a, b = dt.date(year, 1, 1), min(dt.date(year, 12, 31), today - dt.timedelta(days=1))
-        year += 1
-        need = [d for d in pd.date_range(a, b) if d not in kept.index]
-        if a > b or not need or (len(need) < 8 and b < today - dt.timedelta(days=10)):
-            continue  # a few old days have no data at all
-        q = urllib.parse.urlencode({"query": "bitcoin", "mode": "timelinetone", "format": "json",
-                                    "startdatetime": f"{max(a, need[0].date() - dt.timedelta(days=9)):%Y%m%d}000000", "enddatetime": f"{b:%Y%m%d}235959"})
+    end, limit = today - dt.timedelta(days=1), time.monotonic() + budget
+    begin = dt.date(2017, 1, 1) if not len(kept) else kept.index.max().date() - dt.timedelta(days=9)
+    if len(kept) and kept.index.max().date() >= end:
+        return kept, []
+    q = urllib.parse.urlencode({"query": "bitcoin", "mode": "timelinetone", "format": "json",
+                                "startdatetime": f"{begin:%Y%m%d}000000", "enddatetime": f"{end:%Y%m%d}235959"})
+    err = "no answer"
+    while time.monotonic() < limit:
         try:
-            time.sleep(6)  # GDELT asks for at most one request every 5 seconds
-            raw = json.loads(get("https://api.gdeltproject.org/api/v2/doc/doc?" + q, tries=5, wait=12, timeout=90))
+            raw = json.loads(get("https://api.gdeltproject.org/api/v2/doc/doc?" + q, tries=1, timeout=60))
             s = pd.Series({pd.Timestamp(r["date"][:8]): float(r["value"]) for r in raw["timeline"][0]["data"]})
-            s = s[(s.index >= pd.Timestamp(a)) & (s.index <= pd.Timestamp(b))]
+            s = s[(s.index >= pd.Timestamp(begin)) & (s.index <= pd.Timestamp(end))]
             kept = pd.concat([kept[~kept.index.isin(s.index)], s]).sort_index()
+            save(kept, "tone.pkl")
+            return kept, []
         except Exception as e:
-            notes.append(f"Bitcoin news tone {a.year}: {e!r}"[:120])
-    save(kept, "tone.pkl")
-    return kept, notes
+            err = repr(e)[:80]
+            time.sleep(15)     # GDELT asks for at most one request every 5 seconds
+    return kept, [f"Bitcoin news tone: GDELT did not answer ({err})"]
 
 
 # ---------------------------------------------------------------- headlines

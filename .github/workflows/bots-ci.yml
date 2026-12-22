@@ -6,8 +6,11 @@ permissions:
   contents: read
 jobs:
   check:
+    strategy:
+      fail-fast: false
+      matrix: {part: [shares, tone]}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     env: {BOTS_CACHE: "${{ github.workspace }}/.bots_cache"}
     steps:
       - uses: actions/checkout@v4
@@ -15,6 +18,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -q numpy pandas pytest
-      - uses: actions/cache@v4
-        with: {path: .bots_cache, key: "bots-${{ github.run_id }}", restore-keys: "bots-"}
-      - run: python bots/dev.py
+      - uses: actions/cache/restore@v4
+        with: {path: .bots_cache, key: "none", restore-keys: "bots-${{ matrix.part }}-"}
+      - run: python -u bots/dev.py ${{ matrix.part }}
+      - uses: actions/cache/save@v4
+        if: always()
+        with: {path: .bots_cache, key: "bots-${{ matrix.part }}-${{ github.run_id }}"}
