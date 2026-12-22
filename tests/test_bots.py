@@ -240,3 +240,10 @@ def test_nse_files_old_and_new():
     d = sources.parse_nse(new, dt.date(2024, 10, 25))
     assert len(d) == 1 and d.turnover[0] == pytest.approx(2.4732826e10, rel=1e-5) and d.delivered[0] == 5955260
     assert sources.nse_url(dt.date(2017, 1, 2)).endswith("/2017/JAN/cm02JAN2017bhav.csv.zip")
+
+
+def test_a_holiday_file_with_the_day_before_inside_is_refused():
+    raw = b"SYMBOL, SERIES, DATE1, PREV_CLOSE, OPEN_PRICE, HIGH_PRICE, LOW_PRICE, LAST_PRICE, CLOSE_PRICE, AVG_PRICE, TTL_TRD_QNTY, TURNOVER_LACS, NO_OF_TRADES, DELIV_QTY, DELIV_PER\n" \
+          b"RELIANCE, EQ, 28-Mar-2024, 2679.60, 2687.00, 2688.70, 2644.00, 2656.30, 2655.70, 2659.80, 9298748, 247328.26, 388238, 5955260, 64.04\n"
+    with pytest.raises(sources.Missing):
+        sources.parse_nse(raw, dt.date(2024, 3, 29))

@@ -19,8 +19,8 @@ jobs:
         with: {python-version: "3.12"}
       - run: pip install -q numpy pandas pytest
       - uses: actions/cache/restore@v4
-        with: {path: .bots_cache, key: "none", restore-keys: "bots-${{ matrix.part }}-"}
+        with: {path: .bots_cache, key: "none", restore-keys: "bots2-${{ matrix.part }}-"}
       - run: python -u bots/dev.py ${{ matrix.part }}
       - uses: actions/cache/save@v4
         if: always()
-        with: {path: .bots_cache, key: "bots-${{ matrix.part }}-${{ github.run_id }}"}
+        with: {path: .bots_cache, key: "bots2-${{ matrix.part }}-${{ github.run_id }}"}

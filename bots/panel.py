@@ -63,7 +63,7 @@ def factors(open_, prev, dates, symbols, actions):
             continue
         gap = open_[i, j] / prev[i, j]
         if np.isnan(f):
-            if gap < 0.97:
+            if gap < 0.85:      # holders got something else worth the difference
                 adj[i, j] *= gap
         elif 0.7 < gap / f < 1.43:
             adj[i, j] *= f

@@ -81,6 +81,10 @@ def parse_nse(raw, day, old=None):
         d = d.rename(columns={"SYMBOL": "symbol", "SERIES": "series", "OPEN": "open", "HIGH": "high", "LOW": "low", "CLOSE": "close",
                               "PREVCLOSE": "prev", "TOTTRDQTY": "volume", "TOTTRDVAL": "turnover"})
         d["delivered"] = np.nan
+    # On some holidays NSE serves the day before under the holiday's name.
+    inside = pd.to_datetime(str(d["DATE1" if "DATE1" in d else "TIMESTAMP"].iloc[0]).strip(), format="mixed", dayfirst=True).date()
+    if inside != day:
+        raise Missing(f"file for {day} holds {inside}")
     d["symbol"], d["series"] = d.symbol.astype(str).str.strip(), d.series.astype(str).str.strip()
     d = d[d.series.isin(["EQ", "BE", "BZ"])]
     for c in COLS:
@@ -119,19 +123,21 @@ def nse_days(today, start=START):
         except Exception as e:
             return day, e
 
-    failed = []
+    failed, gone = [], []
     with ThreadPoolExecutor(6) as ex:
         for day, d in ex.map(one, want):
             if d is None:
                 # A missing file is a holiday, unless it is so recent that it may still come.
                 if (today - day).days > 4:
-                    kept["none"].add(day)
+                    gone.append(day)
                 else:
                     failed.append(f"{day}: no file (holiday, or not out yet)")
             elif isinstance(d, Exception):
                 failed.append(f"{day}: {d!r}"[:120])
             else:
                 kept["days"][day] = d
+    if any(d in kept["days"] for d in want):
+        kept["none"].update(gone)      # only when NSE is answering at all, so a refusal is never taken for a holiday
     if want and kept["days"]:
         save(kept, "nse.pkl")
     if not kept["days"]:
@@ -155,7 +161,7 @@ def _action_factor(subject):
 
 
 def corporate_actions(today, start=START):
-    """Splits, bonuses and demergers: symbol, ex-date, price factor (NaN = demerger, read it off the prices)."""
+    """Splits, bonuses, demergers and rights: symbol, ex-date, price factor (NaN = read it off the prices)."""
     kept = load("actions.pkl") or {}
     for y in range(start.year, today.year + 1):
         if y in kept and y < today.year - (today.month < 3):
@@ -166,14 +172,16 @@ def corporate_actions(today, start=START):
             for r in json.loads(raw):
                 sub = r.get("subject") or ""
                 f = _action_factor(sub)
-                if "demerger" in sub.lower() or "spin off" in sub.lower() or "spin-off" in sub.lower():
+                if re.search(r"demerger|spin.?off|arrangement|rights", sub.lower()) and f == 1.0:
                     f = np.nan
                 if f != 1.0 and r.get("exDate") not in (None, "-"):
                     rows.append((r["symbol"].strip(), pd.to_datetime(r["exDate"], format="%d-%b-%Y"), f, sub.strip()))
             time.sleep(0.5)
         kept[y] = rows
     save(kept, "actions.pkl")
-    return pd.DataFrame([r for y in sorted(kept) for r in kept[y]], columns=["symbol", "date", "factor", "subject"]).drop_duplicates()
+    d = pd.DataFrame([r for y in sorted(kept) for r in kept[y]], columns=["symbol", "date", "factor", "subject"]).drop_duplicates()
+    # A split and a bonus on the same day come as two rows (sometimes with the same words twice).
+    return d.groupby(["symbol", "date"], as_index=False).agg(factor=("factor", lambda f: f.prod(min_count=1)), subject=("subject", " + ".join))
 
 
 def nse_names():
