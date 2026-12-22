@@ -13,8 +13,8 @@ class Settings:
     every: int = 20      # sessions between retrainings
     window: int = 756    # sessions of training data (about three years)
     least: int = 250     # sessions needed before the first retraining
-    exam: int = 60       # sessions held back to grade old against new
-    margin: float = 0.005  # how much better the new model has to be
+    exam: int = 250      # sessions held back to grade old against new
+    sure: float = 2.0    # how many standard errors better the new model has to be
     pull: float = 1.0    # how hard models are pulled back to the common-sense setting
     strength: float = 0.08  # size of the common-sense setting
 
@@ -25,10 +25,19 @@ def fit(xx, xy, n, var, prior, pull):
     return prior + np.linalg.solve(xx + k * np.eye(len(prior)), xy - xx @ prior)
 
 
-def agreement(beta, xx, xy, yy):
-    """From -1 to 1: how well the scores lined up with what then happened."""
-    d = np.sqrt(max(beta @ xx @ beta, 1e-18) * max(yy, 1e-18))
-    return float(beta @ xy / d)
+def contest(new, old, x, y, ok, block):
+    """Grades two models on days neither was trained on. Returns both scores and how sure we are that
+    the new one is better, in standard errors. Days are grouped into blocks as long as the forecast,
+    because forecasts on neighbouring days are about nearly the same move."""
+    part = []
+    for beta in (old, new):
+        s = np.where(ok, x @ beta, 0.0)
+        part.append((s * y).sum(1) / np.sqrt(max((s * s).sum(), 1e-18) * max((ok * y * y).sum(), 1e-18)))
+    d = part[1] - part[0]
+    n = len(d) // block
+    b = d[len(d) - n * block:].reshape(n, block).sum(1)
+    sd = b.std(ddof=1)
+    return part[0].sum(), part[1].sum(), float(b.mean() / sd * np.sqrt(n)) if sd > 0 else 0.0
 
 
 def walk(x, y, ok, direction, s, learn=True):
@@ -39,7 +48,6 @@ def walk(x, y, ok, direction, s, learn=True):
     w = ok[..., None] * x
     cxx = np.concatenate([np.zeros((1, K, K)), np.cumsum(np.einsum("tnk,tnj->tkj", w, x), 0)])
     cxy = np.concatenate([np.zeros((1, K)), np.cumsum(np.einsum("tnk,tn->tk", w, y), 0)])
-    cyy = np.concatenate([[0.0], np.cumsum((ok * y * y).sum(1))])
     cn = np.concatenate([[0.0], np.cumsum(ok.sum(1))])
     live = np.flatnonzero(np.abs(x).sum((1, 2)) > 0)
     first = live[0] if len(live) else T
@@ -53,9 +61,8 @@ def walk(x, y, ok, direction, s, learn=True):
                 n = cn[e] - cn[b]
                 xx = cxx[e] - cxx[b]
                 new = fit(xx, cxy[e] - cxy[b], n, np.trace(xx) / K / n, prior, s.pull)
-                exam = (cxx[g1] - cxx[g0], cxy[g1] - cxy[g0], cyy[g1] - cyy[g0])
-                a_old, a_new = agreement(beta, *exam), agreement(new, *exam)
-                won = a_new > a_old + s.margin
+                a_old, a_new, z = contest(new, beta, x[g0:g1], y[g0:g1], ok[g0:g1], s.days)
+                won = z > s.sure
                 if won:
                     beta = new
                 log.append((t, a_old, a_new, won))

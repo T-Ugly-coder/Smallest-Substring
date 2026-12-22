@@ -83,8 +83,9 @@ def btc_volume(close, turnover):
 def btc_news(tone):
     """`tone` is one number per day, NaN where GDELT had nothing."""
     x = pd.Series(tone).ffill(limit=5)
-    sd = x.rolling(120, min_periods=60).std()
-    m = {n: x.rolling(n, min_periods=max(2, n // 2)).mean() for n in (5, 20, 30, 120)}
+    # Medians, because on days with few articles the tone can jump to extreme values.
+    m = {n: x.rolling(n, min_periods=max(2, n // 2)).median() for n in (5, 20, 30, 120)}
+    sd = 1.4826 * (x - m[120]).abs().rolling(120, min_periods=60).median()
     return {"news tone, this week against this month": (np.tanh((m[5] - m[30]) / sd).to_numpy()[:, None], 1),
             "news tone, this month against 4 months": (np.tanh((m[20] - m[120]) / sd).to_numpy()[:, None], 1)}
 

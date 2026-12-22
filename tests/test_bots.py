@@ -82,9 +82,16 @@ def test_a_model_learns_a_real_pattern_and_needs_to_win_its_place():
     s = Settings(days=5)
     _, betas, log = walk(x, y, np.ones((900, 50), bool), np.array([1.0, 1.0]), s)
     assert betas[0, 0] > 0 and betas[-1, 0] < -0.1
-    assert log[0][3] and all(won == (new > old + s.margin) for _, old, new, won in log)
+    assert any(won for *_, won in log) and all(new > old for _, old, new, won in log if won)
     _, still, none = walk(x, y, np.ones((900, 50), bool), np.array([1.0, 1.0]), s, learn=False)
     assert not none and (still == still[0]).all()
+
+
+def test_noise_seldom_wins_a_contest():
+    r = np.random.default_rng(3)
+    x, y = r.uniform(-0.5, 0.5, (3000, 40, 3)), r.uniform(-0.5, 0.5, (3000, 40))
+    _, _, log = walk(x, y, np.ones(y.shape, bool), np.ones(3), Settings(days=20))
+    assert len(log) > 100 and np.mean([won for *_, won in log]) < 0.12
 
 
 def test_votes_follow_results_slowly_and_within_limits():

@@ -8,7 +8,7 @@ from . import signals as S
 from .book import BITCOIN, SHARES, replay
 from .learn import Settings, votes, walk
 
-LEARN = {"shares": Settings(days=20), "bitcoin": Settings(days=10, window=1095, least=365, exam=90, pull=5.0, strength=0.2, every=28)}
+LEARN = {"shares": Settings(days=20), "bitcoin": Settings(days=10, window=1095, least=365, exam=365, pull=5.0, strength=0.2, every=28)}
 RULES = {"shares": SHARES, "bitcoin": BITCOIN}
 NEWS_HALF_LIFE = 3   # sessions until a headline counts half
 
