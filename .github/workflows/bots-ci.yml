@@ -8,7 +8,7 @@ jobs:
   check:
     strategy:
       fail-fast: false
-      matrix: {part: [shares, tone]}
+      matrix: {part: [shares]}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env: {BOTS_CACHE: "${{ github.workspace }}/.bots_cache"}

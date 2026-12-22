@@ -132,8 +132,10 @@ def nse_days(today, start=START):
                 failed.append(f"{day}: {d!r}"[:120])
             else:
                 kept["days"][day] = d
-    if want:
+    if want and kept["days"]:
         save(kept, "nse.pkl")
+    if not kept["days"]:
+        raise RuntimeError(f"NSE gave no prices at all, for example {failed[:2]}")
     d = pd.concat([kept["days"][k] for k in sorted(kept["days"])], ignore_index=True)
     return d, failed
 
