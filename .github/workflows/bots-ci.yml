@@ -4,8 +4,6 @@ name: bots-check
 on:
   pull_request:
     paths: ["bots/**.py", "bots/requirements.txt", "quant/stats.py", "tests/test_bots.py", ".github/workflows/bots-ci.yml"]
-  push:
-    branches: [paper-trading-bots]
 
 permissions:
   contents: read

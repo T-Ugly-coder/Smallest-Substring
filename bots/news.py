@@ -4,7 +4,7 @@ import re
 
 GOOD = """wins? bags? bagged secures? secured awarded surges? surged jumps? jumped soars? soared rall(?:y|ies|ied) gains? gained
 rises? rose climbs? climbed zooms? zoomed spurts? record beats? upgrades? upgraded outperform outperforms expands? expansion
-approves? approved approval profits? growth grows? grew strong robust buyback bonus dividend acquires? acquisition launches? launched
+approves? approved approval profits? growth grows? grew strong robust buyback bonus dividend acquires? acquisition 
 partnership tie-up order orders breakout inflows? adopts? adoption bullish rebounds? rebounded recovers? recovered higher boosts?
 raises? stake-buy multibagger turnaround""".split()
 BAD = """falls? fell drops? dropped slumps? slumped tumbles? tumbled plunges? plunged crash(?:es|ed)? sinks? sank slides? slid
@@ -37,7 +37,7 @@ def tone(title):
 SHORT = {"RELIANCE": ["RIL", "Reliance Industries"], "SBIN": ["SBI", "State Bank of India"], "TCS": ["TCS"], "HINDUNILVR": ["HUL"], "LT": ["L&T", "Larsen"],
          "M&M": ["M&M", "Mahindra & Mahindra", "Mahindra and Mahindra"], "BEL": ["BEL", "Bharat Electronics"], "HAL": ["HAL", "Hindustan Aeronautics"],
          "BHARTIARTL": ["Airtel"], "MARUTI": ["Maruti"], "TITAN": ["Titan"], "INFY": ["Infosys"], "HDFCBANK": ["HDFC Bank"], "ITC": ["ITC"],
-         "KOTAKBANK": ["Kotak Mahindra Bank", "Kotak Bank"], "ETERNAL": ["Zomato", "Eternal"], "PAYTM": ["Paytm"], "NYKAA": ["Nykaa"], "PNB": ["PNB"],
+         "KOTAKBANK": ["Kotak Mahindra Bank", "Kotak Bank"], "ETERNAL": ["Zomato", "Eternal shares", "Eternal share", "Eternal stock", "Eternal Q"], "PAYTM": ["Paytm"], "NYKAA": ["Nykaa"], "PNB": ["PNB"],
          "BAJFINANCE": ["Bajaj Finance"], "SUNPHARMA": ["Sun Pharma"], "DRREDDY": ["Dr Reddy", "Dr. Reddy"], "ULTRACEMCO": ["UltraTech"],
          "ADANIPORTS": ["Adani Ports"], "ADANIENT": ["Adani Enterprises"], "INDIGO": ["IndiGo", "InterGlobe"], "IOC": ["Indian Oil", "IOC"],
          "BPCL": ["BPCL"], "HINDPETRO": ["HPCL"], "SAIL": ["SAIL"], "PFC": ["PFC", "Power Finance"], "RECLTD": ["REC Ltd", "REC Limited"],
@@ -45,7 +45,7 @@ SHORT = {"RELIANCE": ["RIL", "Reliance Industries"], "SBIN": ["SBI", "State Bank
          "MCX": ["MCX"], "HCLTECH": ["HCLTech", "HCL Tech"], "TECHM": ["Tech Mahindra"], "ASHOKLEY": ["Ashok Leyland"], "BANKBARODA": ["Bank of Baroda"]}
 PLAIN = set("""indian india global central union united general national standard first star sun max home power energy steel metal bank finance
 capital punjab gujarat bombay delhi madras southern western eastern northern royal prime premier signature century sagar shree oriental future
-great modern universal asian european american allied alpha apex aurum bright crown delta digital dynamic eagle elite empire express galaxy gold
+great eternal modern universal asian european american allied alpha apex aurum bright crown delta digital dynamic eagle elite empire express galaxy gold
 golden silver grand green heritage ideal imperial infinity jupiter magnum mercury metro omega orient pacific paramount pearl phoenix pioneer
 planet popular quality rainbow regency reliable sigma smart solar sterling summit supreme titan total trident unique value vantage victory vision
 world zenith zodiac canada pride latent kernel tracks sonata balaji container ceat trade tips tiger trust venus welcome focus force credit
@@ -80,6 +80,9 @@ def aliases(names, wanted):
             for s, a in out.items() if a}
 
 
+# Brokers are quoted about other companies far more often than they are the news themselves.
+BROKERS = {"ANGELONE", "MOTILALOFS", "GROWW", "IIFL", "360ONE", "NUVAMA", "JMFINANCIL", "ICICIGI", "HDFCBANK", "KOTAKBANK", "ICICIBANK", "AXISBANK"}
+ADVICE = re.compile(r"\b(?:bullish|bearish|initiat\w+|recommend\w*|picks?|ideas?|targets?|upside|stocks? to|says|sees|expects|rating|top \d+)\b", re.I)
 FILING = re.compile(r"\b(?:award|bagg|order|contract|resign|default|penalt|fraud|insolven|downgrad|upgrad|buy ?back|bonus|search and seizure|show cause|strike)", re.I)
 
 
@@ -88,7 +91,7 @@ def score_shares(heads, filings, names, wanted):
     pats, hits = aliases(names, wanted), {}
     for h in heads:
         v = tone(h["title"])
-        who = [s for s, p in pats.items() if p.search(h["title"])]
+        who = [s for s, p in pats.items() if p.search(h["title"]) and not (s in BROKERS and ADVICE.search(h["title"]))]
         # A headline that names many shares is a market round-up and says little about any one of them.
         if v and 0 < len(who) <= 3:
             for s in who:

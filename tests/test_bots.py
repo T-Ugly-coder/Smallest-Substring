@@ -347,6 +347,13 @@ def test_headlines_reach_the_right_company():
     assert "RELIANCE" not in s and "HDFCBANK" not in s
 
 
+def test_a_broker_quoted_about_others_is_not_news_about_the_broker():
+    names = {"ANGELONE": "Angel One Limited", "HINDALCO": "Hindalco Industries Limited", "ETERNAL": "ETERNAL LIMITED"}
+    h = [{"title": t, "source": "x"} for t in ("Here's why Angel One is bullish on Hindalco", "Angel One profit falls 20%", "The eternal rally in gold")]
+    s = news.score_shares(h, [], names, list(names))
+    assert s["HINDALCO"][0] > 0 and s["ANGELONE"][0] < 0 and s["ANGELONE"][1] == 1 and "ETERNAL" not in s
+
+
 def test_feeds_and_page_text_are_made_harmless():
     raw = b'<rss><item><title><![CDATA[A &amp; B <b>wins</b> [x](http://evil.example) | <script>]]></title><pubDate>Mon, 21 Dec 2026 10:00:00 +0530</pubDate></item></rss>'
     x = sources.parse_feed(raw, "s")

@@ -158,12 +158,12 @@ def report(shares, bitcoin, notes, tone, now):
     held = bitcoin.bench_close[-1] / bitcoin.bench_close[i]
     out += [f"# Test on past prices\n\nWritten by `python -m bots backtest` on {now:%d %b %Y}. Past prices only. Not a forecast and not advice.\n", "## In short\n",
             _short(s, "Indian shares"), _short(b, "Bitcoin"), _learn(s, "shares"), _learn(b, "Bitcoin"),
-            "- **The Indian news bot is not in this test.** Nobody gives away an archive of old headlines per share, so it starts on trial with a 10% vote.",
+            "- **The Indian news bot is not in this test.** There is no free archive of old headlines per share, so it starts on trial with a 10% vote.",
             "- **Not a reason to use real money yet.** The bots follow patterns that are famous because they worked in the past, so any test on the past flatters them.\n",
             "## What was changed after seeing results\n", FIRST, "",
             f"## Indian shares, {s['from']:%b %Y} to {s['to']:%b %Y}\n",
             f"The 200 most traded NSE shares at each date, including those that later collapsed. {SHARES.slots} slots in a paper account of ₹2,00,000. "
-            f"A buy and a sale together cost about {s['charges']:.2f}% of the trade. No interest on idle cash, no income tax.\n", table(shares, res["shares"]), "",
+            f"A buy and a sale together cost about {s['charges']:.2f}% of the trade (0.78% at ₹20,000 a position, less as the account grows). No interest on idle cash, no income tax.\n", table(shares, res["shares"]), "",
             "**Since 2022 only:**\n", table(shares, res["shares"], "2022-01-01"), "", "**Year by year** (* = part of a year):\n", by_year(shares, res["shares"]), "",
             f"The team closed {s['trades']} trades, {s['wins']:.0f}% with a profit. The average winner made {s['win']:+.1f}%, the average loser {s['loss']:+.1f}%, and half were held under {s['days']:.0f} days.\n",
             learning(shares, res["shares"]), "",

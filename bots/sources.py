@@ -325,11 +325,12 @@ def nse_filings(now, days=1):
     d = pd.Timestamp(now).tz_convert(IST)
     a = d - pd.Timedelta(days=days)
     raw = json.loads(get(f"https://www.nseindia.com/api/corporate-announcements?index=equities&from_date={a:%d-%m-%Y}&to_date={d:%d-%m-%Y}", tries=2))
+    import html
     out = []
     for r in raw:
         when = pd.to_datetime(r.get("an_dt"), format="%d-%b-%Y %H:%M:%S", errors="coerce")
         if pd.isna(when) or not r.get("symbol"):
             continue
         out.append({"source": "NSE filing", "symbol": r["symbol"].strip(), "time": when.tz_localize(IST).tz_convert("UTC"),
-                    "title": f"{r.get('desc') or ''}: {r.get('attchmntText') or ''}"[:400]})
+                    "title": html.unescape(f"{r.get('desc') or ''}: {r.get('attchmntText') or ''}")[:400]})
     return [r for r in out if r["time"] <= pd.Timestamp(now)]

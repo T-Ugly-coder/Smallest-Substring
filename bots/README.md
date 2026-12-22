@@ -15,6 +15,7 @@ their votes. **Paper trades only:** no broker is connected and the code has no w
    All start with ₹2,00,000 on paper and pay the same charges.
 4. **Too early to tell / Ahead / Not shown to work:** the rule for this was fixed before the first trade. For shares it needs
    126 market days and 100 closed trades, for Bitcoin 365 days, and a lead that luck wouldn't explain.
+   In the past test the team closed about 47 trades a year, so expect a verdict on shares after about two years, not weeks.
 
 ## How it learns
 

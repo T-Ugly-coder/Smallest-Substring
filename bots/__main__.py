@@ -17,7 +17,7 @@ def saved_tone():
     return pd.read_csv(f, index_col=0, parse_dates=True).iloc[:, 0] if os.path.exists(f) else None
 
 
-def get_shares(now, log=None):
+def get_shares(now):
     today = pd.Timestamp(now).tz_convert(sources.IST).date()
     raw, failed = sources.nse_days(today)
     names = sources.nse_names()
@@ -74,7 +74,8 @@ def daily(now, again=False):
         paper.learned(m, r, state)
         markets["shares"], results["shares"] = m, r
         problems += notes + more
-        done["shares"] = today
+        if not notes:           # a day's file was missing: a holiday, or worth the second try
+            done["shares"] = today
     except Exception as e:
         traceback.print_exc()
         problems.append(f"Indian shares were skipped: {e}"[:200])
