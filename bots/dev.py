@@ -1,0 +1,18 @@
+import sys, time, datetime as dt; sys.path.insert(0, ".")
+import pandas as pd, numpy as np
+from bots import sources as S, panel as P
+t0=time.time(); T=lambda m: print(f"[{time.time()-t0:.0f}s] {m}", flush=True)
+now=pd.Timestamp.now("UTC"); today=now.tz_convert(S.IST).date()
+raw,f=S.nse_days(today); T(f"nse {len(raw)} rows {raw.date.nunique()} days failed={f[:5]} n={len(f)}")
+a=S.corporate_actions(today); T(f"actions {len(a)} by year {a.date.dt.year.value_counts().sort_index().to_dict()}"); print(a.sample(12,random_state=1).to_string())
+n=S.nse_names(); T(f"names {len(n['names'])} changes {len(n['changes'])} funds {len(n['funds'])}")
+p=P.build(raw,a,n); T(f"panel {p.close.shape} member per day {p.member.sum(1)[::200]}")
+print(len(p.notes)); print("\n".join(p.notes[-80:]))
+last=np.where(p.member[-1])[0]; print(" ".join(p.symbols[last]))
+print("fund", p.fund_close[[0,500,1000,-1]])
+r=p.close[1:]/p.close[:-1]-1; b=np.argwhere((abs(r)>.35)&p.member[1:]); print("big moves",len(b)); print([(p.symbols[j],str(p.dates[i+1].date()),round(r[i,j],2)) for i,j in b][:60])
+tone,no=S.news_tone(today); T(f"tone {len(tone)} {tone.index.min()} {tone.index.max()} {no}")
+for bar in ("1Dutc","1H"): c=S.btc_candles(bar,int(now.timestamp()*1000)); T(f"btc {bar} {len(c)} from {pd.Timestamp(c.ts.iloc[0],unit='ms')} to {pd.Timestamp(c.ts.iloc[-1],unit='ms')} gaps {(c.ts.diff().dropna()!=c.ts.diff().median()).sum()}")
+h,no=S.headlines(S.INDIA_FEEDS,now); T(f"india headlines {len(h)} {pd.Series([x['source'] for x in h]).value_counts().to_dict()} {no}")
+h,no=S.headlines(S.BTC_FEEDS,now); T(f"btc headlines {len(h)} {no}")
+fl=S.nse_filings(now); T(f"filings {len(fl)}"); print([x['title'][:90] for x in fl[::max(1,len(fl)//25)]])

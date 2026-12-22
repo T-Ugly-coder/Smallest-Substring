@@ -7,8 +7,14 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
+    env: {BOTS_CACHE: "${{ github.workspace }}/.bots_cache"}
     steps:
       - uses: actions/checkout@v4
-        with: {filter: 'blob:none', sparse-checkout: "bots\n"}
-      - run: python3 bots/probe.py
+        with: {filter: 'blob:none', sparse-checkout: "bots\nquant\ntests\n"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q numpy pandas pytest
+      - uses: actions/cache@v4
+        with: {path: .bots_cache, key: "bots-${{ github.run_id }}", restore-keys: "bots-"}
+      - run: python bots/dev.py
