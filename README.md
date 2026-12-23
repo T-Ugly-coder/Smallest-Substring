@@ -17,12 +17,13 @@ minute-by-minute data that the exchanges don't keep as history.
 
 `quant/` tests trading ideas on this data and on years of public prices, with
 fees, spread, slippage, delay and funding. It places no orders and needs no keys.
-**Latest results: [quant/RESULTS.md](quant/RESULTS.md).**
+**Results: [the strategy search](quant/STRATEGY.md) and [the first studies](quant/RESULTS.md).**
 
 ```
 pip install -r quant/requirements.txt
 python -m quant --quality    # holes, late rows and repeats in the recording
-python -m quant              # run every study and rewrite quant/RESULTS.md
+python -m quant              # run the first studies and rewrite quant/RESULTS.md
+python -m quant --search     # search 2 million rules, run the exam, rewrite quant/STRATEGY.md
 python -m pytest tests       # checks of the recorder and of the research code
 ```
 
@@ -34,7 +35,9 @@ python -m pytest tests       # checks of the recorder and of the research code
 | `backtest.py` | turns signals into trades after all costs |
 | `stats.py` | block bootstrap ranges and corrections for trying many rules |
 | `risk.py` | drawdown, cautious bet size, leverage and liquidation odds |
-| `study_recorded.py`, `study_year.py` | the studies: every rule and setting tried is listed there |
+| `search.py` | compiled engine that scores about 100,000 rules a second |
+| `portfolio.py` | many coins at once: trend, relative strength, calm coins, machine learning |
+| `study_recorded.py`, `study_year.py`, `study_search.py` | the studies: every rule and setting tried is listed there |
 
 ## Layout
 
