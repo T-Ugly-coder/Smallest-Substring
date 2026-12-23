@@ -1,16 +1,18 @@
 {
 "hl_last_trade": {
 "tids": [
-920709618819985
+766735193030072,
+719480145324360,
+523250267646618
 ],
-"time": 1798008735054
+"time": 1798009060491
 },
 "hlp_children_done": true,
 "leaderboard_last": 1798007541.1336946,
 "okx_options_last": 1798007555.3116558,
-"rotation": 18,
+"rotation": 30,
 "tracked_active": 297,
-"updated": "2026-12-23T06:52:16.358001+00:00",
+"updated": "2026-12-23T06:57:44.135535+00:00",
 "wallets": {
 "0x003d3bb54c32ea13d6662dc0c65979888bbef1d5": {
 "active": false,
@@ -150,7 +152,7 @@
 ],
 "funding_lag_ms": 2628919,
 "hop": 0,
-"last_account_value": 1272789.599838,
+"last_account_value": 1261751.148238,
 "ledger_cursor": 1796432496392,
 "ledger_edge": [
 "9187c580e8d218e3"
@@ -386,7 +388,7 @@
 ],
 "funding_lag_ms": 103445866,
 "hop": 0,
-"last_account_value": 3239375.194566,
+"last_account_value": 3238318.383257,
 "note": "HLP child vault",
 "parent": null,
 "source": "vault"
@@ -424,7 +426,7 @@
 ],
 "funding_lag_ms": 2650271,
 "hop": 0,
-"last_account_value": 40661.874803,
+"last_account_value": 40783.954553,
 "ledger_cursor": 1797780805445,
 "ledger_edge": [
 "a6fd07df189918a4"
@@ -575,7 +577,7 @@
 ],
 "funding_lag_ms": 2655345,
 "hop": 1,
-"last_account_value": 1240735.554258,
+"last_account_value": 1240284.313433,
 "ledger_cursor": 1797983981804,
 "ledger_edge": [
 "13163a1a3b0ef4a0"
@@ -794,7 +796,7 @@
 ],
 "funding_lag_ms": 110667515,
 "hop": 1,
-"last_account_value": 451943.529418,
+"last_account_value": 452375.568406,
 "ledger_cursor": 1797989785789,
 "ledger_edge": [
 "82bbb7682d845182"
@@ -888,7 +890,7 @@
 ],
 "funding_lag_ms": 2912912,
 "hop": 1,
-"last_account_value": 584501.000879,
+"last_account_value": 608097.533054,
 "ledger_cursor": 1797670145696,
 "ledger_edge": [
 "f62b94816e7a367f"
@@ -1110,7 +1112,7 @@
 ],
 "funding_lag_ms": 2922672,
 "hop": 1,
-"last_account_value": 10064316.335579,
+"last_account_value": 10080404.372811,
 "ledger_cursor": 1797977930970,
 "ledger_edge": [
 "17af89d317009e53"
@@ -1232,7 +1234,7 @@
 ],
 "funding_lag_ms": 2926769,
 "hop": 1,
-"last_account_value": 416918.73746,
+"last_account_value": 416194.357613,
 "ledger_cursor": 1797816005129,
 "ledger_edge": [
 "7c56729fd7b18340"
@@ -1254,7 +1256,7 @@
 ],
 "funding_lag_ms": 2930913,
 "hop": 1,
-"last_account_value": 16856775.66406,
+"last_account_value": 16892656.77322,
 "ledger_cursor": 1797828756835,
 "ledger_edge": [
 "302de87f16abd6ff"
@@ -1436,7 +1438,7 @@
 ],
 "funding_lag_ms": 2935049,
 "hop": 0,
-"last_account_value": 966293.952965,
+"last_account_value": 950895.372965,
 "ledger_cursor": 1797994912367,
 "ledger_edge": [
 "7b86f2e34ba32316"
@@ -1591,7 +1593,7 @@
 ],
 "funding_lag_ms": 2939246,
 "hop": 1,
-"last_account_value": 2108892.102731,
+"last_account_value": 2107486.732071,
 "ledger_cursor": 1797689638357,
 "ledger_edge": [
 "db284bf1b86fe4ea"
@@ -1674,7 +1676,7 @@
 ],
 "funding_lag_ms": 2946710,
 "hop": 1,
-"last_account_value": 1338265.897493,
+"last_account_value": 1337768.24873,
 "ledger_cursor": 1796452430803,
 "ledger_edge": [
 "de7a54423aef2a73"
@@ -1840,7 +1842,7 @@
 "ledger_edge": [
 "f0c79ae86c46603b"
 ],
-"ledger_lag_ms": 633597,
+"ledger_lag_ms": 0,
 "note": "send $11,189",
 "parent": "0xa175cdfea874e94fccae4a9cfc05bf2325401932",
 "source": "transfer"
@@ -1851,13 +1853,13 @@
 "fills_edge": [],
 "fills_lag_ms": 0,
 "first_seen": 1797623671664,
-"funding_cursor": 1797998400022,
+"funding_cursor": 1798005600012,
 "funding_edge": [
-"377502fa10f911be"
+"0b46a4e6e829e67a"
 ],
-"funding_lag_ms": 2754155,
+"funding_lag_ms": 3229670,
 "hop": 0,
-"last_account_value": 201803.617343,
+"last_account_value": 201284.495843,
 "ledger_cursor": 1797671608714,
 "ledger_edge": [
 "ebacd498593efdbc"
@@ -2004,42 +2006,41 @@
 },
 "0x0c1fd4fed8679488afb3b23b2b872971e0001d39": {
 "active": true,
-"fills_cursor": 1797998144615,
+"fills_cursor": 1798008740444,
 "fills_edge": [
-"39d8520576b3b51e",
-"a14e1dbdac07d006",
-"a9bd2f359427fec0"
+"b819ed68a65a3ef1",
+"e32f652be2597d91"
 ],
-"fills_lag_ms": 3011384,
+"fills_lag_ms": 91387,
 "first_seen": 1797631777923,
-"funding_cursor": 1797998400022,
+"funding_cursor": 1798005600012,
 "funding_edge": [
-"03d8b650d3b799b5",
-"0b936837d5de5477",
-"2452e952ce44d264",
-"25a5bc448d4735c1",
-"36f2abdd86b8b807",
-"3a4bee7ed92c4fc9",
-"43f137b2dfb55e22",
-"5bce6fbc4b6615a9",
-"626e4d055a256348",
-"70b158e48129ab60",
-"768b8b38dc35d159",
-"7aaac312c21f3ba1",
-"7e2ad7dc3abd6705",
-"90963ca04c02ce89",
-"a63cb1f75a94cc66",
-"ba52c359154ec5ed",
-"d91cfcef971ab6e0",
-"deece336ab9204ab",
-"e81a11dc444c1824",
-"f59938127e4a94b3",
-"f8e445197853970b",
-"faa247dd3c543d08"
+"0dfd838822d9b490",
+"131c32b389572bdd",
+"281afc5840ac5fee",
+"2fda5b6d8a66cf56",
+"3bd7517eebe2951b",
+"3f714fc4d8374e53",
+"428b12cc618ff672",
+"48de686b55867db1",
+"5031f9885458f7e6",
+"65904c730ceb5b4c",
+"69218527922e0a21",
+"76ca2e468be807ae",
+"8bedaf98f259214a",
+"96a7438f40daa540",
+"9f8006e4e9cc83a0",
+"a71157ca8ff239c2",
+"aaf95f5e99a54672",
+"ab64bba2e5566dd5",
+"aefc7efaef6fd47f",
+"bb899f76f638477e",
+"c6d017f4b1bb9ffa",
+"efbe5b905860ee1c"
 ],
-"funding_lag_ms": 2758869,
+"funding_lag_ms": 3234686,
 "hop": 2,
-"last_account_value": 1045289.708328,
+"last_account_value": 1061802.007298,
 "ledger_cursor": 1797679735457,
 "ledger_edge": [
 "67e5a98872dce18f"
@@ -2252,11 +2253,11 @@
 ],
 "fills_lag_ms": 0,
 "first_seen": 1797623671665,
-"funding_cursor": 1797998400022,
+"funding_cursor": 1798005600012,
 "funding_edge": [
-"7aeab0a552167bb2"
+"ec114bcf7a878a9b"
 ],
-"funding_lag_ms": 2770549,
+"funding_lag_ms": 3246335,
 "hop": 0,
 "last_account_value": 0.0,
 "ledger_cursor": 1797945577742,
@@ -2354,67 +2355,68 @@
 },
 "0x0eecd62efb05009e2b72964b4bcdbcf653afd4c5": {
 "active": true,
-"fills_cursor": 1797990848909,
+"fills_cursor": 1798008305792,
 "fills_edge": [
-"2916a4837e75680c"
+"4226b434cb54c62d",
+"4af3502cc86d9bea"
 ],
-"fills_lag_ms": 10345625,
+"fills_lag_ms": 564572,
 "first_seen": 1797630373832,
-"funding_cursor": 1797998400022,
+"funding_cursor": 1798005600012,
 "funding_edge": [
-"08e5f994df603be2",
-"0ba348cd2825b9f8",
-"11796c1545fd683c",
-"13ccebc55a1c2490",
-"172158fd6c554ffa",
-"18d2af109a482122",
-"24092785e67a3f04",
-"283e12776b356ed7",
-"2a5a9c2f2674c224",
-"2c275344bc4649ff",
-"387c259c5047b5c8",
-"3fa724b0fefa91e2",
-"5f57a2cd046082b7",
-"643bbc31d7b841a7",
-"6eeae61006c903ab",
-"70b63680f1517a32",
-"719111fd7476755b",
-"73e7cada149573a0",
-"88fae584827f4b2b",
-"8b3853a746f676b2",
-"957fe402c024c788",
-"961cc15361b2ac74",
-"a08dac9e94cce196",
-"a38eac36f8378ee7",
-"a53ef52a3438e180",
-"acd3484adfd7c3e7",
-"b1e096ea7eac8f9b",
-"b2d8f0338d093f2f",
-"b912df49f6a46485",
-"bb77a5ec26f6a83f",
-"c0864c9542ff5866",
-"c4aa162ae585635f",
-"cc30ef7fdfd79770",
-"ce07173a096739a5",
-"cfbd81db07239e21",
-"d3e9b356bdbfb854",
-"d958fe4e505663f4",
-"da7cc2ba34be3024",
-"e3c7920e7730d807",
-"e7a93389f950a890",
-"ec71bb96d9aa18a6",
-"f87bd26a82995dfd",
-"fb50f8a6858c9dc6",
-"fba2f444a0035c3a"
+"0ba001f0f8225749",
+"143d84507617a6c2",
+"1c81c421c7c377de",
+"1f32760f009e6a72",
+"23ec3710b081181f",
+"273c3f1e0617398c",
+"2c69aa5f037db234",
+"34b0ab7a18030d99",
+"3e24a01eb1691754",
+"41b9bf01efff56fa",
+"4928514de7855cca",
+"4d455739ca5804a5",
+"4d70feb75cb31de9",
+"4deba221aa3ded50",
+"61d2d48b5fc9976d",
+"6325b5f81bb6c9fc",
+"6a31403f5ebcd7bd",
+"74f8dfc30ee7832d",
+"76e9695e18a06efd",
+"8699b31432944f98",
+"88641a6909e04bce",
+"8ccb353ee79a1d73",
+"93d815c0bb4e9abb",
+"96b7070292af3c63",
+"9b5169e33f530506",
+"af0637adfd598c98",
+"b398637d02e2b62d",
+"b3d695e3cef5c009",
+"b97be8142cfc9d79",
+"bc205b507afd162f",
+"bce5c3e1a5eda7c6",
+"c05aa0d7f4a1c473",
+"c2783c9d1239e72a",
+"c37cadfe412aa833",
+"c88dd86c061c7c49",
+"cb6976fc67b6fad1",
+"d951eed3fdef5860",
+"db7c47c42f1f5a0d",
+"e78b262b2b4ea079",
+"f31bf696d966ba17",
+"f34a051e92956cfa",
+"f7edfffa95b5d385",
+"fc45cdf214da780e",
+"fd2ca278b7b212c1"
 ],
-"funding_lag_ms": 2797579,
+"funding_lag_ms": 3273420,
 "hop": 1,
-"last_account_value": 1460299.293955,
-"ledger_cursor": 1797954298802,
+"last_account_value": 1463771.501468,
+"ledger_cursor": 1798005286060,
 "ledger_edge": [
-"12e03fc83e0100da"
+"225ac63dcd39df32"
 ],
-"ledger_lag_ms": 0,
+"ledger_lag_ms": 3585765,
 "note": "subAccountTransfer $77,548",
 "parent": "0x7839e2f2c375dd2935193f2736167514efff9916",
 "source": "transfer"
@@ -2536,19 +2538,19 @@
 },
 "0x0fd468a73084daa6ea77a9261e40fdec3e67e0c7": {
 "active": true,
-"fills_cursor": 1798000799092,
+"fills_cursor": 1798008266960,
 "fills_edge": [
-"8c5cdb6fea23ca11"
+"bce40882365a4d8e"
 ],
-"fills_lag_ms": 400374,
+"fills_lag_ms": 608138,
 "first_seen": 1797640377169,
-"funding_cursor": 1797998400022,
+"funding_cursor": 1798005600012,
 "funding_edge": [
-"addfd3ae556fc896"
+"080ad0beb35a4256"
 ],
-"funding_lag_ms": 2802278,
+"funding_lag_ms": 3277872,
 "hop": 2,
-"last_account_value": 1448031.555272,
+"last_account_value": 1447879.260422,
 "ledger_cursor": 1797974932670,
 "ledger_edge": [
 "b11875340ccacbea"
@@ -2669,14 +2671,14 @@
 ],
 "fills_lag_ms": 0,
 "first_seen": 1797623671664,
-"funding_cursor": 1797998400022,
+"funding_cursor": 1798005600012,
 "funding_edge": [
-"ae2318653bea2cf3",
-"c22ffe2db52a0446"
+"053afd68930d23ea",
+"f14e00e190304178"
 ],
-"funding_lag_ms": 3056914,
+"funding_lag_ms": 3286134,
 "hop": 0,
-"last_account_value": 3374929.865607,
+"last_account_value": 3375034.865607,
 "ledger_cursor": 1797543207469,
 "ledger_edge": [
 "28fd5b9c0269af36"
@@ -3142,7 +3144,7 @@
 ],
 "funding_lag_ms": 3069380,
 "hop": 1,
-"last_account_value": 149645.365754,
+"last_account_value": 149725.233674,
 "ledger_cursor": 1797973918209,
 "ledger_edge": [
 "896480c8c73f27fe"
@@ -3678,7 +3680,7 @@
 ],
 "funding_lag_ms": 3084842,
 "hop": 1,
-"last_account_value": 147550.425128,
+"last_account_value": 147608.634588,
 "ledger_cursor": 1795676393765,
 "ledger_edge": [
 "7d6d2b451a8367d5"
@@ -3706,7 +3708,7 @@
 ],
 "funding_lag_ms": 3089048,
 "hop": 1,
-"last_account_value": 1246864.611818,
+"last_account_value": 1243385.502528,
 "ledger_cursor": 1797528502891,
 "ledger_edge": [
 "9c2465a5e8874e94"
@@ -5813,7 +5815,7 @@
 ],
 "funding_lag_ms": 3356707,
 "hop": 0,
-"last_account_value": 12517036.719624,
+"last_account_value": 12528596.639183,
 "ledger_cursor": 1796685159135,
 "ledger_edge": [
 "402d74c52705b534"
@@ -6185,7 +6187,7 @@
 ],
 "funding_lag_ms": 3370982,
 "hop": 0,
-"last_account_value": 1620768.593211,
+"last_account_value": 1617385.593211,
 "ledger_cursor": 1797446562358,
 "ledger_edge": [
 "5df60f9edeff5e34"
@@ -6361,7 +6363,7 @@
 ],
 "funding_lag_ms": 3375040,
 "hop": 0,
-"last_account_value": 70303.655384,
+"last_account_value": 70256.669474,
 "ledger_cursor": 1797880315448,
 "ledger_edge": [
 "822606a22a0a40bb"
@@ -6484,7 +6486,7 @@
 ],
 "funding_lag_ms": 3379194,
 "hop": 1,
-"last_account_value": 5506828.635765,
+"last_account_value": 5509246.953765,
 "ledger_cursor": 1797961712988,
 "ledger_edge": [
 "3c8a31677a475a34"
@@ -6518,7 +6520,7 @@
 ],
 "funding_lag_ms": 3383304,
 "hop": 0,
-"last_account_value": 15694949.266308,
+"last_account_value": 15691618.236268,
 "ledger_cursor": 1797976947352,
 "ledger_edge": [
 "bb0ec7d84fe76607"
@@ -7227,7 +7229,7 @@
 ],
 "funding_lag_ms": 0,
 "hop": 2,
-"last_account_value": 144754.155747,
+"last_account_value": 144755.011007,
 "ledger_cursor": 1797977005524,
 "ledger_edge": [
 "8073faf03abe74cb"
@@ -7803,7 +7805,7 @@
 ],
 "funding_lag_ms": 3400940,
 "hop": 1,
-"last_account_value": 1742636.843755,
+"last_account_value": 1741968.732022,
 "ledger_cursor": 1797993927039,
 "ledger_edge": [
 "4bad65a1dbac80fb"
@@ -8450,7 +8452,7 @@
 ],
 "funding_lag_ms": 25256656,
 "hop": 2,
-"last_account_value": 814182.113662,
+"last_account_value": 813809.490528,
 "ledger_cursor": 1797983981804,
 "ledger_edge": [
 "13163a1a3b0ef4a0"
@@ -8971,7 +8973,7 @@
 ],
 "funding_lag_ms": 90079548,
 "hop": 0,
-"last_account_value": 3035784.1488,
+"last_account_value": 3036741.810965,
 "note": "HLP child vault",
 "parent": null,
 "source": "vault"
@@ -9081,7 +9083,7 @@
 ],
 "funding_lag_ms": 92125,
 "hop": 0,
-"last_account_value": 1323315.708795,
+"last_account_value": 1319917.331015,
 "ledger_cursor": 1797083350018,
 "ledger_edge": [
 "8249eb323701498f"
@@ -9156,7 +9158,7 @@
 ],
 "funding_lag_ms": 96395,
 "hop": 1,
-"last_account_value": 173075.741306,
+"last_account_value": 172030.979186,
 "ledger_cursor": 1795621778686,
 "ledger_edge": [
 "fe0c793e5c972eda"
@@ -9288,7 +9290,7 @@
 ],
 "funding_lag_ms": 107030,
 "hop": 1,
-"last_account_value": 685703.077254,
+"last_account_value": 685808.154251,
 "ledger_cursor": 1797941871173,
 "ledger_edge": [
 "1a5c033c8ba1e988"
@@ -9366,7 +9368,7 @@
 ],
 "funding_lag_ms": 0,
 "hop": 0,
-"last_account_value": 702209.500554,
+"last_account_value": 700472.642544,
 "ledger_cursor": 1796827535505,
 "ledger_edge": [
 "3a848e04929fd26b"
@@ -10030,7 +10032,7 @@
 ],
 "funding_lag_ms": 116293,
 "hop": 0,
-"last_account_value": 3095473.905695,
+"last_account_value": 3095892.08021,
 "ledger_cursor": 1796490225021,
 "ledger_edge": [
 "5c47adb986cc9ff6"
@@ -10224,7 +10226,7 @@
 ],
 "funding_lag_ms": 61593574,
 "hop": 0,
-"last_account_value": 240188.575428,
+"last_account_value": 237804.317008,
 "ledger_cursor": 1795410304333,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
@@ -10532,7 +10534,7 @@
 ],
 "funding_lag_ms": 402205,
 "hop": 0,
-"last_account_value": 4584130.395918,
+"last_account_value": 4565656.578844,
 "ledger_cursor": 1797522643164,
 "ledger_edge": [
 "d9bfdd8ada31aab4"
@@ -10792,7 +10794,7 @@
 ],
 "funding_lag_ms": 410538,
 "hop": 1,
-"last_account_value": 178837.886627,
+"last_account_value": 178990.212157,
 "ledger_cursor": 1797680802138,
 "ledger_edge": [
 "5f517438cc70f7ef"
@@ -10906,7 +10908,7 @@
 ],
 "funding_lag_ms": 432571,
 "hop": 1,
-"last_account_value": 688437.530096,
+"last_account_value": 687518.777719,
 "ledger_cursor": 1797973919619,
 "ledger_edge": [
 "72a31e0d04e5aa76"
@@ -10930,7 +10932,7 @@
 ],
 "funding_lag_ms": 436877,
 "hop": 0,
-"last_account_value": 4313308.971508,
+"last_account_value": 4309106.744598,
 "ledger_cursor": 1795037142460,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
@@ -11006,7 +11008,7 @@
 ],
 "funding_lag_ms": 441706,
 "hop": 1,
-"last_account_value": 10958915.1302,
+"last_account_value": 10966595.08045,
 "ledger_cursor": 1797993386101,
 "ledger_edge": [
 "27069a04d0d2424b"
@@ -11151,7 +11153,7 @@
 ],
 "funding_lag_ms": 686879,
 "hop": 1,
-"last_account_value": 404421.714497,
+"last_account_value": 404724.121948,
 "ledger_cursor": 1797902271879,
 "ledger_edge": [
 "b973270ee3dae280"
@@ -11319,7 +11321,7 @@
 ],
 "funding_lag_ms": 695811,
 "hop": 1,
-"last_account_value": 170790.013774,
+"last_account_value": 170870.610587,
 "ledger_cursor": 1796645372813,
 "ledger_edge": [
 "6f2af5976aa13352"
@@ -11402,7 +11404,7 @@
 ],
 "funding_lag_ms": 700058,
 "hop": 1,
-"last_account_value": 273205.016993,
+"last_account_value": 272936.012943,
 "ledger_cursor": 1796968234243,
 "ledger_edge": [
 "65f38f7ba45d6881"
@@ -11548,7 +11550,7 @@
 ],
 "funding_lag_ms": 704191,
 "hop": 1,
-"last_account_value": 603156.519545,
+"last_account_value": 603803.9804,
 "ledger_cursor": 1797287548676,
 "ledger_edge": [
 "3771f11a1237392b"
@@ -11580,7 +11582,7 @@
 ],
 "funding_lag_ms": 708530,
 "hop": 1,
-"last_account_value": 2935280.759029,
+"last_account_value": 2926475.901439,
 "ledger_cursor": 1798002659618,
 "ledger_edge": [
 "c6b008f6a6e90100"
@@ -11629,7 +11631,7 @@
 ],
 "funding_lag_ms": 712663,
 "hop": 1,
-"last_account_value": 1096420.137896,
+"last_account_value": 1096482.326637,
 "ledger_cursor": 1796289034584,
 "ledger_edge": [
 "6bf9020be69af0cf"
@@ -11712,7 +11714,7 @@
 ],
 "funding_lag_ms": 717145,
 "hop": 0,
-"last_account_value": 16696399.931905,
+"last_account_value": 16687955.306154,
 "ledger_cursor": 1796427806988,
 "ledger_edge": [
 "010c5dee16525fe0"
@@ -11760,7 +11762,7 @@
 ],
 "funding_lag_ms": 724595,
 "hop": 0,
-"last_account_value": 3453900.589164,
+"last_account_value": 3455993.809938,
 "ledger_cursor": 1797523386868,
 "ledger_edge": [
 "b569abe57b24c2ce"
@@ -12091,7 +12093,7 @@
 ],
 "funding_lag_ms": 734345,
 "hop": 2,
-"last_account_value": 475655.043024,
+"last_account_value": 475727.160234,
 "ledger_cursor": 1797978742532,
 "ledger_edge": [
 "53589646174bd268"
@@ -12216,7 +12218,7 @@
 ],
 "funding_lag_ms": 738596,
 "hop": 0,
-"last_account_value": 104294.082347,
+"last_account_value": 104378.464527,
 "ledger_cursor": 1797845115013,
 "ledger_edge": [
 "85487ae2261b4cc7"
@@ -12357,7 +12359,7 @@
 ],
 "funding_lag_ms": 1013029,
 "hop": 1,
-"last_account_value": 173870.30155,
+"last_account_value": 173857.81659,
 "ledger_cursor": 1795548165010,
 "ledger_edge": [
 "053130feeb65adac"
@@ -14415,7 +14417,7 @@
 ],
 "funding_lag_ms": 1024698,
 "hop": 1,
-"last_account_value": 107163.032784,
+"last_account_value": 107874.642727,
 "ledger_cursor": 1796125142986,
 "ledger_edge": [
 "41d408debb6b7b5a"
@@ -14742,7 +14744,7 @@
 ],
 "funding_lag_ms": 1045869,
 "hop": 1,
-"last_account_value": 457532.361334,
+"last_account_value": 457275.106884,
 "ledger_cursor": 1796815353194,
 "ledger_edge": [
 "1492e4167463aa53"
@@ -14835,7 +14837,7 @@
 ],
 "funding_lag_ms": 1329095,
 "hop": 1,
-"last_account_value": 149089.093449,
+"last_account_value": 149133.202652,
 "ledger_cursor": 1797848483589,
 "ledger_edge": [
 "2d39c3602e051364"
@@ -15196,7 +15198,7 @@
 ],
 "funding_lag_ms": 397330802,
 "hop": 1,
-"last_account_value": 303860.167677,
+"last_account_value": 303503.510411,
 "ledger_cursor": 1797991543869,
 "ledger_edge": [
 "480d0bfd8c2f3ee6"
@@ -15331,7 +15333,7 @@
 ],
 "funding_lag_ms": 1333298,
 "hop": 0,
-"last_account_value": 1607338.666562,
+"last_account_value": 1605838.666562,
 "ledger_cursor": 1795037446286,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
@@ -15700,7 +15702,7 @@
 ],
 "funding_lag_ms": 1360205,
 "hop": 1,
-"last_account_value": 6168822.752244,
+"last_account_value": 6167691.721014,
 "ledger_cursor": 1798003345978,
 "ledger_edge": [
 "14ceecfaef43a91c"
@@ -15970,7 +15972,7 @@
 ],
 "funding_lag_ms": 1390226,
 "hop": 0,
-"last_account_value": 166847.146231,
+"last_account_value": 168351.974304,
 "ledger_cursor": 1797301709444,
 "ledger_edge": [
 "877f18dd49710eb7"
@@ -16242,7 +16244,7 @@
 ],
 "funding_lag_ms": 1401515,
 "hop": 1,
-"last_account_value": 446132.874333,
+"last_account_value": 446164.069338,
 "ledger_cursor": 1797977936326,
 "ledger_edge": [
 "d7e7c3285f56b569"
@@ -16561,7 +16563,7 @@
 ],
 "funding_lag_ms": 1418577,
 "hop": 1,
-"last_account_value": 475425.544948,
+"last_account_value": 476383.904162,
 "ledger_cursor": 1797660661226,
 "ledger_edge": [
 "38ee55d7819ef0e6"
@@ -16618,7 +16620,7 @@
 ],
 "funding_lag_ms": 1425724,
 "hop": 1,
-"last_account_value": 539699.996737,
+"last_account_value": 539005.422844,
 "ledger_cursor": 1797947009783,
 "ledger_edge": [
 "134cd9b5df50be65"
@@ -17045,7 +17047,7 @@
 ],
 "funding_lag_ms": 1626754,
 "hop": 1,
-"last_account_value": 924895.614486,
+"last_account_value": 924842.121127,
 "ledger_cursor": 1797886606019,
 "ledger_edge": [
 "dbec3e859a0537ae"
@@ -17310,7 +17312,7 @@
 ],
 "funding_lag_ms": 1629857,
 "hop": 0,
-"last_account_value": 86549.855822,
+"last_account_value": 85357.346582,
 "ledger_cursor": 1797861919046,
 "ledger_edge": [
 "33056734001daba1"
@@ -17527,7 +17529,7 @@
 ],
 "funding_lag_ms": 1642235,
 "hop": 0,
-"last_account_value": 8802411.307618,
+"last_account_value": 8852717.529458,
 "ledger_cursor": 1796483253396,
 "ledger_edge": [
 "2659426d46a4a5af"
@@ -17809,7 +17811,7 @@
 ],
 "funding_lag_ms": 1653334,
 "hop": 0,
-"last_account_value": 2604553.914583,
+"last_account_value": 2589199.60676,
 "ledger_cursor": 1795037767973,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
@@ -17863,7 +17865,7 @@
 ],
 "funding_lag_ms": 1657804,
 "hop": 1,
-"last_account_value": 878963.992559,
+"last_account_value": 876036.494341,
 "ledger_cursor": 1797660649009,
 "ledger_edge": [
 "cfc6ac5ee1edf863"
@@ -18228,7 +18230,7 @@
 ],
 "funding_lag_ms": 1929828,
 "hop": 1,
-"last_account_value": 6600796.535812,
+"last_account_value": 6594268.045506,
 "ledger_cursor": 1797518382110,
 "ledger_edge": [
 "886a919105333241"
@@ -18368,7 +18370,7 @@
 ],
 "funding_lag_ms": 1931698,
 "hop": 1,
-"last_account_value": 17818988.845249,
+"last_account_value": 17793310.14645,
 "ledger_cursor": 1797979207356,
 "ledger_edge": [
 "286825e576ef8f91"
@@ -19041,7 +19043,7 @@
 ],
 "funding_lag_ms": 106346692,
 "hop": 1,
-"last_account_value": 279743.959805,
+"last_account_value": 279577.515561,
 "ledger_cursor": 1797990565416,
 "ledger_edge": [
 "ff7c9815bcd7f8b2"
@@ -19304,7 +19306,7 @@
 ],
 "funding_lag_ms": 1955401,
 "hop": 0,
-"last_account_value": 2471732.320712,
+"last_account_value": 2449936.496807,
 "ledger_cursor": 1797986239829,
 "ledger_edge": [
 "b06178e959045f20"
@@ -19368,7 +19370,7 @@
 ],
 "funding_lag_ms": 1964566,
 "hop": 0,
-"last_account_value": 70301.506992,
+"last_account_value": 70079.495229,
 "ledger_cursor": 1797965596849,
 "ledger_edge": [
 "916fcdd07e8dffd9"
@@ -19510,7 +19512,7 @@
 ],
 "funding_lag_ms": 0,
 "hop": 2,
-"last_account_value": 500242.85321,
+"last_account_value": 500242.89057,
 "ledger_cursor": 1797974668168,
 "ledger_edge": [
 "950d9c5868ff3988",
@@ -20191,7 +20193,7 @@
 ],
 "funding_lag_ms": 2233460,
 "hop": 1,
-"last_account_value": 166301.069494,
+"last_account_value": 166262.243996,
 "ledger_cursor": 1797266971557,
 "ledger_edge": [
 "d49860980366418e"
@@ -20243,7 +20245,7 @@
 ],
 "funding_lag_ms": 2234191,
 "hop": 1,
-"last_account_value": 1122517.103445,
+"last_account_value": 1122395.095992,
 "ledger_cursor": 1796452430803,
 "ledger_edge": [
 "8651d89727669a4f"
@@ -20274,7 +20276,7 @@
 ],
 "funding_lag_ms": 2236421,
 "hop": 1,
-"last_account_value": 904415.907585,
+"last_account_value": 904778.522074,
 "ledger_cursor": 1797895859577,
 "ledger_edge": [
 "53d1b19b3a1856fc"
@@ -21051,7 +21053,7 @@
 ],
 "funding_lag_ms": 655718421,
 "hop": 0,
-"last_account_value": 4733241.802126,
+"last_account_value": 4734136.966634,
 "ledger_cursor": 1797518857331,
 "ledger_edge": [
 "ba586eb50eb1a890"
@@ -21137,7 +21139,7 @@
 ],
 "funding_lag_ms": 2250074,
 "hop": 0,
-"last_account_value": 2398380.315497,
+"last_account_value": 2396347.818737,
 "ledger_cursor": 1797787630701,
 "ledger_edge": [
 "6d14b9a01583c453"
@@ -21215,7 +21217,7 @@
 ],
 "funding_lag_ms": 2254243,
 "hop": 0,
-"last_account_value": 435274.780022,
+"last_account_value": 433102.069611,
 "ledger_cursor": 1796846999781,
 "ledger_edge": [
 "0ae956b722f42f65"
@@ -21369,7 +21371,7 @@
 ],
 "funding_lag_ms": 2263031,
 "hop": 1,
-"last_account_value": 232712.56992,
+"last_account_value": 233197.93075,
 "ledger_cursor": 1798004207512,
 "ledger_edge": [
 "b81f10deafc9043b"
@@ -21888,7 +21890,7 @@
 ],
 "funding_lag_ms": 2527764,
 "hop": 0,
-"last_account_value": 2065224.581771,
+"last_account_value": 2062181.177071,
 "ledger_cursor": 1797930648232,
 "ledger_edge": [
 "becbff020addf284"
@@ -21979,7 +21981,7 @@
 ],
 "funding_lag_ms": 2536757,
 "hop": 1,
-"last_account_value": 8090275.149364,
+"last_account_value": 8054435.011433,
 "ledger_cursor": 1798004481673,
 "ledger_edge": [
 "56e088c3b0086e60"
@@ -22030,7 +22032,7 @@
 ],
 "funding_lag_ms": 2540898,
 "hop": 1,
-"last_account_value": 1470060.796837,
+"last_account_value": 1494867.618487,
 "ledger_cursor": 1797989472925,
 "ledger_edge": [
 "a9d976e11db0f932"
@@ -22167,7 +22169,7 @@
 ],
 "funding_lag_ms": 2549242,
 "hop": 0,
-"last_account_value": 328325.746,
+"last_account_value": 330742.62445,
 "ledger_cursor": 1795223673208,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
@@ -22243,7 +22245,7 @@
 ],
 "funding_lag_ms": 2556562,
 "hop": 0,
-"last_account_value": 19990516.523939,
+"last_account_value": 19922457.031575,
 "ledger_cursor": 1797991847703,
 "ledger_edge": [
 "cba2db4bce24b090"
@@ -22296,7 +22298,7 @@
 ],
 "funding_lag_ms": 2562177,
 "hop": 1,
-"last_account_value": 2208424.362572,
+"last_account_value": 2203257.143249,
 "ledger_cursor": 1797202289872,
 "ledger_edge": [
 "4cde8c02c8a9f167"
@@ -22415,7 +22417,7 @@
 ],
 "funding_lag_ms": 2566304,
 "hop": 0,
-"last_account_value": 14989.768376,
+"last_account_value": 14519.768376,
 "ledger_cursor": 1795861562391,
 "ledger_edge": [
 "db9f3c5a2fa6e3c8"
@@ -22457,7 +22459,7 @@
 ],
 "funding_lag_ms": 2570513,
 "hop": 0,
-"last_account_value": 112665.104683,
+"last_account_value": 114506.652289,
 "ledger_cursor": 1797872539407,
 "ledger_edge": [
 "6ec55b84628770b0"
@@ -23720,7 +23722,7 @@
 ],
 "funding_lag_ms": 2847452,
 "hop": 0,
-"last_account_value": 187101.195908,
+"last_account_value": 187526.08681,
 "ledger_cursor": 1797979207356,
 "ledger_edge": [
 "286825e576ef8f91"
@@ -23873,7 +23875,7 @@
 ],
 "funding_lag_ms": 2855868,
 "hop": 0,
-"last_account_value": 2920972.859841,
+"last_account_value": 2934490.944001,
 "ledger_cursor": 1797621371214,
 "ledger_edge": [
 "d66477f8a3de2b3e"
@@ -23919,7 +23921,7 @@
 "funding_edge": [],
 "funding_lag_ms": 0,
 "hop": 0,
-"last_account_value": 66004.693077,
+"last_account_value": 60278.693077,
 "ledger_cursor": 1798004847865,
 "ledger_edge": [
 "48a170dac0ae3201"
@@ -24044,7 +24046,7 @@
 ],
 "funding_lag_ms": 1960731,
 "hop": 0,
-"last_account_value": 673327.438938,
+"last_account_value": 676589.281648,
 "ledger_cursor": 1797406663844,
 "ledger_edge": [
 "6ff05409a93a9f9a"
@@ -24212,7 +24214,7 @@
 ],
 "funding_lag_ms": 2873252,
 "hop": 0,
-"last_account_value": 4313138.804122,
+"last_account_value": 4314379.869439,
 "ledger_cursor": 1796428031833,
 "ledger_edge": [
 "fdeec293362f65a9"
@@ -24302,7 +24304,7 @@
 ],
 "funding_lag_ms": 3144528,
 "hop": 1,
-"last_account_value": 938716.481584,
+"last_account_value": 948434.202906,
 "ledger_cursor": 1797339911571,
 "ledger_edge": [
 "5f26c5964ea3cf39"
@@ -24714,7 +24716,7 @@
 ],
 "funding_lag_ms": 3146713,
 "hop": 1,
-"last_account_value": 184791.53146,
+"last_account_value": 184803.296924,
 "ledger_cursor": 1796378166525,
 "ledger_edge": [
 "642bd6a1f0a0c636"
@@ -24780,7 +24782,7 @@
 ],
 "funding_lag_ms": 3151038,
 "hop": 0,
-"last_account_value": 1714686.800007,
+"last_account_value": 1707200.500867,
 "ledger_cursor": 1796538540708,
 "ledger_edge": [
 "0597be8349a395c3"
@@ -24859,7 +24861,7 @@
 ],
 "funding_lag_ms": 3155148,
 "hop": 0,
-"last_account_value": 0.061835,
+"last_account_value": 0.061515,
 "ledger_cursor": 1796433568190,
 "ledger_edge": [
 "af51b6ce90f9577d"
@@ -25805,7 +25807,7 @@
 ],
 "funding_lag_ms": 3171754,
 "hop": 0,
-"last_account_value": 780822.629897,
+"last_account_value": 781008.455831,
 "ledger_cursor": 1795205431884,
 "ledger_edge": [
 "c05c2588cc516a2e"
@@ -25992,7 +25994,7 @@
 ],
 "funding_lag_ms": 3175959,
 "hop": 0,
-"last_account_value": 1201393.190246,
+"last_account_value": 1198055.224486,
 "ledger_cursor": 1796476976380,
 "ledger_edge": [
 "0a50a34e1105f6e6"
@@ -26149,7 +26151,7 @@
 ],
 "funding_lag_ms": 3180295,
 "hop": 0,
-"last_account_value": 774352.275558,
+"last_account_value": 782437.675308,
 "ledger_cursor": 1796601785616,
 "ledger_edge": [
 "fda3ed9b2f610e5a"
@@ -26438,7 +26440,7 @@
 ],
 "funding_lag_ms": 3447276,
 "hop": 1,
-"last_account_value": 355587.099329,
+"last_account_value": 355560.110345,
 "ledger_cursor": 1797668155382,
 "ledger_edge": [
 "00d3d9f4bfa7de64"
@@ -26651,7 +26653,7 @@
 ],
 "funding_lag_ms": 3450448,
 "hop": 1,
-"last_account_value": 951409.011948,
+"last_account_value": 951728.341268,
 "ledger_cursor": 1797773687254,
 "ledger_edge": [
 "efe6e381fe59e5f5"
@@ -26795,7 +26797,7 @@
 ],
 "funding_lag_ms": 248266360,
 "hop": 1,
-"last_account_value": 316608.520464,
+"last_account_value": 316535.933721,
 "ledger_cursor": 1797992425028,
 "ledger_edge": [
 "927fcca1606264ba"
@@ -26949,7 +26951,7 @@
 ],
 "funding_lag_ms": 3471070,
 "hop": 0,
-"last_account_value": 246997.332026,
+"last_account_value": 247191.206198,
 "ledger_cursor": 1797982518400,
 "ledger_edge": [
 "6beee38fe8cfafaa"
@@ -27138,7 +27140,7 @@
 ],
 "funding_lag_ms": 3475477,
 "hop": 1,
-"last_account_value": 6771450.559487,
+"last_account_value": 6780858.980876,
 "ledger_cursor": 1797845115013,
 "ledger_edge": [
 "85487ae2261b4cc7"
@@ -27451,7 +27453,7 @@
 ],
 "funding_lag_ms": 3487133,
 "hop": 2,
-"last_account_value": 3250005.461873,
+"last_account_value": 3249575.142482,
 "ledger_cursor": 1797958560576,
 "ledger_edge": [
 "227d7a5882e6cdeb"
@@ -27728,7 +27730,7 @@
 ],
 "funding_lag_ms": 3492332,
 "hop": 1,
-"last_account_value": 488816.832721,
+"last_account_value": 488864.119881,
 "ledger_cursor": 1797917753089,
 "ledger_edge": [
 "fc4a0f45f1d21517"
@@ -27817,7 +27819,7 @@
 ],
 "funding_lag_ms": 3496633,
 "hop": 1,
-"last_account_value": 951801.166992,
+"last_account_value": 954464.656896,
 "ledger_cursor": 1796841892107,
 "ledger_edge": [
 "18d47a2d2075015d"
@@ -27958,7 +27960,7 @@
 ],
 "funding_lag_ms": 150320,
 "hop": 0,
-"last_account_value": 371980.0,
+"last_account_value": 348207.45,
 "ledger_cursor": 1797113508068,
 "ledger_edge": [
 "a50abc612628eca8"
@@ -28406,7 +28408,7 @@
 ],
 "funding_lag_ms": 151654,
 "hop": 1,
-"last_account_value": 645447.062802,
+"last_account_value": 641083.688744,
 "ledger_cursor": 1797937955733,
 "ledger_edge": [
 "235ecc6e0e059ef5"
@@ -28456,7 +28458,7 @@
 ],
 "funding_lag_ms": 154606,
 "hop": 0,
-"last_account_value": 1277984.989715,
+"last_account_value": 1294427.039715,
 "ledger_cursor": 1797959657113,
 "ledger_edge": [
 "e8563af2e864fd51"
@@ -29017,7 +29019,7 @@
 ],
 "funding_lag_ms": 162879,
 "hop": 0,
-"last_account_value": 4680390.700475,
+"last_account_value": 4700528.92852,
 "ledger_cursor": 1798001613098,
 "ledger_edge": [
 "07eea74489cdb42c"
@@ -29341,7 +29343,7 @@
 ],
 "funding_lag_ms": 169877,
 "hop": 1,
-"last_account_value": 4064401.182676,
+"last_account_value": 4062426.860713,
 "ledger_cursor": 1797667383329,
 "ledger_edge": [
 "43fd1dc51e9a2365"
@@ -29431,7 +29433,7 @@
 ],
 "funding_lag_ms": 174240,
 "hop": 2,
-"last_account_value": 97798.480811,
+"last_account_value": 97777.870377,
 "ledger_cursor": 1797973084009,
 "ledger_edge": [
 "9e0a8a11e6bf5763"
@@ -29461,7 +29463,7 @@
 ],
 "funding_lag_ms": 178347,
 "hop": 1,
-"last_account_value": 2172798.452498,
+"last_account_value": 2173397.466986,
 "ledger_cursor": 1797983932866,
 "ledger_edge": [
 "1a7ed0be2ed7f99f"
@@ -29836,7 +29838,7 @@
 ],
 "funding_lag_ms": 458046,
 "hop": 1,
-"last_account_value": 533011.694281,
+"last_account_value": 532966.274182,
 "ledger_cursor": 1797772920884,
 "ledger_edge": [
 "6ae23682643aa3c2"
@@ -29905,7 +29907,7 @@
 ],
 "funding_lag_ms": 458963,
 "hop": 0,
-"last_account_value": 50018.332608,
+"last_account_value": 50059.762008,
 "ledger_cursor": 1797740912143,
 "ledger_edge": [
 "5c30ab85e404f271"
@@ -29991,7 +29993,7 @@
 ],
 "funding_lag_ms": 459858,
 "hop": 0,
-"last_account_value": 3650576.445975,
+"last_account_value": 3649063.047979,
 "ledger_cursor": 1797981671408,
 "ledger_edge": [
 "6c2019a618ce50e8"
@@ -30438,7 +30440,7 @@
 ],
 "funding_lag_ms": 465967,
 "hop": 1,
-"last_account_value": 1665954.4509,
+"last_account_value": 1665087.610731,
 "ledger_cursor": 1796392398821,
 "ledger_edge": [
 "e9031eb31d326c30"
@@ -30747,7 +30749,7 @@
 ],
 "funding_lag_ms": 474852,
 "hop": 0,
-"last_account_value": 2517867.550802,
+"last_account_value": 2511717.660922,
 "ledger_cursor": 1797724067343,
 "ledger_edge": [
 "b96d9ac706aace33"
@@ -32142,7 +32144,7 @@
 ],
 "funding_lag_ms": 490517,
 "hop": 1,
-"last_account_value": 115042.282705,
+"last_account_value": 115342.617328,
 "ledger_cursor": 1797528052401,
 "ledger_edge": [
 "0c0d1f61425e21fe"
@@ -32359,7 +32361,7 @@
 ],
 "funding_lag_ms": 505221,
 "hop": 1,
-"last_account_value": 2089038.249631,
+"last_account_value": 2090496.972213,
 "ledger_cursor": 1796321952282,
 "ledger_edge": [
 "01b6b2ca9cc66a80"
@@ -32500,7 +32502,7 @@
 ],
 "funding_lag_ms": 69159877,
 "hop": 1,
-"last_account_value": 335255.783717,
+"last_account_value": 335385.768699,
 "ledger_cursor": 1797992904701,
 "ledger_edge": [
 "b967dab9baf9c6a1"
@@ -32562,7 +32564,7 @@
 ],
 "funding_lag_ms": 762115,
 "hop": 0,
-"last_account_value": 2303461.20483,
+"last_account_value": 2307463.26844,
 "ledger_cursor": 1795207256025,
 "ledger_edge": [
 "6260d6e6459c0e2f"
@@ -32671,7 +32673,7 @@
 ],
 "funding_lag_ms": 770738,
 "hop": 0,
-"last_account_value": 542348.80669,
+"last_account_value": 544939.103561,
 "ledger_cursor": 1797932579991,
 "ledger_edge": [
 "d0a1bfd2fd57b4d7"
@@ -32819,7 +32821,7 @@
 ],
 "funding_lag_ms": 775058,
 "hop": 1,
-"last_account_value": 872149.195108,
+"last_account_value": 888103.143799,
 "ledger_cursor": 1796841753899,
 "ledger_edge": [
 "d3a69bcf54c79ccf"
@@ -32875,7 +32877,7 @@
 ],
 "funding_lag_ms": 779187,
 "hop": 0,
-"last_account_value": 609049.864569,
+"last_account_value": 610551.635323,
 "ledger_cursor": 1797773747017,
 "ledger_edge": [
 "42b05afa2cd88277"
@@ -33002,7 +33004,7 @@
 ],
 "funding_lag_ms": 787005,
 "hop": 1,
-"last_account_value": 495052.009439,
+"last_account_value": 495066.35013,
 "ledger_cursor": 1797672749373,
 "ledger_edge": [
 "1a88f06da7385e4d"
@@ -33526,7 +33528,7 @@
 ],
 "funding_lag_ms": 610900,
 "hop": 0,
-"last_account_value": 677576.423325,
+"last_account_value": 680603.129525,
 "ledger_cursor": 1797647432429,
 "ledger_edge": [
 "055e5a7c5e944ab7"
@@ -33621,7 +33623,7 @@
 ],
 "funding_lag_ms": 795453,
 "hop": 0,
-"last_account_value": 409929.81928,
+"last_account_value": 409929.97938,
 "ledger_cursor": 1795445036761,
 "ledger_edge": [
 "26ac02910cc57dfe"
@@ -33772,7 +33774,7 @@
 ],
 "funding_lag_ms": 805390,
 "hop": 0,
-"last_account_value": 1565999.307656,
+"last_account_value": 1565927.019015,
 "ledger_cursor": 1797984138158,
 "ledger_edge": [
 "985279ab698d4645"
@@ -34001,7 +34003,7 @@
 ],
 "funding_lag_ms": 1061468,
 "hop": 0,
-"last_account_value": 21174669.989619,
+"last_account_value": 21182478.410313,
 "ledger_cursor": 1797980134909,
 "ledger_edge": [
 "8725ea08b7126d1e"
@@ -34596,7 +34598,7 @@
 ],
 "funding_lag_ms": 1065732,
 "hop": 0,
-"last_account_value": 44338.594279,
+"last_account_value": 44070.194569,
 "ledger_cursor": 1797996789216,
 "ledger_edge": [
 "3371185aa2c65232"
@@ -34721,7 +34723,7 @@
 ],
 "funding_lag_ms": 644872,
 "hop": 0,
-"last_account_value": 3476883.308498,
+"last_account_value": 3478718.643778,
 "ledger_cursor": 1797512594304,
 "ledger_edge": [
 "6afd41a94bd3c164"
@@ -34924,7 +34926,7 @@
 ],
 "funding_lag_ms": 1078506,
 "hop": 1,
-"last_account_value": 7459221.732598,
+"last_account_value": 7458713.165398,
 "ledger_cursor": 1797973911526,
 "ledger_edge": [
 "57e5d1ed159d9549"
@@ -34973,7 +34975,7 @@
 ],
 "funding_lag_ms": 1085806,
 "hop": 0,
-"last_account_value": 3813408.335014,
+"last_account_value": 3807433.169564,
 "ledger_cursor": 1795438405336,
 "ledger_edge": [
 "259a6c9894fe4319"
@@ -35167,7 +35169,7 @@
 ],
 "funding_lag_ms": 1090556,
 "hop": 0,
-"last_account_value": 6146208.404909,
+"last_account_value": 6157652.281309,
 "ledger_cursor": 1795041475488,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
@@ -35288,7 +35290,7 @@
 ],
 "funding_lag_ms": 91102362,
 "hop": 1,
-"last_account_value": 433415.57351,
+"last_account_value": 433870.081955,
 "ledger_cursor": 1797990087029,
 "ledger_edge": [
 "8f62fda8d84b3a78"
@@ -35724,7 +35726,7 @@
 ],
 "funding_lag_ms": 1116740,
 "hop": 0,
-"last_account_value": 1669653.913463,
+"last_account_value": 1665486.913603,
 "ledger_cursor": 1797984256358,
 "ledger_edge": [
 "f9ab8d7adc32031c"
@@ -35809,7 +35811,7 @@
 ],
 "funding_lag_ms": 1147488,
 "hop": 0,
-"last_account_value": 3744812.116662,
+"last_account_value": 3753345.246441,
 "ledger_cursor": 1797996670932,
 "ledger_edge": [
 "f639ac78eb581c0d"
@@ -35911,7 +35913,7 @@
 ],
 "funding_lag_ms": 1384636,
 "hop": 0,
-"last_account_value": 128236.916571,
+"last_account_value": 130900.918569,
 "ledger_cursor": 1797982122395,
 "ledger_edge": [
 "7fbcbf3954598a50"
@@ -36106,7 +36108,7 @@
 ],
 "funding_lag_ms": 933187,
 "hop": 0,
-"last_account_value": 11315078.105975,
+"last_account_value": 11318797.552675,
 "ledger_cursor": 1797997905452,
 "ledger_edge": [
 "d4b56318e2045ccc"
@@ -36598,7 +36600,7 @@
 ],
 "funding_lag_ms": 1397263,
 "hop": 1,
-"last_account_value": 2004943.147677,
+"last_account_value": 2005440.463577,
 "ledger_cursor": 1796742089303,
 "ledger_edge": [
 "ecb7ee7def000316"
@@ -37066,7 +37068,7 @@
 ],
 "funding_lag_ms": 1414289,
 "hop": 0,
-"last_account_value": 8267886.977418,
+"last_account_value": 8274611.156418,
 "ledger_cursor": 1796789295837,
 "ledger_edge": [
 "aba9c847fb32dadf"
@@ -37249,7 +37251,7 @@
 ],
 "funding_lag_ms": 1419712,
 "hop": 0,
-"last_account_value": 59946.267847,
+"last_account_value": 60591.020147,
 "ledger_cursor": 1798005713041,
 "ledger_edge": [
 "6ed987af5e0edf5a"
@@ -37413,7 +37415,7 @@
 ],
 "funding_lag_ms": 0,
 "hop": 0,
-"last_account_value": 582799.477163,
+"last_account_value": 583634.477163,
 "ledger_cursor": 1797985039923,
 "ledger_edge": [
 "0578bbccb2a07fa3"
@@ -37766,7 +37768,7 @@
 ],
 "funding_lag_ms": 1436714,
 "hop": 0,
-"last_account_value": 897756.76704,
+"last_account_value": 902901.50496,
 "ledger_cursor": 1795042096906,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
@@ -37823,7 +37825,7 @@
 ],
 "funding_lag_ms": 1441489,
 "hop": 1,
-"last_account_value": 795645.544558,
+"last_account_value": 801750.590369,
 "ledger_cursor": 1798006985449,
 "ledger_edge": [
 "4cb2561424c44da4"
@@ -37952,7 +37954,7 @@
 ],
 "funding_lag_ms": 91465096,
 "hop": 0,
-"last_account_value": 13172553.752849,
+"last_account_value": 13175159.930168,
 "ledger_cursor": 1797991884818,
 "ledger_edge": [
 "772f3c66f24a614e"
@@ -38013,7 +38015,7 @@
 ],
 "funding_lag_ms": 1696029,
 "hop": 0,
-"last_account_value": 551732.079648,
+"last_account_value": 552387.214092,
 "ledger_cursor": 1797963061725,
 "ledger_edge": [
 "9d8562866a56e2e1"
@@ -38203,7 +38205,7 @@
 "funding_edge": [],
 "funding_lag_ms": 0,
 "hop": 0,
-"last_account_value": 4030715.354252,
+"last_account_value": 4028732.052491,
 "note": "HLP parent vault",
 "parent": null,
 "source": "vault"
@@ -38280,7 +38282,7 @@
 ],
 "funding_lag_ms": 1698333,
 "hop": 1,
-"last_account_value": 134960.421099,
+"last_account_value": 135325.512399,
 "ledger_cursor": 1797890544903,
 "ledger_edge": [
 "74c4bc2cf5b0e237"
@@ -38361,7 +38363,7 @@
 ],
 "funding_lag_ms": 1699681,
 "hop": 0,
-"last_account_value": 1574322.923816,
+"last_account_value": 1587843.82233,
 "ledger_cursor": 1797501676549,
 "ledger_edge": [
 "5adedb14730fb214"
@@ -38388,7 +38390,7 @@
 ],
 "funding_lag_ms": 1704018,
 "hop": 2,
-"last_account_value": 589724.611095,
+"last_account_value": 589407.332133,
 "ledger_cursor": 1797336654965,
 "ledger_edge": [
 "d30b2aff0f36a46c"
@@ -39075,7 +39077,7 @@
 ],
 "funding_lag_ms": 1713178,
 "hop": 0,
-"last_account_value": 1086906.8889,
+"last_account_value": 1083854.8889,
 "ledger_cursor": 1797986684149,
 "ledger_edge": [
 "202c631fe02e0397"
@@ -39480,7 +39482,7 @@
 ],
 "funding_lag_ms": 1717618,
 "hop": 0,
-"last_account_value": 239885.0,
+"last_account_value": 238795.0,
 "ledger_cursor": 1795130952353,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
@@ -39613,7 +39615,7 @@
 ],
 "funding_lag_ms": 1726762,
 "hop": 1,
-"last_account_value": 2380389.592696,
+"last_account_value": 2382576.959153,
 "ledger_cursor": 1797499507434,
 "ledger_edge": [
 "5f1189d94318d0a8"
@@ -39683,7 +39685,7 @@
 ],
 "funding_lag_ms": 1731166,
 "hop": 1,
-"last_account_value": 1192152.742026,
+"last_account_value": 1192379.091189,
 "ledger_cursor": 1797930648232,
 "ledger_edge": [
 "890c207ae60e9ac9"
@@ -40108,7 +40110,7 @@
 ],
 "funding_lag_ms": 2025862,
 "hop": 0,
-"last_account_value": 32863995.434583,
+"last_account_value": 32856195.142271,
 "ledger_cursor": 1798005093880,
 "ledger_edge": [
 "a08ca1f463f355e0"
@@ -40491,7 +40493,7 @@
 ],
 "funding_lag_ms": 2034387,
 "hop": 2,
-"last_account_value": 938375.356353,
+"last_account_value": 939047.728487,
 "ledger_cursor": 1796441190768,
 "ledger_edge": [
 "d6f8b85ddcfae031"
@@ -40566,7 +40568,7 @@
 ],
 "funding_lag_ms": 2046119,
 "hop": 0,
-"last_account_value": 101458.257656,
+"last_account_value": 101540.783804,
 "ledger_cursor": 1796456822354,
 "ledger_edge": [
 "4a83a4428e188655"
@@ -40691,7 +40693,7 @@
 ],
 "funding_lag_ms": 2050047,
 "hop": 2,
-"last_account_value": 568282.206524,
+"last_account_value": 568207.299688,
 "ledger_cursor": 1797339603107,
 "ledger_edge": [
 "4c4e9651052ef556"
@@ -41532,7 +41534,7 @@
 ],
 "funding_lag_ms": 2055528,
 "hop": 1,
-"last_account_value": 1768809.588935,
+"last_account_value": 1767451.64041,
 "ledger_cursor": 1798002138434,
 "ledger_edge": [
 "889479e477c911c2"
@@ -41787,7 +41789,7 @@
 ],
 "funding_lag_ms": 2068946,
 "hop": 1,
-"last_account_value": 150101.923172,
+"last_account_value": 149679.567592,
 "ledger_cursor": 1797901698736,
 "ledger_edge": [
 "97ccc1e2dfc39e2c"
@@ -41877,7 +41879,7 @@
 ],
 "funding_lag_ms": 2293766,
 "hop": 0,
-"last_account_value": 7067073.208087,
+"last_account_value": 7062178.60459,
 "ledger_cursor": 1797994367300,
 "ledger_edge": [
 "c7df710d91863fe5"
@@ -42071,7 +42073,7 @@
 ],
 "funding_lag_ms": 2297010,
 "hop": 0,
-"last_account_value": 139880.097057,
+"last_account_value": 138098.097057,
 "ledger_cursor": 1797737067913,
 "ledger_edge": [
 "0d553976c54e5006"
@@ -42156,7 +42158,7 @@
 ],
 "funding_lag_ms": 2305327,
 "hop": 0,
-"last_account_value": 0.016526,
+"last_account_value": 0.016533,
 "ledger_cursor": 1797383093387,
 "ledger_edge": [
 "02129061ea80b9b6"
@@ -42200,7 +42202,7 @@
 ],
 "funding_lag_ms": 2311860,
 "hop": 1,
-"last_account_value": 282221.60767,
+"last_account_value": 282079.021345,
 "ledger_cursor": 1797983331253,
 "ledger_edge": [
 "51b4b3c6ad68805b"
@@ -42277,7 +42279,7 @@
 "funding_edge": [],
 "funding_lag_ms": 0,
 "hop": 2,
-"last_account_value": 1166375.468462,
+"last_account_value": 1151657.928043,
 "ledger_cursor": 1796418998936,
 "ledger_edge": [
 "ebe046dc7bc98a19"
@@ -42577,7 +42579,7 @@
 ],
 "funding_lag_ms": 2350388,
 "hop": 0,
-"last_account_value": 71816.123417,
+"last_account_value": 71616.123417,
 "ledger_cursor": 1797982465386,
 "ledger_edge": [
 "ba8e13aedc47997c"
@@ -42767,7 +42769,7 @@
 ],
 "funding_lag_ms": 2363062,
 "hop": 0,
-"last_account_value": 2540577.862009,
+"last_account_value": 2530585.605659,
 "ledger_cursor": 1797994699340,
 "ledger_edge": [
 "a7b22fde085aba79"
@@ -42959,7 +42961,7 @@
 ],
 "funding_lag_ms": 2388261,
 "hop": 0,
-"last_account_value": 8409858.944245,
+"last_account_value": 8404384.031846,
 "ledger_cursor": 1797994118455,
 "ledger_edge": [
 "e20fcc8ca65d8255"
@@ -43132,7 +43134,7 @@
 ],
 "funding_lag_ms": 2609135,
 "hop": 1,
-"last_account_value": 317963.892883,
+"last_account_value": 317510.813908,
 "ledger_cursor": 1797978079526,
 "ledger_edge": [
 "62503f8e8c9170ba"
@@ -43485,7 +43487,7 @@
 ],
 "funding_lag_ms": 2610965,
 "hop": 0,
-"last_account_value": 5686564.43629,
+"last_account_value": 5685136.275488,
 "ledger_cursor": 1798001239626,
 "ledger_edge": [
 "fcc42ad6fdc25b01"
@@ -43524,7 +43526,7 @@
 ],
 "funding_lag_ms": 2612261,
 "hop": 0,
-"last_account_value": 28129.002549,
+"last_account_value": 28022.056849,
 "ledger_cursor": 1795400833302,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
