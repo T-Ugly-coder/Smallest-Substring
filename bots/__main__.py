@@ -7,7 +7,7 @@ import traceback
 
 import pandas as pd
 
-from . import backtest, news, page, panel, paper, sources, team
+from . import backtest, due, news, page, panel, paper, sources, team
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -54,11 +54,12 @@ def score_news(now, p, names, old):
 
 def daily(now, again=False):
     os.makedirs(paper.HOME, exist_ok=True)
-    state, today = paper.read("state.json"), str(now.date())
-    done = state.setdefault("done", {})
-    if not again and all(done.get(k) == today for k in ("shares", "bitcoin")):
-        print("Both markets are done for today.")
+    state = paper.read("state.json")
+    if not again and not due.due(state, now):
+        print("Both markets are up to date.")
         return
+    state.pop("done", None)
+    state["ran"] = now.isoformat(timespec="seconds")
     problems, markets, results, books, all_news, tone_now, heads = [], {}, {}, {}, [], None, []
 
     try:
@@ -74,8 +75,6 @@ def daily(now, again=False):
         paper.learned(m, r, state)
         markets["shares"], results["shares"] = m, r
         problems += notes + more
-        if not notes:           # a day's file was missing: a holiday, or worth the second try
-            done["shares"] = today
     except Exception as e:
         traceback.print_exc()
         problems.append(f"Indian shares were skipped: {e}"[:200])
@@ -92,7 +91,6 @@ def daily(now, again=False):
         markets["bitcoin"], results["bitcoin"] = m, r
         heads, more = sources.headlines(sources.BTC_FEEDS, now)
         problems += notes + more
-        done["bitcoin"] = today
     except Exception as e:
         traceback.print_exc()
         problems.append(f"Bitcoin was skipped: {e}"[:200])

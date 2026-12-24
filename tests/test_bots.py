@@ -295,6 +295,31 @@ def test_a_late_run_gets_no_price_from_before_it(tmp_path):
     assert s["books"]["team"]["pos"]
 
 
+def test_orders_still_fill_when_every_run_comes_after_the_open(tmp_path):
+    p = fake_panel()
+    s, trades, daily = live(tmp_path, [(t, morning(p, t, 7, 27)) for t in range(500, 504)])
+    pos = s["books"]["team"]["pos"]
+    # Made on day 500 after its open, so filled at the open of day 501, never at an earlier price.
+    assert pos and {x["entry_day"] for x in pos} == {str(p.dates[501].date())}
+    j = [list(p.symbols).index(x["symbol"]) for x in pos]
+    assert [x["entry"] for x in pos] == pytest.approx(p.open[501, j].tolist())
+
+
+def test_when_there_is_something_to_do():
+    from bots.due import due
+    at = lambda *x: dt.datetime(2026, 12, *x, tzinfo=dt.timezone.utc)  # noqa: E731
+    state = {"shares": {"last": "2026-12-23"}, "bitcoin": {"last": "2026-12-23"}, "ran": at(24, 7, 27).isoformat()}
+    assert not due(state, at(24, 18, 0)) and due(state, at(24, 19, 17))       # past midnight in India: Thursday's prices are due
+    state["shares"]["last"] = "2026-12-24"
+    assert not due(state, at(24, 23, 47)) and due(state, at(25, 0, 17))       # Bitcoin's day closes at midnight UTC
+    state.update(bitcoin={"last": "2026-12-26"}, ran=at(27, 0, 30).isoformat())
+    state["shares"]["last"] = "2026-12-25"
+    assert not due(state, at(27, 3, 17))                                      # Sunday: Friday is still the last market day
+    state.update(shares={"last": "2026-12-24"}, bitcoin={"last": "2026-12-25"}, ran=at(26, 0, 30).isoformat())
+    assert not due(state, at(26, 1, 17)) and due(state, at(26, 2, 17))        # a holiday's prices never come: ask again, but not at once
+    assert due({}, at(24, 1, 0))
+
+
 def test_orders_are_not_rewritten_after_an_open_whose_prices_are_missing(tmp_path):
     p = fake_panel()
     s, *_ = live(tmp_path, [(500, morning(p, 500)), (500, morning(p, 501))])
@@ -331,7 +356,8 @@ def test_weekend_orders_wait_for_monday():
 @pytest.mark.parametrize("title,sign", [
     ("Suzlon wins 500 MW order from NTPC", 1), ("Yes Bank Q3 profit falls 20%", -1), ("Vodafone Idea narrows loss in Q3", 1),
     ("HAL shares jump 7% to fresh high", 1), ("CBI raids offices in fraud case", -1), ("Sensex ends flat", 0),
-    ("Infosys denies fraud claims", 1), ("Profit booking drags Titan", -1)])
+    ("Infosys denies fraud claims", 1), ("Actions taken or orders passed: X Limited has informed the Exchange", 0),
+    ("Scheme of Arrangement: receipt of certified true copy of the order by the National Company Law Tribunal", 0), ("Bagging/Receiving of orders/contracts", 1), ("Profit booking drags Titan", -1)])
 def test_tone(title, sign):
     assert np.sign(news.tone(title)) == sign
 

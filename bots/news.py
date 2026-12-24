@@ -16,6 +16,9 @@ FLIPS = [(r"(?:narrows?|cuts?|reduces?|trims?|lower) (?:\w+ ){0,2}loss(?:es)?", 
          (r"(?:falls?|drops?|declines?|slips?|slump) (?:\w+ ){0,2}in (?:\w+ ){0,2}profits?", -1), (r"loss(?:es)? widens?|widens? (?:\w+ ){0,2}loss(?:es)?", -1),
          (r"profit[- ]booking|profit[- ]taking", -1), (r"beats? (?:estimates|expectations|street)", 1), (r"tax (?:demand|notice)", -1),
          (r"below (?:estimates|expectations)", -1), (r"swings? to (?:a )?profit", 1), (r"swings? to (?:a )?loss", -1), (r"in order to|orderly", 0),
+         # Orders by courts and regulators are not orders for goods.
+         (r"actions? (?:\w+ ){0,3}(?:taken|initiated)|orders? passed|(?:court|tribunal|nclt|sebi|tax) (?:\w+ ){0,2}orders?", 0),
+         (r"orders? (?:passed )?(?:by|of|from) (?:the )?(?:hon\W?\s?\w*|\w+ )?\s?(?:\w+ )?(?:court|tribunal|national company|authority|commission|sebi|nclt)", 0),
          (r"despite (?:\w+ ){0,3}(?:gains?|growth|profits?|rall(?:y|ies))", -1)]
 _good, _bad = (re.compile(r"\b(?:" + "|".join(w) + r")\b", re.I) for w in (GOOD, BAD))
 _not = re.compile(r"\b(?:no|not|denies|denied|without|rules out)\s+(?:\w+\s+){0,2}$", re.I)
