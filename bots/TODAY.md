@@ -1,26 +1,26 @@
-# Paper trades, Thursday 24 December 2026
+# Paper trades, Friday 25 December 2026
 
-Written 12:57 India time by code on GitHub. Paper only: nothing was bought or sold. A test, not advice.
+Written 04:58 India time by code on GitHub. Paper only: nothing was bought or sold. A test, not advice.
 
 **Problems today:**
 - Bitcoin news tone: GDELT did not answer HTTPError 429: 'Too Many Requests'
 
-## Indian shares, for the next market open (prices up to 23 Dec)
+## Indian shares, for the next market open (prices up to 24 Dec)
 
 **Buy** (paper), at the opening price:
 
 | Share | Last price | Team score | Chart | Volume | News | Why |
 |---|---|---|---|---|---|---|
-| CUPID | ₹408.25 | +83 | +94 | +92 | +0 | high delivery share against normal, high volume on up days, 3 months |
-| TFCILTD | ₹160.44 | +82 | +82 | +97 | +0 | high delivery on up days, high delivery share against normal |
-| ANGELONE | ₹379.00 | +81 | +90 | +90 | +0 | high volume on up days, 3 months, high volume on up days, 1 month |
-| AUROPHARMA | ₹1,938.00 | +78 | +88 | +86 | +0 | high delivery share against normal, high volume this week against normal |
-| GROWW | ₹242.68 | +77 | +64 | +98 | +0 | high delivery on up days, high volume on up days, 1 month |
-| TORNTPHARM | ₹5,142.50 | +76 | +100 | +76 | +0 | high delivery on up days, high volume on up days, 1 month |
-| PVRINOX | ₹1,675.60 | +75 | +94 | +77 | +0 | high delivery share against normal, high volume on up days, 3 months |
-| CIPLA | ₹1,564.50 | +74 | +52 | +99 | +0 | high delivery on up days, high volume on up days, 1 month |
-| SUNPHARMA | ₹2,154.00 | +74 | +72 | +88 | +0 | high volume this week against normal, high delivery on up days |
-| GLENMARK | ₹3,329.30 | +72 | +60 | +90 | +0 | high volume this week against normal, high volume on up days, 3 months |
+| CUPID | ₹405.35 | +82 | +88 | +92 | +0 | high delivery share against normal, high volume on up days, 3 months |
+| TFCILTD | ₹161.12 | +81 | +74 | +99 | +0 | high delivery on up days, high delivery share against normal |
+| ANGELONE | ₹375.65 | +80 | +94 | +86 | +0 | high volume on up days, 3 months, high delivery share against normal |
+| AUROPHARMA | ₹1,928.50 | +80 | +90 | +88 | +0 | high delivery share against normal, high volume this week against normal |
+| GLENMARK | ₹3,292.80 | +79 | +77 | +94 | +0 | high volume this week against normal, high volume on up days, 3 months |
+| PVRINOX | ₹1,617.60 | +77 | +98 | +80 | +0 | high delivery share against normal, high volume on up days, 3 months |
+| BIOCON | ₹418.90 | +77 | +75 | +92 | +0 | high delivery on up days, high volume this week against normal |
+| LENSKART | ₹712.30 | +75 | +96 | +77 | +0 | high volume on up days, 3 months, high volume on up days, 1 month |
+| COFORGE | ₹2,180.00 | +75 | +82 | +84 | +0 | high volume on up days, 1 month, high delivery on up days |
+| TORNTPHARM | ₹5,115.00 | +73 | +97 | +73 | +0 | high delivery on up days, high volume on up days, 3 months |
 
 Scores run from -100 to +100.
 
@@ -37,14 +37,14 @@ Scores run from -100 to +100.
 
 **News the bot counted** (the shares above first):
 
-- BHARATFORG +1.00: Actions taken or orders passed: Bharat Forge Limited has informed the Exchange about Actions taken or orders passed NSE filing
-- BEL +0.75: Bagging/Receiving of orders/contracts: Bharat Electronics Limited has informed the Exchange about Bagging/Receiving of orders/contracts NSE 
-- HYUNDAI -0.75: Resignation of Director/KMP/SMP: Hyundai Motor India Limited has informed the Exchange about Resignation of Director/KMP/SMP NSE filing
-- IIFL -0.50: Press Release: IIFL Finance Limited has informed the Exchange regarding a press release dated December 23, 2026, titled "Bombay High Court s
-- PAYTM -0.50: UPI MDR rollout decision deferred: Paytm, Pine Labs, Mobikwik shares crash up to 6%; what experts flagged Mint
-- PINELABS -0.50: UPI MDR rollout decision deferred: Paytm, Pine Labs, Mobikwik shares crash up to 6%; what experts flagged Mint
-- TATASTEEL +0.50: Scheme of Arrangement: Tata Steel Limited has informed the Exchange about Receipt of certified true copy of the order by the Hon ble Nationa
-- ADANIENT +0.38: Adani Group stocks on fire Why have Adani Enterprises, Adani Ports and Adani Power jumped today? Expert shares top pick Mint
+- YESBANK +1.00: Yes Bank shares jump nearly 7% as SMFG keeps door open to higher stake Business Standard
+- IOC +0.75: Indian Oil Corporation dividend 2026: PSU stock announces interim payout  Here's amount, record date, history, returns Mint
+- OFSS -0.50: Oracle layoffs: What co-CEO Mike Sicilia said about AI, retraining and hiring as reports of 40,000+ job cuts go viral Mint
+- BEL +0.38: 500% return in 5 years: BEL bags ₹1034 crore order in less than 2 weeks- Buy Navratna defence PSU stock? Target price Mint
+- BOSCHLTD +0.38: General Updates: Bosch Limited has informed the Exchange about General Updates - Allotment of Bonus Equity Shares NSE filing
+- BRITANNIA +0.38: Actions taken or orders passed: Pursuant to Regulation 30 read with Clause 20 of Para A of Part A of Schedule III of the SEBI Listing Regula
+- COALINDIA +0.38: Dividend kings: Coal India, NMDC, NALCO or Hindustan Zinc - which metal and mining stock paid the most in 2026? Mint
+- EICHERMOT +0.38: Royal Enfield maker Eicher Motors invests ₹43 crore in Bounce as EV startup raises ₹225 crore: What the deal means Mint
 
 ## Bitcoin ($47,061 at the last daily close)
 
@@ -65,9 +65,9 @@ World news about Bitcoin has a tone of -1.91 this week against -1.31 this month 
 
 Latest headlines, shown for you and not used in the score:
 
-- Here’s what happened in crypto today, Cointelegraph
-- Over 70% of surveyed Korean banks, brokers eye stablecoin deals, Cointelegraph
-- Singapore police, Tether recover $3.8M in stolen crypto in 6 hours, Cointelegraph
+- How to Talk Bitcoin to Your Relatives Over the Holidays, Bitcoin Magazine
+- The Best AI Large Language Models of 2026, Decrypt
+- AI advances put banks’ quantum security plans on a 2027 fast track: Danny Ryan, Cointelegraph
 
 ## What the bots learned lately
 
