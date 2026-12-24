@@ -125,9 +125,11 @@ def step(m, r, state, now, home=HOME, changes=None):
         if old["index_start"]:
             daily.append({"market": name, "date": day, "book": "holding", "value": rules.capital * float(m.bench_close[t]) / old["index_start"]})
 
-    # New orders, unless a session has opened since the last ones and its prices aren't in yet:
-    # changing them now would pretend they had been made before that open.
-    if made is None or len(new) or now < next_open(name, made):
+    # Orders stay as they are from the first open after they were made until that day's prices are in.
+    # Changing them in between would pretend the new ones came first, and if every run came after the
+    # open, no order would ever fill.
+    used = made is not None and any(made < opens_at(name, m.dates[t]) for t in new)
+    if made is None or used or now < next_open(name, made):
         j = np.flatnonzero(m.member[-1])
         for b, k in books.items():
             s = r.score[b][-1, j]

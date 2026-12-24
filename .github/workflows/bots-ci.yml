@@ -45,7 +45,7 @@ jobs:
         run: |
           case "$PART" in
             tests) python -m pytest -q tests/test_bots.py ;;
-            daily) python -u -m bots ;;
+            daily) python -u -m bots again ;;
             backtest) python -u -m bots backtest ;;
           esac
       - uses: actions/cache/save@v4

@@ -3,7 +3,7 @@
 A small team of bots for Indian shares and Bitcoin. One reads charts, one reads volume, one reads news, and a final picker adds up
 their votes. **Paper trades only:** no broker is connected and the code has no way to place an order. A test, not advice.
 
-- **[Today's picks and results](TODAY.md)** (written every morning before the market opens, about 7 AM in India)
+- **[Today's picks and results](TODAY.md)** (written during the night, normally before the market opens at 9:15 AM in India)
 - [How they did on past prices](RESULTS.md)
 - [The plan](PLAN.md)
 
@@ -29,8 +29,8 @@ It changes its own numbers, never its own code.
 
 ## On and off
 
-- It runs by itself once this is on the main branch: `.github/workflows/paper-bots.yml`, at 6:47 AM India time, with a second try at 7:47. GitHub often starts late.
-  A run after 9:15 AM can't use that day's opening price, so its orders wait for the next open.
+- It runs by itself every night: `.github/workflows/paper-bots.yml`. GitHub starts scheduled jobs hours late and skips many, so the job is asked for
+  every half hour from 12:47 AM to 8:47 AM India time, and the extra starts stop at once. If it still comes after 9:15 AM, the orders wait for the next open.
 - To run it now: Actions, paper-bots, Run workflow. Choose `backtest` there to redo the test on past prices.
 - To stop it: Actions, paper-bots, the "..." menu, Disable workflow.
 
