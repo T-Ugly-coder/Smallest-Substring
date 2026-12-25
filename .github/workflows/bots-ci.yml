@@ -38,7 +38,9 @@ jobs:
         with:
           path: bots/.cache
           key: none
-          restore-keys: bots-check-
+          restore-keys: |
+            bots-check-
+            paper-bots-
       - name: Check
         env:
           PART: ${{ matrix.part }}

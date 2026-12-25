@@ -50,6 +50,9 @@ It changes its own numbers. It never rewrites its own code.
 5. **The Indian news bot starts with a small 10% vote**, because old headlines aren't available to test it on. It keeps that
    vote until it has 40 trading days of its own calls, then earns or loses it like the others.
 
+6. **Losses get a reason** *(added 25 Dec 2026)*. Each losing trade is written up with its likely cause. A warning sign seen before buying is avoided only once
+   trades with it did clearly worse.
+
 Every change of vote or model goes in a log with the reason.
 
 ## 4. How we judge it

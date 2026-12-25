@@ -71,7 +71,7 @@ def daily(now, again=False):
         all_news = [] if log is None else log.to_dict("records")
         m = team.shares_market(p, log)
         r = team.run(m)
-        books["shares"], _ = paper.step(m, r, state, now, changes=names["changes"])
+        books["shares"], _ = paper.step(m, r, state, now, changes=names["changes"], news=log)
         paper.learned(m, r, state)
         markets["shares"], results["shares"] = m, r
         problems += notes + more

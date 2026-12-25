@@ -3,10 +3,12 @@ write the orders for the next open. Nothing here can place a real order."""
 import datetime as dt
 import json
 import os
+import traceback
 
 import numpy as np
 import pandas as pd
 
+from . import review
 from .book import Book
 from .sources import IST
 from .team import RULES
@@ -86,7 +88,7 @@ class _Tables(dict):
         super().__init__(pos=book.pos, sells=book.sells)
 
 
-def step(m, r, state, now, home=HOME, changes=None):
+def step(m, r, state, now, home=HOME, changes=None, news=None):
     """Moves every paper book of one market up to `now`. Returns this market's new state and today's orders."""
     rules, name = RULES[m.name], m.name
     old = state.get(name)
@@ -125,6 +127,24 @@ def step(m, r, state, now, home=HOME, changes=None):
         if old["index_start"]:
             daily.append({"market": name, "date": day, "book": "holding", "value": rules.capital * float(m.bench_close[t]) / old["index_start"]})
 
+    # What the team learned from its closed trades: past-price ones up to the start, its own since then.
+    # Trading never depends on this part: if it fails, the orders are made as if it weren't there.
+    mine, avoid, heed = [x for x in trades if x["book"] == "team"], set(), old.get("heeded", [])
+    try:
+        lessons = review.Lessons(review.warnings(m, r.score), m.col, m.dates)
+        past = read("trades.csv", home)
+        past = [] if past is None else past[(past.market == name) & (past.book == "team")].to_dict("records")
+        for x in [x for x in r.trades["team"] if x["sold"] <= old["began"]] + past + mine:
+            lessons.add(x, int(m.dates.searchsorted(pd.Timestamp(x["sold"]))))
+        t = len(m.dates) - 1
+        rows = [review.write_up(m, r, x, lessons, t, reasons(m, r, x["symbol"], day=x["picked"]), news) for x in mine]
+        avoid = set(m.symbols[lessons.avoid(t)])
+        heed = lessons.heeded[-1][1] if lessons.heeded else []
+    except Exception:
+        traceback.print_exc()
+        rows = [review.no_answer(name, x) for x in mine]
+    append("reviews.csv", rows, home)
+
     # Orders stay as they are from the first open after they were made until that day's prices are in.
     # Changing them in between would pretend the new ones came first, and if every run came after the
     # open, no order would ever fill.
@@ -134,25 +154,30 @@ def step(m, r, state, now, home=HOME, changes=None):
         for b, k in books.items():
             s = r.score[b][-1, j]
             ok = np.isfinite(s)
-            k.decide(last, dict(zip(m.symbols[j][ok], s[ok].tolist())))
+            k.decide(last, dict(zip(m.symbols[j][ok], s[ok].tolist())), avoid if b == "team" else ())
         made = now
     append("trades.csv", trades, home)
     append("daily.csv", daily, home)
-    old.update(last=last, made_at=made.isoformat(timespec="seconds"), index_ref=float(m.bench_close[-1]), books={b: k.state() for b, k in books.items()})
+    if heed != old.get("heeded", []):
+        append("learning.csv", [{"date": last, "market": name, "what": "warning signs", "detail": ("Now not buying when " + " or when ".join(heed) if heed else "No warning sign is avoided any more")
+                                 + ". Results of closed trades decide this."}], home)
+    old.update(heeded=heed, last=last, made_at=made.isoformat(timespec="seconds"), index_ref=float(m.bench_close[-1]), books={b: k.state() for b, k in books.items()})
     state[name] = old
     return books, trades
 
 
-def reasons(m, r, sym, top=2):
-    """The signals that speak loudest for a pick, in words."""
-    j, out = m.col[sym], []
+def reasons(m, r, sym, top=2, day=None):
+    """The signals that spoke loudest for a pick, in words. `day` is when it was picked; the last day if left out."""
+    j, out, t = m.col.get(sym), [], -1 if day is None else int(m.dates.searchsorted(pd.Timestamp(day)))
+    if j is None or t >= len(m.dates):
+        return ""
     for i, b in enumerate(r.bots):
         if b not in r.models:
             continue
         names, betas, _ = r.models[b]
-        x = m.features[b][1][-1, j]
-        size = np.abs(betas[-1]).sum() or 1.0
-        out += [(r.votes[-1, i] * c / size, n, v) for n, c, v in zip(names, betas[-1] * x, x)]
+        x = m.features[b][1][t, j]
+        size = np.abs(betas[t]).sum() or 1.0
+        out += [(r.votes[t, i] * c / size, n, v) for n, c, v in zip(names, betas[t] * x, x)]
     out = sorted((o for o in out if o[0] > 0.01), reverse=True)[:top]
     if m.name == "bitcoin":
         return ", ".join(n + " up" for _, n, _ in out)
