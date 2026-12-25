@@ -1,12 +1,12 @@
 # Test on past prices
 
-Written by `python -m bots backtest` on 22 Dec 2026. Past prices only. Not a forecast and not advice.
+Written by `python -m bots backtest` on 25 Dec 2026. Past prices only. Not a forecast and not advice.
 
 ## In short
 
-- **Indian shares:** the team made +20.0% a year after costs against +11.5% for holding, but luck could explain it (lead +8.7 points a year, 95% range -2.4 to +20.6). Its worst fall was 44% against 36%.
-- **Bitcoin:** the team made +43.2% a year after costs against +23.3% for holding, but luck could explain it (lead +4.5 points a year, 95% range -23.8 to +36.5). Its worst fall was 42% against 77%.
-- **Did learning help with shares?** It made no difference we can be sure of: +1.3 points a year against never learning (95% range -6.5 to +8.9).
+- **Indian shares:** the team made +19.9% a year after costs against +11.3% for holding, but luck could explain it (lead +8.7 points a year, 95% range -2.4 to +20.6). Its worst fall was 44% against 36%.
+- **Bitcoin:** the team made +43.2% a year after costs against +24.6% for holding, but luck could explain it (lead +3.4 points a year, 95% range -24.1 to +34.6). Its worst fall was 42% against 77%.
+- **Did learning help with shares?** It made no difference we can be sure of: +2.0 points a year against never learning (95% range -5.4 to +9.3).
 - **Did learning help with Bitcoin?** It made no difference we can be sure of: +6.2 points a year against never learning (95% range -4.2 to +16.9).
 - **The Indian news bot is not in this test.** There is no free archive of old headlines per share, so it starts on trial with a 10% vote.
 - **Not a reason to use real money yet.** The bots follow patterns that are famous because they worked in the past, so any test on the past flatters them.
@@ -34,27 +34,27 @@ The 200 most traded NSE shares at each date, including those that later collapse
 
 | | Per year | Worst fall | Sharpe | Trades closed | Lead over holding, points a year (95% range) |
 |---|---|---|---|---|---|
-| **The team, learning** | +20.0% | 44% | 0.95 | 418 | +8.7 (-2.4 to +20.6) |
-| Same bots, equal votes, never learning | +18.4% | 46% | 0.88 | 554 | +7.4 (-3.2 to +18.0) |
-| Only the models learn | +16.1% | 46% | 0.80 | 567 | +5.3 (-5.3 to +16.1) |
-| Only the votes move | +23.6% | 44% | 1.07 | 401 | +11.7 (+0.5 to +23.8) |
-| Chart bot alone | +20.4% | 41% | 0.99 | 319 | +8.8 (-2.6 to +20.2) |
-| Volume bot alone | +0.7% | 57% | 0.15 | 1049 | -8.6 (-19.4 to +2.9) |
-| Holding a Nifty 50 fund | +11.5% | 36% | 0.80 |  |  |
-| An equal slice of all 200 shares, no costs | +10.7% | 55% | 0.61 |  | +0.2 (-7.2 to +7.3) |
+| **The team, learning** | +19.9% | 44% | 0.94 | 420 | +8.7 (-2.4 to +20.6) |
+| Same bots, equal votes, never learning | +17.5% | 46% | 0.84 | 555 | +6.7 (-3.8 to +17.4) |
+| Only the models learn | +16.0% | 46% | 0.79 | 570 | +5.4 (-5.2 to +16.1) |
+| Only the votes move | +22.8% | 44% | 1.04 | 402 | +11.2 (-0.2 to +23.3) |
+| Chart bot alone | +20.3% | 41% | 0.98 | 321 | +8.8 (-2.5 to +20.3) |
+| Volume bot alone | +0.6% | 57% | 0.14 | 1051 | -8.6 (-19.4 to +2.9) |
+| Holding a Nifty 50 fund | +11.3% | 36% | 0.79 |  |  |
+| An equal slice of all 200 shares, no costs | +10.5% | 55% | 0.60 |  | +0.1 (-7.2 to +7.3) |
 
 **Since 2022 only:**
 
 | | Per year | Worst fall | Sharpe | Trades closed | Lead over holding, points a year (95% range) |
 |---|---|---|---|---|---|
-| **The team, learning** | +13.9% | 26% | 0.74 | 267 | +5.7 (-7.9 to +19.8) |
-| Same bots, equal votes, never learning | +16.9% | 28% | 0.85 | 321 | +8.4 (-4.2 to +21.3) |
-| Only the models learn | +12.8% | 27% | 0.69 | 334 | +4.8 (-7.2 to +17.1) |
-| Only the votes move | +20.1% | 26% | 0.98 | 250 | +11.1 (-2.3 to +25.6) |
-| Chart bot alone | +13.2% | 41% | 0.71 | 198 | +5.2 (-9.9 to +19.8) |
-| Volume bot alone | +4.6% | 35% | 0.32 | 577 | -2.6 (-15.9 to +11.6) |
-| Holding a Nifty 50 fund | +9.0% | 16% | 0.75 |  |  |
-| An equal slice of all 200 shares, no costs | +13.9% | 23% | 0.82 |  | +5.3 (-2.3 to +13.1) |
+| **The team, learning** | +13.6% | 26% | 0.73 | 269 | +5.7 (-7.9 to +19.8) |
+| Same bots, equal votes, never learning | +15.2% | 28% | 0.78 | 322 | +7.3 (-5.0 to +19.8) |
+| Only the models learn | +12.6% | 27% | 0.68 | 337 | +4.8 (-7.1 to +17.2) |
+| Only the votes move | +18.6% | 26% | 0.92 | 251 | +10.1 (-3.4 to +24.5) |
+| Chart bot alone | +13.1% | 41% | 0.70 | 200 | +5.3 (-9.7 to +19.8) |
+| Volume bot alone | +4.4% | 35% | 0.31 | 579 | -2.6 (-15.9 to +11.6) |
+| Holding a Nifty 50 fund | +8.7% | 16% | 0.73 |  |  |
+| An equal slice of all 200 shares, no costs | +13.6% | 23% | 0.80 |  | +5.2 (-2.4 to +13.0) |
 
 **Year by year** (* = part of a year):
 
@@ -68,13 +68,13 @@ The 200 most traded NSE shares at each date, including those that later collapse
 | 2023 | +24% | +39% | +21% | +42% |
 | 2024 | +43% | +29% | +10% | +20% |
 | 2025 | -4% | -9% | +12% | +6% |
-| 2026* | +11% | +27% | -1% | +7% |
+| 2026* | +9% | +19% | -2% | +5% |
 
-The team closed 418 trades, 44% with a profit. The average winner made +21.9%, the average loser -8.2%, and half were held under 57 days.
+The team closed 420 trades, 45% with a profit. The average winner made +21.8%, the average loser -8.2%, and half were held under 57 days.
 
-- **Chart bot:** the new model won 2 of 82 contests. It now leans on: last week's move -24%, near yearly high +23%, 12-month trend +18%, jumpiness -17%, last month's move +13%, above 200-day average +5%, 6-month trend -0%. It learned the opposite of the common-sense direction for: 6-month trend.
-- **Volume bot:** the new model won 0 of 82 contests. It now leans on: volume this week against normal +20%, volume on up days, 1 month +20%, volume on up days, 3 months +20%, delivery share against normal +20%, delivery on up days +20%, volume this month against normal -0%.
-- **Votes:** chart 33% now (between 30% and 70% over the test), volume 67% now (between 30% and 70% over the test).
+- **Chart bot:** the new model won 2 of 83 contests. It now leans on: last week's move -24%, near yearly high +23%, 12-month trend +18%, jumpiness -17%, last month's move +13%, above 200-day average +5%, 6-month trend -0%. It learned the opposite of the common-sense direction for: 6-month trend.
+- **Volume bot:** the new model won 0 of 83 contests. It now leans on: volume this week against normal +20%, volume on up days, 1 month +20%, volume on up days, 3 months +20%, delivery share against normal +20%, delivery on up days +20%, volume this month against normal -0%.
+- **Votes:** chart 35% now (between 30% and 70% over the test), volume 65% now (between 30% and 70% over the test).
 
 ## Bitcoin, Jul 2018 to Dec 2026
 
@@ -82,27 +82,27 @@ Holds Bitcoin or cash, never short, no borrowing. A buy and a sale together cost
 
 | | Per year | Worst fall | Sharpe | Trades closed | Lead over holding, points a year (95% range) |
 |---|---|---|---|---|---|
-| **The team, learning** | +43.2% | 42% | 1.06 | 54 | +4.5 (-23.8 to +36.5) |
-| Same bots, equal votes, never learning | +35.6% | 48% | 0.96 | 66 | -1.7 (-30.5 to +29.7) |
-| Only the models learn | +40.3% | 47% | 1.04 | 63 | +1.6 (-27.2 to +33.1) |
-| Only the votes move | +46.7% | 42% | 1.12 | 50 | +6.9 (-20.8 to +38.0) |
-| Chart bot alone | +47.9% | 40% | 1.13 | 49 | +8.0 (-18.5 to +38.7) |
-| Volume bot alone | +20.6% | 60% | 0.67 | 107 | -13.8 (-44.5 to +19.8) |
-| News bot alone | -6.0% | 72% | -0.00 | 113 | -40.3 (-77.2 to -1.0) |
-| Holding Bitcoin | +23.3% | 77% | 0.65 |  |  |
+| **The team, learning** | +43.2% | 42% | 1.06 | 54 | +3.4 (-24.1 to +34.6) |
+| Same bots, equal votes, never learning | +35.6% | 48% | 0.96 | 66 | -2.8 (-30.7 to +27.7) |
+| Only the models learn | +40.2% | 47% | 1.04 | 63 | +0.5 (-27.7 to +31.4) |
+| Only the votes move | +46.7% | 42% | 1.12 | 50 | +5.8 (-21.4 to +36.6) |
+| Chart bot alone | +47.8% | 40% | 1.13 | 49 | +6.9 (-19.3 to +37.0) |
+| Volume bot alone | +20.6% | 60% | 0.67 | 107 | -14.9 (-44.9 to +18.2) |
+| News bot alone | -5.6% | 72% | 0.01 | 113 | -41.0 (-77.5 to -2.4) |
+| Holding Bitcoin | +24.6% | 77% | 0.67 |  |  |
 
 **Since 2022 only:**
 
 | | Per year | Worst fall | Sharpe | Trades closed | Lead over holding, points a year (95% range) |
 |---|---|---|---|---|---|
-| **The team, learning** | +17.7% | 36% | 0.68 | 33 | +9.1 (-24.4 to +47.8) |
-| Same bots, equal votes, never learning | +10.3% | 41% | 0.48 | 39 | +2.3 (-30.2 to +38.7) |
-| Only the models learn | +16.7% | 33% | 0.67 | 36 | +7.9 (-25.4 to +46.0) |
-| Only the votes move | +22.6% | 37% | 0.82 | 29 | +13.0 (-18.4 to +50.5) |
-| Chart bot alone | +22.6% | 33% | 0.80 | 30 | +13.5 (-18.4 to +49.5) |
-| Volume bot alone | -8.0% | 56% | -0.15 | 69 | -16.3 (-51.8 to +22.6) |
-| News bot alone | -15.1% | 62% | -0.43 | 68 | -24.2 (-62.1 to +17.3) |
-| Holding Bitcoin | -1.2% | 67% | 0.23 |  |  |
+| **The team, learning** | +17.7% | 36% | 0.68 | 33 | +7.2 (-24.8 to +43.2) |
+| Same bots, equal votes, never learning | +10.3% | 41% | 0.48 | 39 | +0.4 (-30.7 to +34.3) |
+| Only the models learn | +16.7% | 33% | 0.67 | 36 | +6.0 (-26.0 to +41.9) |
+| Only the votes move | +22.5% | 37% | 0.82 | 29 | +11.2 (-18.6 to +45.8) |
+| Chart bot alone | +22.6% | 33% | 0.80 | 30 | +11.6 (-18.7 to +45.0) |
+| Volume bot alone | -8.0% | 56% | -0.15 | 69 | -18.1 (-52.2 to +17.9) |
+| News bot alone | -14.5% | 62% | -0.40 | 68 | -25.3 (-62.3 to +14.5) |
+| Holding Bitcoin | +0.6% | 67% | 0.27 |  |  |
 
 **Year by year** (* = part of a year):
 
@@ -116,7 +116,7 @@ Holds Bitcoin or cash, never short, no borrowing. A buy and a sale together cost
 | 2023 | +69% | +84% | +156% |
 | 2024 | +65% | +76% | +121% |
 | 2025 | -1% | -12% | -6% |
-| 2026* | -5% | -14% | -49% |
+| 2026* | -5% | -14% | -44% |
 
 The team closed 54 trades, 31% with a profit. The average winner made +45.3%, the average loser -4.6%.
 
@@ -124,8 +124,54 @@ The team closed 54 trades, 31% with a profit. The average winner made +45.3%, th
 - **Volume bot:** the new model won 0 of 89 contests. It now leans on: volume on up days, 10 days +33%, volume on up days, 20 days +33%, volume on up days, 50 days +33%.
 - **News bot:** the new model won 7 of 85 contests. It now leans on: news tone, this week against this month +78%, news tone, this month against 4 months +22%.
 - **Votes:** chart 32% now (between 17% and 70% over the test), volume 44% now (between 10% and 57% over the test), news 24% now (between 10% and 57% over the test).
-- **Without the news bot** the team would have made +47.1% a year with a worst fall of 46%.
-- **Tax in India changes the picture.** Every Bitcoin gain is taxed at 30% plus 4% cess and losses can't be set against it. After that, ₹1 traded by the team became ₹6.2, against ₹4.3 for holding and selling once at the end.
+- **Without the news bot** the team would have made +47.0% a year with a worst fall of 46%.
+- **Tax in India changes the picture.** Every Bitcoin gain is taxed at 30% plus 4% cess and losses can't be set against it. After that, ₹1 traded by the team became ₹6.2, against ₹4.7 for holding and selling once at the end.
+
+## Why past trades lost, and whether that teaches anything
+
+The reason is worked out by code from prices alone here, by rules fixed beforehand. Causes only show afterwards, so the bots can learn only from signs that were visible before buying.
+
+### Indian shares: 232 losing trades of 420
+
+| Likely reason | Trades | Share of losses | Average result |
+|---|---|---|---|
+| Ordinary ups and downs | 82 | 35% | -5.6% |
+| The whole market fell | 79 | 34% | -8.4% |
+| One bad day, with no news on record | 33 | 14% | -10.6% |
+| The pick was wrong: it slid more than is normal | 27 | 12% | -15.3% |
+| The price held, but charges ate the result | 10 | 4% | -0.3% |
+| It was well up first, then gave it back | 1 | 0% | -9.8% |
+
+| Warning sign seen before buying | Trades with it | Average result | Trades without it | Average result | Gap in standard errors |
+|---|---|---|---|---|---|
+| The market was below its 200-day average | 120 | +4.4% | 300 | +5.6% | -0.5 |
+| The price had just jumped | 18 | +0.6% | 402 | +5.5% | -1.4 |
+| The price was jumpier than most | 60 | +6.9% | 360 | +5.0% | +0.4 |
+
+- Avoiding a sign once it is **clearly** worse (two standard errors, at least 20 trades): no sign ever got that far, so nothing changed.
+- Avoiding a sign as soon as it **looks** worse (one standard error): -1.1 points a year against the team as it is (95% range -3.1 to +0.5), 403 trades.
+
+### Bitcoin: 37 losing trades of 54
+
+| Likely reason | Trades | Share of losses | Average result |
+|---|---|---|---|
+| Ordinary ups and downs | 21 | 57% | -2.4% |
+| The pick was wrong: it slid more than is normal | 11 | 30% | -7.5% |
+| One bad day, with no news on record | 4 | 11% | -9.8% |
+| The price held, but charges ate the result | 1 | 3% | -0.4% |
+
+| Warning sign seen before buying | Trades with it | Average result | Trades without it | Average result | Gap in standard errors |
+|---|---|---|---|---|---|
+| The market was below its 200-day average | 23 | +5.5% | 31 | +15.2% | -0.7 |
+| The price had just jumped | 7 | -2.6% | 47 | +13.1% | -1.8 |
+| The price was jumpier than usual | 8 | +0.7% | 46 | +12.9% | -1.3 |
+| The chart and volume bots disagreed | 3 | -1.8% | 51 | +11.8% | -1.3 |
+| News was already bad | 1 | +5.6% | 53 | +11.2% | +0.0 |
+
+- Avoiding a sign once it is **clearly** worse (two standard errors, at least 20 trades): no sign ever got that far, so nothing changed.
+- Avoiding a sign as soon as it **looks** worse (one standard error): no sign ever got that far, so nothing changed.
+
+The daily run writes down every reason and uses the strict rule. The easy rule is not used.
 
 ## Limits of this test
 
@@ -133,7 +179,7 @@ The team closed 54 trades, 31% with a profit. The average winner made +45.3%, th
 - Dividends are missing for shares the team held, while the index fund's price includes them. That counts against the team by about 1 point a year.
 - Profit tax on shares (20% on gains within a year) is not counted. Active trading pays it far more often than holding does.
 - Shares count from the day they have a year of history, so new listings are missing at first.
-- Bitcoin news tone comes from GDELT (3,592 days). On some days it rests on few articles, so the bot uses medians.
+- Bitcoin news tone comes from GDELT (3,595 days). On some days it rests on few articles, so the bot uses medians.
 - 11 price gaps had no announcement behind them. Each was treated as a split only if it had the size of one.
 
 <details><summary>Those gaps</summary>
