@@ -40,11 +40,11 @@ Luck, in detail:
 In the shaken runs, A changed the return by +0.1 points and the worst fall by +0.45 points (slightly deeper) in the middle case.
 So the smaller worst fall in the main table is not something to count on.
 
-## Why they did not help
+## Why they did not help (the figures are measured, the reasons are my reading of them)
 
 - **A:** the bots do crowd: on 26% of days they held 4 or more shares from one group. The limit cut that to 7%, but the shares that
-  came in instead were lower in the ranking, and the big falls hit all groups together.
-- **B:** the market was "weak" on 24% of days, in 37 spells. With half the places empty the bots missed rebounds: 2020 made +13% instead of +30%.
+  came in instead were lower in the ranking, and big falls probably hit all groups together.
+- **B:** the market was "weak" on 24% of days, in 37 spells. With half the places empty the bots seem to have missed rebounds: 2020 made +13% instead of +30%.
 
 ## How groups were made without looking ahead
 
