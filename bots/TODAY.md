@@ -1,9 +1,6 @@
 # Paper trades, Friday 25 December 2026
 
-Written 04:58 India time by code on GitHub. Paper only: nothing was bought or sold. A test, not advice.
-
-**Problems today:**
-- Bitcoin news tone: GDELT did not answer HTTPError 429: 'Too Many Requests'
+Written 08:55 India time by code on GitHub. Paper only: nothing was bought or sold. A test, not advice.
 
 ## Indian shares, for the next market open (prices up to 24 Dec)
 
@@ -46,9 +43,9 @@ Scores run from -100 to +100.
 - COALINDIA +0.38: Dividend kings: Coal India, NMDC, NALCO or Hindustan Zinc - which metal and mining stock paid the most in 2026? Mint
 - EICHERMOT +0.38: Royal Enfield maker Eicher Motors invests ₹43 crore in Bounce as EV startup raises ₹225 crore: What the deal means Mint
 
-## Bitcoin ($47,061 at the last daily close)
+## Bitcoin ($49,209 at the last daily close)
 
-**Stay in cash**. Team score -42 of 100: chart -84, volume -49, news +27. It buys above +10 and sells below 0.
+**Stay in cash**. Team score -24 of 100: chart -61, volume -23, news +23. It buys above +10 and sells below 0.
 
 | Paper account of ₹2,00,000 | Worth now | Since start | Closed trades | Won |
 |---|---|---|---|---|
@@ -61,13 +58,13 @@ Scores run from -100 to +100.
 
 **Too early to tell.** 0 of 365 days so far. Not a reason to use real money.
 
-World news about Bitcoin has a tone of -1.91 this week against -1.31 this month (higher is better).
+World news about Bitcoin has a tone of -0.28 this week against -1.05 this month (higher is better).
 
 Latest headlines, shown for you and not used in the score:
 
+- 6 of the biggest crypto security questions this year, Cointelegraph
 - How to Talk Bitcoin to Your Relatives Over the Holidays, Bitcoin Magazine
 - The Best AI Large Language Models of 2026, Decrypt
-- AI advances put banks’ quantum security plans on a 2027 fast track: Danny Ryan, Cointelegraph
 
 ## What the bots learned lately
 
