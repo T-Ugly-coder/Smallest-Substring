@@ -412,3 +412,91 @@ def test_the_page_says_too_early(tmp_path):
     assert text.count("Too early to tell") == 2 and "a problem" in text and "Holding now" in text
     assert "nan" not in text.lower().replace("finan", "")
     assert r.votes[-1, r.bots.index("news")] == pytest.approx(0.10)
+
+
+# --- why a trade lost
+
+from bots import review  # noqa: E402
+
+
+@pytest.mark.parametrize("label,change", [
+    ("charges", {"move": 0.2}), ("market", {"others": -7.0}), ("news", {"bad_day_move": -8.0, "bad_day_size": 5.0, "bad_news": "X probed"}),
+    ("shock", {"bad_day_move": -8.0, "bad_day_size": 5.0}), ("swing", {"usual": 15.0}), ("timing", {"best": 9.0}), ("wrong", {}), ("unknown", {"usual": np.nan})])
+def test_each_cause(label, change):
+    f = {"move": -10.0, "others": 1.0, "usual": 6.0, "best": 1.0, "worst": -11.0, "bad_day": "2026-01-05", "bad_day_move": -2.0, "bad_day_size": 1.0, "bad_news": "",
+         "charges": 0.7, "days": 12, **change}
+    assert review.cause(f) == label
+    text = review.explain(label, f)
+    assert text and "nan" not in text and (label != "news" or "probed" in text)
+
+
+def test_the_reason_uses_nothing_after_the_sale():
+    p = fake_panel()
+    m = team.shares_market(p)
+    r = team.run(m, extras=False)
+    x = next(x for x in r.trades["team"] if x["sold"] < str(p.dates[600].date()))
+    t = int(p.dates.searchsorted(pd.Timestamp(x["sold"])))
+    a = review.facts(m, r, x)
+    assert np.isfinite(a["usual"]) and np.isfinite(a["others"]) and a["worst"] <= a["move"] <= a["best"]
+    for y in (p.open, p.high, p.low, p.close):
+        y[t + 1:] *= 3.0
+    p.close[t] *= 2.0                                     # the sale was at that day's open, so its close is the future too
+    assert review.facts(m, r, x) == a
+
+
+def trade(day, result):
+    return {"symbol": "A", "picked": str(day.date()), "sold": str(day.date()), "result_pct": result}
+
+
+def test_lessons_need_strong_evidence_and_are_forgotten():
+    r, days = np.random.default_rng(0), pd.bdate_range("2020-01-01", periods=2000)
+    sign = np.zeros((2000, 1), bool)
+    sign[::4] = True
+    les = review.Lessons({"it rained": sign}, {"A": 0}, days)
+    for i in range(60):
+        les.add(trade(days[i], -8.0 if sign[i, 0] else 3.0 + r.normal()), i)
+        if i == 40:
+            assert not les.avoid(40).any()                # only 11 trades with the sign: too few
+    for i in range(60, 100):
+        les.add(trade(days[i], (-8.0 if sign[i, 0] else 3.0) + r.normal()), i)
+    assert les.avoid(100)[0] and not les.avoid(101)[0]    # avoided only on days that show the sign
+    assert "now avoid" in les.lesson(trade(days[96], -8.0), 101)[1]
+    assert not les.avoid(1900).any()                      # evidence over five years old no longer counts
+
+
+def test_noise_teaches_nothing():
+    r, days = np.random.default_rng(1), pd.bdate_range("2020-01-01", periods=400)
+    les = review.Lessons({"it rained": r.random((400, 1)) < 0.3}, {"A": 0}, days)
+    acted = 0
+    for i in range(400):
+        les.add(trade(days[i], r.normal(0, 10)), i)
+        acted += les.avoid(i).any()
+    assert acted < 40
+
+
+def test_every_closed_trade_gets_a_reason_and_the_page_shows_it(tmp_path):
+    p, home = fake_panel(), tmp_path / "paper"
+    home.mkdir()
+    s, trades, daily = live(home, [(t, morning(p, t)) for t in range(500, 540)])
+    rev = paper.read("reviews.csv", str(home))
+    mine = trades[trades.book == "team"]
+    assert len(rev) == len(mine) > 3 and list(rev.columns) == review.FIELDS
+    assert ((rev.cause == "won") == (mine.profit.to_numpy() >= 0)).all()
+    lost = rev[rev.cause != "won"]
+    assert len(lost) and (lost.what_happened != "").all() and (lost.lesson != "").all() and (rev.why_bought != "").any()
+    m = team.shares_market(cut(p, 539))
+    r = team.run(m)
+    text = page.make(morning(p, 539), {"shares": m}, {"shares": r}, {"shares": {k: Book(SHARES, v) for k, v in s["books"].items()}}, {"shares": s}, [], None, [], [], str(home))
+    assert "Why losing trades lost" in text and lost.what_happened.iloc[-1] in text and f"All {len(lost)} losses" in text
+
+
+def test_trading_goes_on_when_the_reasons_fail(tmp_path, monkeypatch):
+    p = fake_panel()
+    runs = [(t, morning(p, t)) for t in range(500, 540)]
+    (tmp_path / "a").mkdir(), (tmp_path / "b").mkdir()
+    s, trades, _ = live(tmp_path / "a", runs)
+    monkeypatch.setattr(review, "warnings", lambda *a: 1 / 0)
+    s2, trades2, _ = live(tmp_path / "b", runs)
+    assert trades.equals(trades2) and s["books"] == s2["books"]
+    rev = paper.read("reviews.csv", str(tmp_path / "b"))
+    assert len(rev) == (trades2.book == "team").sum() and set(rev.cause) == {"won", "Unknown"}

@@ -38,12 +38,12 @@ def warnings(m, score):
         if c.shape[1] > 1:
             x = np.where(m.member, sd, np.nan)
             jumpy = x > np.nanquantile(np.where(np.isfinite(x).any(1)[:, None], x, 0.0), 0.8, axis=1)[:, None]
-            split = np.abs(score["chart"] - score["volume"]) > 0.4       # these scores run from -0.5 to 0.5
         else:
             jumpy = sd > 1.25 * pd.DataFrame(sd).rolling(365, min_periods=180).median().to_numpy()
-            split = np.abs(score["chart"] - score["volume"]) > 0.8       # and these from -1 to 1
     out = {"the market was below its 200-day average": low, "the price had just jumped": ran_up,
-           "the price was jumpier than most" if c.shape[1] > 1 else "the price was jumpier than usual": jumpy, "the chart and volume bots disagreed": split}
+           "the price was jumpier than most" if c.shape[1] > 1 else "the price was jumpier than usual": jumpy}
+    if c.shape[1] == 1:     # among shares the team's top picks always have both bots behind them
+        out["the chart and volume bots disagreed"] = np.abs(score["chart"] - score["volume"]) > 0.8
     if "news" in score:
         bad = score["news"] < (-0.1 if c.shape[1] > 1 else -0.5)
         out["news was already bad"] = np.nan_to_num(bad).astype(bool)
@@ -129,8 +129,10 @@ class Lessons:
         self.seen, self.heeded = [], []
 
     def add(self, trade, t):
-        p, j = int(self.dates.searchsorted(pd.Timestamp(trade["picked"]))), self.col[trade["symbol"]]
-        self.seen.append((t, trade["result_pct"], {k for k, x in self.signs.items() if x[p, j]}))
+        p, j = int(self.dates.searchsorted(pd.Timestamp(trade["picked"]))), self.col.get(trade["symbol"])
+        if j is None or p >= len(self.dates):
+            return
+        self.seen.append((t, float(trade["result_pct"]), {k for k, x in self.signs.items() if x[p, j]}))
 
     def table(self, t):
         """For each sign: trades with it, their average result, trades without it, theirs, and how sure we are of the gap."""
@@ -154,3 +156,64 @@ class Lessons:
         for k in now:
             bad |= self.signs[k][t]
         return bad
+
+    def lesson(self, trade, t):
+        """What this trade's warning signs are worth, judged on all trades so far."""
+        p, j = int(self.dates.searchsorted(pd.Timestamp(trade["picked"]))), self.col.get(trade["symbol"])
+        there = [] if j is None or p >= len(self.dates) else [k for k, x in self.signs.items() if x[p, j]]
+        if not there:
+            return "", "None of the warning signs we track was there before buying."
+        out, tab = [], self.table(t)
+        for k in there:
+            na, a, nb, b, z = tab[k]
+            if min(na, nb) < self.least:
+                out.append(f"Before buying, {k}. Only {min(na, nb)} trades to compare so far, too few to learn from.")
+            else:
+                out.append(f"Before buying, {k}. Trades like that averaged {a:+.1f}% against {b:+.1f}% for the rest, "
+                           + ("a clear gap, so the bots now avoid them." if z < -self.sure else "not a clear enough gap to act on."))
+        return "; ".join(there), " ".join(out)
+
+
+def write_up(m, r, trade, lessons, t, why_bought, news=None):
+    """One row for the log: what is known, the likely cause in words, and what can be learned."""
+    f = facts(m, r, trade, news)
+    lost = float(trade["result_pct"]) < 0
+    label = cause(f) if lost else ""
+    signs, lesson = lessons.lesson(trade, t)
+    p, j = int(m.dates.searchsorted(pd.Timestamp(trade["picked"]))), m.col.get(trade["symbol"])
+    known = j is not None and p < len(m.dates)
+    votes = ", ".join(f"{b} {(200 if len(m.symbols) > 1 else 100) * r.score[b][p, j]:+.0f}" for b in ("team", *r.bots)) if known else ""
+    num = lambda k: "" if not np.isfinite(f.get(k, np.nan)) else round(float(f[k]), 2)  # noqa: E731
+    return {"market": m.name, "symbol": trade["symbol"], "bought": trade["bought"], "sold": trade["sold"], "result_pct": round(float(trade["result_pct"]), 2),
+            "cause": CAUSES[label] if lost else "won", "what_happened": explain(label, f) if lost else "", "why_bought": why_bought, "scores_at_buy": votes,
+            "warning_signs": signs, "lesson": lesson if lost else "", "price_move_pct": num("move"), "others_move_pct": num("others"), "charges_pct": num("charges"),
+            "days": f["days"], "normal_move_pct": num("usual"), "best_pct": num("best"), "worst_pct": num("worst"), "worst_day": f["bad_day"], "worst_day_pct": num("bad_day_move")}
+
+
+FIELDS = ["market", "symbol", "bought", "sold", "result_pct", "cause", "what_happened", "why_bought", "scores_at_buy", "warning_signs", "lesson", "price_move_pct",
+          "others_move_pct", "charges_pct", "days", "normal_move_pct", "best_pct", "worst_pct", "worst_day", "worst_day_pct"]
+
+
+def no_answer(market, trade):
+    """The row for a trade whose reason couldn't be worked out."""
+    lost = float(trade["result_pct"]) < 0
+    return {**dict.fromkeys(FIELDS, ""), "market": market, **{k: trade[k] for k in ("symbol", "bought", "sold")}, "result_pct": round(float(trade["result_pct"]), 2),
+            "cause": CAUSES["unknown"] if lost else "won", "what_happened": explain("unknown", {"move": 0, "days": 0, "others": np.nan}) if lost else ""}
+
+
+def study(m, r, rules, replay):
+    """The past-price test: what past losses came from, and whether heeding warning signs would have helped."""
+    signs, trades = warnings(m, r.score), r.trades["team"]
+    seen = Lessons(signs, m.col, m.dates, memory=10 ** 9)
+    count = {}
+    for x in trades:
+        seen.add(x, 0)
+        if x["result_pct"] < 0:
+            k = cause(facts(m, r, x))
+            count.setdefault(k, []).append(x["result_pct"])
+    out = {"count": count, "signs": seen.table(1), "runs": {}}
+    for name, sure in (("strict", 2.0), ("easy", 1.0)):
+        les = Lessons(signs, m.col, m.dates, sure=sure)
+        value, done, _, _ = replay(m, r.score["team"], rules, r.start, lessons=les)
+        out["runs"][name] = (value, len(done), len([1 for _, k in les.heeded if k]))
+    return out

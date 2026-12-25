@@ -4,8 +4,8 @@ import pandas as pd
 
 from quant.stats import block_ci
 
-from . import team
-from .book import SHARES
+from . import review, team
+from .book import SHARES, replay
 
 YEAR = {"shares": 248, "bitcoin": 365}
 DAY = 86_400_000
@@ -146,6 +146,23 @@ def _learn(n, what):
     return f"- **Did learning help with {what}?** It {word}: {e[0]:+.1f} points a year against never learning (95% range {e[1]:+.1f} to {e[2]:+.1f})."
 
 
+def losses(m, r, what):
+    x = review.study(m, r, team.RULES[m.name], replay)
+    n = sum(map(len, x["count"].values()))
+    s, k = r.start + 1, YEAR[m.name]
+    out = [f"### {what}: {n} losing trades of {len(r.trades['team'])}\n", "| Likely reason | Trades | Share of losses | Average result |", "|---|---|---|---|"]
+    out += [f"| {review.CAUSES[c]} | {len(v)} | {100 * len(v) / n:.0f}% | {np.mean(v):+.1f}% |" for c, v in sorted(x["count"].items(), key=lambda i: -len(i[1]))]
+    out += ["", "| Warning sign seen before buying | Trades with it | Average result | Trades without it | Average result | Gap in standard errors |", "|---|---|---|---|---|---|"]
+    out += [f"| {c[0].upper() + c[1:]} | {a} | {'' if not a else f'{av:+.1f}%'} | {b} | {bv:+.1f}% | {z:+.1f} |" for c, (a, av, b, bv, z) in x["signs"].items()]
+    base = r.value["team"][s:]
+    for name, words in (("strict", "Avoiding a sign once it is **clearly** worse (two standard errors, at least 20 trades)"), ("easy", "Avoiding a sign as soon as it **looks** worse (one standard error)")):
+        v, trades, used = x["runs"][name]
+        e = edge(v[s:], base, m.dates[s:], k)
+        out.append(("\n" if name == "strict" else "") + f"- {words}: " + ("no sign ever got that far, so nothing changed." if not used else
+                   f"{e[0]:+.1f} points a year against the team as it is (95% range {e[1]:+.1f} to {e[2]:+.1f}), {trades} trades."))
+    return "\n".join(out) + "\n"
+
+
 def report(shares, bitcoin, notes, tone, now):
     out, num, res = [], {}, {}
     for m in (shares, bitcoin):
@@ -177,6 +194,10 @@ def report(shares, bitcoin, notes, tone, now):
         out.append(f"- **Without the news bot** the team would have made {v['yearly']:+.1f}% a year with a worst fall of {v['worst']:.0f}%.")
     out += [f"- **Tax in India changes the picture.** Every Bitcoin gain is taxed at 30% plus 4% cess and losses can't be set against it. After that, ₹1 traded by the team became "
             f"₹{taxed:.1f}, against ₹{(held - 0.312 * max(0, held - 1)):.1f} for holding and selling once at the end.\n",
+            "## Why past trades lost, and whether that teaches anything\n",
+            "The reason is worked out by code from prices alone here, by rules fixed beforehand. Causes only show afterwards, so the bots can learn only from signs that were visible before buying.\n",
+            losses(shares, res["shares"], "Indian shares"), losses(bitcoin, res["bitcoin"], "Bitcoin"),
+            "The daily run writes down every reason and uses the strict rule. The easy rule is not used.\n",
             "## Limits of this test\n",
             "- Orders fill at the official opening price plus 0.10% for shares and 0.05% for Bitcoin. A share locked at its daily limit can't be bought, or sold if it is falling.",
             "- Dividends are missing for shares the team held, while the index fund's price includes them. That counts against the team by about 1 point a year.",

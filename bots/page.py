@@ -109,6 +109,16 @@ def make(now, markets, results, books, state, news, tone_now, heads, problems, h
         if heads:
             L += ["Latest headlines, shown for you and not used in the score:", "", *[f"- {clean(h['title'])}, {h['source']}" for h in heads[:3]], ""]
 
+    L += ["## Why losing trades lost", ""]
+    rev = paper.read("reviews.csv", home)
+    lost = None if rev is None else rev[rev.cause != "won"]
+    if lost is None or not len(lost):
+        L += ["No losing trade has closed yet. Each one will get its likely reason here.", ""]
+    else:
+        L += ["Worked out by code from prices, votes and headlines, so it's the likely reason and not proof.", "",
+              "| Share | Result | Likely reason | What happened | Lesson |", "|---|---|---|---|---|",
+              *[f"| {x.symbol}, {x.sold} | {float(x.result_pct):+.1f}% | {x.cause} | {x.what_happened} | {x.lesson} |" for x in lost.iloc[::-1].head(8).itertuples()], "",
+              f"**All {len(lost)} losses so far:** " + "; ".join(f"{k[0].lower() + k[1:]}: {n}" for k, n in lost.cause.value_counts().items()) + ".", ""]
     if learned is not None:
         L += ["## What the bots learned lately", "", "| Date | Market | What | Detail |", "|---|---|---|---|",
               *[f"| {x.date} | {x.market} | {x.what} | {x.detail} |" for x in learned.iloc[::-1].head(8).itertuples()], ""]
@@ -116,7 +126,7 @@ def make(now, markets, results, books, state, news, tone_now, heads, problems, h
         L += ["## Last closed trades", "", "| Share | Bought | Sold | Result after costs | Index over the same days | Why sold |", "|---|---|---|---|---|---|",
               *[f"| {x.symbol} | {x.bought} at {float(x.buy_price):,.2f} | {x.sold} at {float(x.sell_price):,.2f} | {float(x.result_pct):+.1f}% | {float(x.index_pct):+.1f}% | {x.why} |"
                 for x in trades[trades.book == "team"].iloc[::-1].head(10).itertuples()], ""]
-    L += ["[How it works](README.md) · [Plan](PLAN.md) · [Test on past prices](RESULTS.md) · [All paper trades](paper/trades.csv) · [Everything learned](paper/learning.csv)", ""]
+    L += ["[How it works](README.md) · [Plan](PLAN.md) · [Test on past prices](RESULTS.md) · [All paper trades](paper/trades.csv) · [Why each trade won or lost](paper/reviews.csv) · [Everything learned](paper/learning.csv)", ""]
     text = "\n".join(L)
     with open(os.path.join(os.path.dirname(home), "TODAY.md"), "w") as f:
         f.write(text)

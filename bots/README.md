@@ -27,6 +27,25 @@ their votes. **Paper trades only:** no broker is connected and the code has no w
 
 It changes its own numbers, never its own code.
 
+## Why a trade lost
+
+Every closed trade of the team gets a row in [paper/reviews.csv](paper/reviews.csv), and the daily page shows the losses. A row says why it was bought, what each bot
+thought, what the price did, the likely reason and what can be learned. Code works the reason out, by fixed rules tested in this order:
+
+| Reason | When |
+|---|---|
+| Charges ate the result | the price itself didn't fall |
+| The whole market fell | the average share on the list fell at least half as much |
+| One bad day | a single day made at least half the fall and was three times a normal day. It says whether the news bot had bad news then |
+| Ordinary ups and downs | the fall is within what is normal for that share over that time |
+| Gave it back | it was well up first |
+| The pick was wrong | none of the above |
+| Unknown | the records don't show enough |
+
+It is the likely reason, not proof. Learning uses only **warning signs that were visible before buying** (market below its 200-day average, price just jumped,
+jumpier than most, news already bad), because causes only show afterwards. The team stops buying under a sign once trades with it did clearly worse: two standard errors, with
+at least 20 trades on each side. On past prices no sign got that far, and acting on weaker evidence made shares slightly worse ([test](RESULTS.md)).
+
 ## On and off
 
 - It runs by itself every night: `.github/workflows/paper-bots.yml`. GitHub starts scheduled jobs hours late and skips many, so the job is asked for
@@ -44,9 +63,11 @@ It changes its own numbers, never its own code.
 | `learn.py` | retraining, contests and votes |
 | `book.py` | the paper account, with every charge; the past-price test and the live run share it |
 | `team.py` | puts the bots together |
+| `review.py` | why a trade lost, and what that teaches |
+| `due.py` | says if there is anything to do |
 | `paper.py`, `page.py` | the daily run and its page |
 | `backtest.py` | the test on past prices |
-| `paper/` | the log: `trades.csv` closed trades, `daily.csv` account values, `learning.csv` what changed, `state.json` open positions, `news_india.csv` and `tone.csv` news scores |
+| `paper/` | the log: `trades.csv` closed trades, `reviews.csv` why each won or lost, `daily.csv` account values, `learning.csv` what changed, `state.json` open positions, `news_india.csv` and `tone.csv` news scores |
 
 Prices: NSE end-of-day files and OKX. Bitcoin news tone: [GDELT](https://www.gdeltproject.org/). Headlines: Economic Times, Mint, BusinessLine,
 Business Standard, Cointelegraph, Decrypt, Bitcoin Magazine. Raw prices are not stored in this repository.
