@@ -1,6 +1,9 @@
-# Paper trades, Friday 25 December 2026
+# Paper trades, Saturday 26 December 2026
 
-Written 08:55 India time by code on GitHub. Paper only: nothing was bought or sold. A test, not advice.
+Written 04:57 India time by code on GitHub. Paper only: nothing was bought or sold. A test, not advice.
+
+**Problems today:**
+- NSE 2026-12-25: no file holiday, or not out yet
 
 ## Indian shares, for the next market open (prices up to 24 Dec)
 
@@ -35,13 +38,13 @@ Scores run from -100 to +100.
 **News the bot counted** (the shares above first):
 
 - YESBANK +1.00: Yes Bank shares jump nearly 7% as SMFG keeps door open to higher stake Business Standard
+- IOC +1.00: Upcoming PSU dividend record dates next week, Dec 28-Jan 1 : Indian Oil, IRCON, RVNL and IRCTC - Amount, stock returns Mint
 - IOC +0.75: Indian Oil Corporation dividend 2026: PSU stock announces interim payout  Here's amount, record date, history, returns Mint
+- DRREDDY -0.75: Resignation of Director/KMP/SMP: Dr. Reddy's Laboratories Limited has informed the Exchange about Resignation of Director/KMP/SMP NSE filing
 - OFSS -0.50: Oracle layoffs: What co-CEO Mike Sicilia said about AI, retraining and hiring as reports of 40,000+ job cuts go viral Mint
 - BEL +0.38: 500% return in 5 years: BEL bags ₹1034 crore order in less than 2 weeks- Buy Navratna defence PSU stock? Target price Mint
 - BOSCHLTD +0.38: General Updates: Bosch Limited has informed the Exchange about General Updates - Allotment of Bonus Equity Shares NSE filing
 - BRITANNIA +0.38: Actions taken or orders passed: Pursuant to Regulation 30 read with Clause 20 of Para A of Part A of Schedule III of the SEBI Listing Regula
-- COALINDIA +0.38: Dividend kings: Coal India, NMDC, NALCO or Hindustan Zinc - which metal and mining stock paid the most in 2026? Mint
-- EICHERMOT +0.38: Royal Enfield maker Eicher Motors invests ₹43 crore in Bounce as EV startup raises ₹225 crore: What the deal means Mint
 
 ## Bitcoin ($49,209 at the last daily close)
 
@@ -62,9 +65,13 @@ World news about Bitcoin has a tone of -0.28 this week against -1.05 this month 
 
 Latest headlines, shown for you and not used in the score:
 
-- 6 of the biggest crypto security questions this year, Cointelegraph
-- How to Talk Bitcoin to Your Relatives Over the Holidays, Bitcoin Magazine
-- The Best AI Large Language Models of 2026, Decrypt
+- Lido operator Launchnodes to exit Ethereum validators following security breach, Cointelegraph
+- The 10 Most-Hyped Crypto Projects of 2026, Decrypt
+- Bitcoin went mainstream, but can it stay revolutionary?, Cointelegraph
+
+## Why losing trades lost
+
+No losing trade has closed yet. Each one will get its likely reason here.
 
 ## What the bots learned lately
 
@@ -73,4 +80,4 @@ Latest headlines, shown for you and not used in the score:
 | 2026-12-23 | bitcoin | start | Votes: chart 32%, volume 44%, news 24% |
 | 2026-12-23 | shares | start | Votes: chart 32%, volume 58%, news 10% |
 
-[How it works](README.md) · [Plan](PLAN.md) · [Test on past prices](RESULTS.md) · [All paper trades](paper/trades.csv) · [Everything learned](paper/learning.csv)
+[How it works](README.md) · [Plan](PLAN.md) · [Test on past prices](RESULTS.md) · [All paper trades](paper/trades.csv) · [Why each trade won or lost](paper/reviews.csv) · [Everything learned](paper/learning.csv)
