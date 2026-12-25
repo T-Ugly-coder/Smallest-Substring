@@ -112,8 +112,9 @@ class Book:
             else:
                 p.quiet += 1
 
-    def decide(self, day, score):
-        """After the close: `score` holds today's pickable names. Writes the orders for the next open."""
+    def decide(self, day, score, avoid=()):
+        """After the close: `score` holds today's pickable names. Writes the orders for the next open.
+        Names in `avoid` are not bought; they are still sold by the usual rule."""
         self.picked, self.buys = day, []
         # Ties are common, because scores are built from ranks. Rounding makes every machine break them the same way.
         score = {k: round(float(v), 9) for k, v in score.items()}
@@ -121,7 +122,7 @@ class Book:
             for sym, v in score.items():
                 if sym in self.pos and v < self.r.leave:
                     self.sells[sym] = "score fell below zero"
-                elif sym not in self.pos and v > self.r.enter:
+                elif sym not in self.pos and v > self.r.enter and sym not in avoid:
                     self.buys = [sym]
             return
         order = sorted(score, key=lambda k: (-score[k], k))
@@ -135,11 +136,12 @@ class Book:
             elif place[sym] < self.r.keep:
                 self.sells[sym] = "fell out of the top 30%"
         free = self.r.slots - len(self.pos) + len(self.sells)
-        self.buys = [k for k in order if k not in self.pos and score[k] > 0][:max(0, free)]
+        self.buys = [k for k in order if k not in self.pos and score[k] > 0 and k not in avoid][:max(0, free)]
 
 
-def replay(market, score, rules, start=0, end=None):
-    """Runs a book over past days. Returns daily value and the closed trades."""
+def replay(market, score, rules, start=0, end=None, lessons=None):
+    """Runs a book over past days. Returns daily value and the closed trades.
+    `lessons` (see review.py) learns from each closed trade and can veto buys."""
     T = len(market.dates)
     end = T if end is None else end
     b, value, trades, held = Book(rules), np.full(T, rules.capital), [], np.zeros(T)
@@ -149,11 +151,15 @@ def replay(market, score, rules, start=0, end=None):
         if t > start:
             want = set(b.buys) | set(b.sells)
             j = [market.col[k] for k in want]
-            trades += b.fill(day, dict(zip(want, market.open[t, j])), dict(zip(want, market.high[t, j])), dict(zip(want, market.low[t, j])),
-                             market.bench_open[t])
+            new = b.fill(day, dict(zip(want, market.open[t, j])), dict(zip(want, market.high[t, j])), dict(zip(want, market.low[t, j])),
+                         market.bench_open[t])
+            trades += new
+            if lessons is not None:
+                for x in new:
+                    lessons.add(x, t)
         b.mark({k: market.close[t, market.col[k]] for k in b.pos})
         m = np.flatnonzero(market.member[t] & np.isfinite(score[t]))
-        b.decide(day, dict(zip(sym[m], score[t, m])))
+        b.decide(day, dict(zip(sym[m], score[t, m])), () if lessons is None else set(sym[lessons.avoid(t)]))
         value[t], held[t] = b.value(), len(b.pos)
     value[end:] = value[end - 1]
     return value, trades, b, held

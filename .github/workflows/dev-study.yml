@@ -1,0 +1,19 @@
+name: dev-study
+on:
+  push:
+    branches: [loss-reasons]
+permissions:
+  contents: read
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {filter: 'blob:none', sparse-checkout: "bots\nquant\n"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q -r bots/requirements.txt
+      - uses: actions/cache/restore@v4
+        with: {path: bots/.cache, key: none, restore-keys: "paper-bots-"}
+      - run: python -u bots/dev_study.py shares
