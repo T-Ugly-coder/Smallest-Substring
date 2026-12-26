@@ -1,6 +1,6 @@
-# Paper trades, Saturday 26 December 2026
+# Paper trades, Sunday 27 December 2026
 
-Written 15:34 India time by code on GitHub. Paper only: nothing was bought or sold. A test, not advice.
+Written 04:19 India time by code on GitHub. Paper only: nothing was bought or sold. A test, not advice.
 
 **Problems today:**
 - NSE 2026-12-25: no file holiday, or not out yet
@@ -41,10 +41,10 @@ Scores run from -100 to +100.
 - IOC +1.00: Upcoming PSU dividend record dates next week, Dec 28-Jan 1 : Indian Oil, IRCON, RVNL and IRCTC - Amount, stock returns Mint
 - IOC +0.75: Indian Oil Corporation dividend 2026: PSU stock announces interim payout  Here's amount, record date, history, returns Mint
 - DRREDDY -0.75: Resignation of Director/KMP/SMP: Dr. Reddy's Laboratories Limited has informed the Exchange about Resignation of Director/KMP/SMP NSE filing
+- HCLTECH +0.75: Cyberattacks surge: Can Wipro, HCLTech turn rising cyber threats into revenue growth? Experts decode opportunity Mint
+- WIPRO +0.75: Cyberattacks surge: Can Wipro, HCLTech turn rising cyber threats into revenue growth? Experts decode opportunity Mint
 - OFSS -0.50: Oracle layoffs: What co-CEO Mike Sicilia said about AI, retraining and hiring as reports of 40,000+ job cuts go viral Mint
-- BEL +0.38: 500% return in 5 years: BEL bags ₹1034 crore order in less than 2 weeks- Buy Navratna defence PSU stock? Target price Mint
-- BOSCHLTD +0.38: General Updates: Bosch Limited has informed the Exchange about General Updates - Allotment of Bonus Equity Shares NSE filing
-- BRITANNIA +0.38: Actions taken or orders passed: Pursuant to Regulation 30 read with Clause 20 of Para A of Part A of Schedule III of the SEBI Listing Regula
+- GRASIM +0.50: Grasim Industries plans to raise up to ₹1,380 crore from ADB via NCD issue Business Standard
 
 ## Bitcoin ($49,907 at the last daily close)
 
@@ -65,9 +65,9 @@ World news about Bitcoin has a tone of +0.17 this week against -0.96 this month 
 
 Latest headlines, shown for you and not used in the score:
 
-- Lido operator Launchnodes to exit Ethereum validators following security breach, Cointelegraph
-- The 10 Most-Hyped Crypto Projects of 2026, Decrypt
-- Bitcoin went mainstream, but can it stay revolutionary?, Cointelegraph
+- US crypto regulation: The year in review and what’s at stake in 2027, Cointelegraph
+- The Year in XRP 2026: Ripple Becomes a Bank as XRP Breaks Below $1, Decrypt
+- Every AI Tool You Need in 2027, Decrypt
 
 ## Why losing trades lost
 
