@@ -1,6 +1,6 @@
 # Paper trades, Saturday 26 December 2026
 
-Written 04:57 India time by code on GitHub. Paper only: nothing was bought or sold. A test, not advice.
+Written 08:55 India time by code on GitHub. Paper only: nothing was bought or sold. A test, not advice.
 
 **Problems today:**
 - NSE 2026-12-25: no file holiday, or not out yet
@@ -46,22 +46,22 @@ Scores run from -100 to +100.
 - BOSCHLTD +0.38: General Updates: Bosch Limited has informed the Exchange about General Updates - Allotment of Bonus Equity Shares NSE filing
 - BRITANNIA +0.38: Actions taken or orders passed: Pursuant to Regulation 30 read with Clause 20 of Para A of Part A of Schedule III of the SEBI Listing Regula
 
-## Bitcoin ($49,209 at the last daily close)
+## Bitcoin ($49,907 at the last daily close)
 
-**Stay in cash**. Team score -24 of 100: chart -61, volume -23, news +23. It buys above +10 and sells below 0.
+**Stay in cash**. Team score -6 of 100: chart -55, volume +9, news +26. It buys above +10 and sells below 0.
 
 | Paper account of ₹2,00,000 | Worth now | Since start | Closed trades | Won |
 |---|---|---|---|---|
 | **The team** | ₹2,00,000 | +0.0% | 0 |  |
-| Just holding Bitcoin | ₹2,00,000 | +0.0% |  |  |
+| Just holding Bitcoin | ₹2,02,173 | +1.1% |  |  |
 | Same bots, equal votes, never learning | ₹2,00,000 | +0.0% | 0 |  |
 | Chart bot alone | ₹2,00,000 | +0.0% | 0 |  |
 | Volume bot alone | ₹2,00,000 | +0.0% | 0 |  |
-| News bot alone | ₹2,00,000 | +0.0% | 0 |  |
+| News bot alone | ₹2,01,668 | +0.8% | 0 |  |
 
-**Too early to tell.** 0 of 365 days so far. Not a reason to use real money.
+**Too early to tell.** 1 of 365 days so far. Not a reason to use real money.
 
-World news about Bitcoin has a tone of -0.28 this week against -1.05 this month (higher is better).
+World news about Bitcoin has a tone of +0.17 this week against -0.96 this month (higher is better).
 
 Latest headlines, shown for you and not used in the score:
 
@@ -77,6 +77,7 @@ No losing trade has closed yet. Each one will get its likely reason here.
 
 | Date | Market | What | Detail |
 |---|---|---|---|
+| 2026-12-25 | bitcoin | votes | chart 32% to 30%, volume 44% to 41%, news 24% to 29%. Recent results after costs decide this. |
 | 2026-12-23 | bitcoin | start | Votes: chart 32%, volume 44%, news 24% |
 | 2026-12-23 | shares | start | Votes: chart 32%, volume 58%, news 10% |
 
