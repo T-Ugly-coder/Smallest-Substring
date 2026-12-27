@@ -1,6 +1,6 @@
 # Paper trades, Sunday 27 December 2026
 
-Written 04:19 India time by code on GitHub. Paper only: nothing was bought or sold. A test, not advice.
+Written 08:06 India time by code on GitHub. Paper only: nothing was bought or sold. A test, not advice.
 
 **Problems today:**
 - NSE 2026-12-25: no file holiday, or not out yet
@@ -46,22 +46,22 @@ Scores run from -100 to +100.
 - OFSS -0.50: Oracle layoffs: What co-CEO Mike Sicilia said about AI, retraining and hiring as reports of 40,000+ job cuts go viral Mint
 - GRASIM +0.50: Grasim Industries plans to raise up to ₹1,380 crore from ADB via NCD issue Business Standard
 
-## Bitcoin ($49,907 at the last daily close)
+## Bitcoin ($49,347 at the last daily close)
 
-**Stay in cash**. Team score -6 of 100: chart -55, volume +9, news +26. It buys above +10 and sells below 0.
+**Stay in cash**. Team score -6 of 100: chart -56, volume +8, news +25. It buys above +10 and sells below 0.
 
 | Paper account of ₹2,00,000 | Worth now | Since start | Closed trades | Won |
 |---|---|---|---|---|
 | **The team** | ₹2,00,000 | +0.0% | 0 |  |
-| Just holding Bitcoin | ₹2,02,173 | +1.1% |  |  |
+| Just holding Bitcoin | ₹1,99,903 | -0.0% |  |  |
 | Same bots, equal votes, never learning | ₹2,00,000 | +0.0% | 0 |  |
 | Chart bot alone | ₹2,00,000 | +0.0% | 0 |  |
 | Volume bot alone | ₹2,00,000 | +0.0% | 0 |  |
-| News bot alone | ₹2,01,668 | +0.8% | 0 |  |
+| News bot alone | ₹1,99,405 | -0.3% | 0 |  |
 
-**Too early to tell.** 1 of 365 days so far. Not a reason to use real money.
+**Too early to tell.** 2 of 365 days so far. Not a reason to use real money.
 
-World news about Bitcoin has a tone of +0.17 this week against -0.96 this month (higher is better).
+World news about Bitcoin has a tone of -0.15 this week against -0.95 this month (higher is better).
 
 Latest headlines, shown for you and not used in the score:
 
