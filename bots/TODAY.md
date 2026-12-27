@@ -1,6 +1,6 @@
-# Paper trades, Sunday 27 December 2026
+# Paper trades, Monday 28 December 2026
 
-Written 15:50 India time by code on GitHub. Paper only: nothing was bought or sold. A test, not advice.
+Written 04:24 India time by code on GitHub. Paper only: nothing was bought or sold. A test, not advice.
 
 **Problems today:**
 - NSE 2026-12-25: no file holiday, or not out yet
@@ -43,8 +43,8 @@ Scores run from -100 to +100.
 - DRREDDY -0.75: Resignation of Director/KMP/SMP: Dr. Reddy's Laboratories Limited has informed the Exchange about Resignation of Director/KMP/SMP NSE filing
 - HCLTECH +0.75: Cyberattacks surge: Can Wipro, HCLTech turn rising cyber threats into revenue growth? Experts decode opportunity Mint
 - WIPRO +0.75: Cyberattacks surge: Can Wipro, HCLTech turn rising cyber threats into revenue growth? Experts decode opportunity Mint
-- OFSS -0.50: Oracle layoffs: What co-CEO Mike Sicilia said about AI, retraining and hiring as reports of 40,000+ job cuts go viral Mint
-- GRASIM +0.50: Grasim Industries plans to raise up to ₹1,380 crore from ADB via NCD issue Business Standard
+- IOC +0.75: Indian Oil dividend record date this week: Maharatna PSU to reward investors - Check amount, timeline and other details Mint
+- LAURUSLABS +0.75: Nifty Pharma stocks on a high-dose rally Laurus Labs, Gland Pharma and 6 others rally up to 163%; what’s next in 2027? Mint
 
 ## Bitcoin ($49,347 at the last daily close)
 
@@ -65,9 +65,9 @@ World news about Bitcoin has a tone of -0.15 this week against -0.95 this month 
 
 Latest headlines, shown for you and not used in the score:
 
-- US crypto regulation: The year in review and what’s at stake in 2027, Cointelegraph
-- The Year in XRP 2026: Ripple Becomes a Bank as XRP Breaks Below $1, Decrypt
-- Every AI Tool You Need in 2027, Decrypt
+- The Year in Gaming 2026: AI Changes the Game, Decrypt
+- The $10B question: Where is crypto safe after 2026?, Cointelegraph
+- The Year in Prediction Markets 2026: Insider Trading Rumbles Regulators and Lawmakers, Decrypt
 
 ## Why losing trades lost
 
