@@ -1,6 +1,6 @@
 # Paper trades, Sunday 27 December 2026
 
-Written 11:25 India time by code on GitHub. Paper only: nothing was bought or sold. A test, not advice.
+Written 15:50 India time by code on GitHub. Paper only: nothing was bought or sold. A test, not advice.
 
 **Problems today:**
 - NSE 2026-12-25: no file holiday, or not out yet
