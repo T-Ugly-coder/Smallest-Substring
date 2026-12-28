@@ -1,6 +1,6 @@
 # Paper trades, Monday 28 December 2026
 
-Written 12:21 India time by code on GitHub. Paper only: nothing was bought or sold. A test, not advice.
+Written 17:06 India time by code on GitHub. Paper only: nothing was bought or sold. A test, not advice.
 
 **Problems today:**
 - NSE 2026-12-25: no file holiday, or not out yet
@@ -65,9 +65,9 @@ World news about Bitcoin has a tone of -0.47 this week against -0.97 this month 
 
 Latest headlines, shown for you and not used in the score:
 
-- Here’s what happened in crypto today, Cointelegraph
-- No ‘Merry Christmas’ for crypto as holiday hacks hit record high, Cointelegraph
-- Bitcoin slips to $48.5K as Christmas rally loses steam again, Cointelegraph
+- Cuba strike clouds $50K BTC price outlook: Three things to know in Bitcoin this week, Cointelegraph
+- GOPAX partially resumes crypto deposits and withdrawals after 52-day halt, Cointelegraph
+- China warns of crypto mining malware targeting AI developers, Cointelegraph
 
 ## Why losing trades lost
 
