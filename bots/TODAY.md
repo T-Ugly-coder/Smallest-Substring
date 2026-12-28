@@ -1,6 +1,6 @@
 # Paper trades, Monday 28 December 2026
 
-Written 04:24 India time by code on GitHub. Paper only: nothing was bought or sold. A test, not advice.
+Written 08:22 India time by code on GitHub. Paper only: nothing was bought or sold. A test, not advice.
 
 **Problems today:**
 - NSE 2026-12-25: no file holiday, or not out yet
@@ -46,28 +46,28 @@ Scores run from -100 to +100.
 - IOC +0.75: Indian Oil dividend record date this week: Maharatna PSU to reward investors - Check amount, timeline and other details Mint
 - LAURUSLABS +0.75: Nifty Pharma stocks on a high-dose rally Laurus Labs, Gland Pharma and 6 others rally up to 163%; what’s next in 2027? Mint
 
-## Bitcoin ($49,347 at the last daily close)
+## Bitcoin ($49,283 at the last daily close)
 
-**Stay in cash**. Team score -6 of 100: chart -56, volume +8, news +25. It buys above +10 and sells below 0.
+**Stay in cash**. Team score -15 of 100: chart -58, volume -8, news +21. It buys above +10 and sells below 0.
 
 | Paper account of ₹2,00,000 | Worth now | Since start | Closed trades | Won |
 |---|---|---|---|---|
 | **The team** | ₹2,00,000 | +0.0% | 0 |  |
-| Just holding Bitcoin | ₹1,99,903 | -0.0% |  |  |
+| Just holding Bitcoin | ₹1,99,642 | -0.2% |  |  |
 | Same bots, equal votes, never learning | ₹2,00,000 | +0.0% | 0 |  |
 | Chart bot alone | ₹2,00,000 | +0.0% | 0 |  |
 | Volume bot alone | ₹2,00,000 | +0.0% | 0 |  |
-| News bot alone | ₹1,99,405 | -0.3% | 0 |  |
+| News bot alone | ₹1,99,144 | -0.4% | 0 |  |
 
-**Too early to tell.** 2 of 365 days so far. Not a reason to use real money.
+**Too early to tell.** 3 of 365 days so far. Not a reason to use real money.
 
-World news about Bitcoin has a tone of -0.15 this week against -0.95 this month (higher is better).
+World news about Bitcoin has a tone of -0.47 this week against -0.97 this month (higher is better).
 
 Latest headlines, shown for you and not used in the score:
 
+- Coinbase’s Christmas exploit, Bitcoin’s Santa rally: Hodler’s Digest, Cointelegraph
 - The Year in Gaming 2026: AI Changes the Game, Decrypt
 - The $10B question: Where is crypto safe after 2026?, Cointelegraph
-- The Year in Prediction Markets 2026: Insider Trading Rumbles Regulators and Lawmakers, Decrypt
 
 ## Why losing trades lost
 
