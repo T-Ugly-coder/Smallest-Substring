@@ -1,16 +1,18 @@
 {
 "hl_last_trade": {
 "tids": [
-719328214660484
+779807510706574,
+538241172428371,
+571938239623320
 ],
-"time": 1798472071319
+"time": 1798472402014
 },
 "hlp_children_done": true,
-"leaderboard_last": 1798468392.1293788,
-"okx_options_last": 1798468406.7951384,
-"rotation": 294,
-"tracked_active": 297,
-"updated": "2026-12-28T15:34:42.854818+00:00",
+"leaderboard_last": 1798472119.3875458,
+"okx_options_last": 1798472132.317483,
+"rotation": 10,
+"tracked_active": 296,
+"updated": "2026-12-28T15:40:14.221017+00:00",
 "wallets": {
 "0x003d3bb54c32ea13d6662dc0c65979888bbef1d5": {
 "active": false,
@@ -241,14 +243,14 @@
 ],
 "fills_lag_ms": 0,
 "first_seen": 1797623671664,
-"funding_cursor": 1798462800063,
+"funding_cursor": 1798470000006,
 "funding_edge": [
-"0e819ad71c215827",
-"319341450b72c52b",
-"5c169921a2507094",
-"957e7633e63ec2eb"
+"0d1017d9a18ff92b",
+"5a125b183ae70035",
+"84155a606dcdab0a",
+"887e01bfc903456a"
 ],
-"funding_lag_ms": 1673097,
+"funding_lag_ms": 2177017,
 "hop": 0,
 "last_account_value": 0.0,
 "ledger_cursor": 1796432496392,
@@ -256,7 +258,7 @@
 "9187c580e8d218e3"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 54 by 30d pnl",
+"note": "rank 52 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -326,218 +328,310 @@
 },
 "0x010461c14e146ac35fe42271bdc1134ee31c703a": {
 "active": true,
-"fills_cursor": 1798464472750,
+"fills_cursor": 1798472153432,
 "fills_edge": [
-"18596ecffca9b6a2",
-"465c626164e72723"
+"52a85c0fa1fe5ebf"
 ],
-"fills_lag_ms": 6555,
+"fills_lag_ms": 30740,
 "first_seen": 1797623670740,
-"funding_cursor": 1798462800063,
+"funding_cursor": 1798470000006,
 "funding_edge": [
-"0057d41456cd9749",
-"00babc34d416a301",
-"034fed9f0a17f367",
-"03abef8a04e7c922",
-"03fbe0b195ea8be6",
-"0426d732e7bac00c",
-"05197db0cbbc228e",
-"07a9288a57fe464b",
-"0a2ad0cf6e42b784",
-"0c967b5d78086683",
-"0e603a6dc969ca12",
-"0ea63975499c4bdb",
-"0f59834e66a694e6",
-"10664212305d9169",
-"12141187489cc3a8",
-"128f4b7044207bf9",
-"169e12a61e00c1c7",
-"1ab6053af2ae4dd9",
-"1bef35786c6b8f59",
-"2080f1fb7704f883",
-"21b79dab12325c22",
-"2716e06b7e89e0e7",
-"2835cc059e86aef4",
-"296456df3a2f0fb4",
-"2d31f975fafa4abb",
-"2eb3748d1f2bc22f",
-"2f8e63526feb21b5",
-"3179a3d1114424e6",
-"320caf7bb058ed4b",
-"36f92b76807e3c51",
-"37abdfd65363e2ca",
-"384635eeb0b7394f",
-"38be4c860d032176",
-"38c96bee40b8bd24",
-"3a8a174d9ebb5ae2",
-"3c76ba77362500e1",
-"3c87c597ebe32f4b",
-"4063c3ff2ec5c242",
-"40f1d5d972a0c84d",
-"4108ec1bd7cdbf89",
-"469bdf96862e5bf4",
-"472126297e2738af",
-"47ef62fc3651a072",
-"4889d15d3ce6cad6",
-"4addecc2abf83fea",
-"4bb1aee9b1429dd9",
-"4c370d04af532a26",
-"508a58a2e718ff11",
-"5205a280c6e21931",
-"543178ff029277c7",
-"547249f6d1456986",
-"54b153e777292ede",
-"55500036adc08274",
-"570e7eb6f7179e78",
-"59344643116a2fe1",
-"5cde01fbcddafc3e",
-"5e4f23ef22e92ab6",
-"5fe8daf237d000eb",
-"612bf4737e2e6cd4",
-"61b825a2e553693e",
-"63c8a89124712b97",
-"658abcfe312435ed",
-"65a46c679c5bf62b",
-"67d28c213b046f85",
-"69adf75dcf032010",
-"6b7d11b7f9cbd97e",
-"6bb3cf755dbf5ce2",
-"6c1be55513764073",
-"6fc9e8c40556224a",
-"70cc34d13204bb11",
-"72b9ea1a1e09184b",
-"78b9a59a85514cfb",
-"79afa3ba97ba39b8",
-"7d8e82b6dd7d4369",
-"7f1dc8e74a3054d9",
-"8057a6fc87e0b842",
-"826a198340d7d7fb",
-"834d5b908fff7309",
-"857eca770169eaa2",
-"85e28ea26f64a59a",
-"865a98833077e5bb",
-"86ccf9c06c8b228d",
-"88c52b5d0cdfba77",
-"8a435c307c604be3",
-"8ae961c47f30b6dc",
-"8bd09da15285eeeb",
-"8d09ef1093e75a5a",
-"9130d3498ef0ccdf",
-"9174c28026defbe1",
-"93d2eccff6cd5edd",
-"95554eaeace6326b",
-"965a4eff669a5e53",
-"965b4541c2a282bc",
-"97ffdd4b6549c0f1",
-"9875f43d4a183ea9",
-"9c3d96e6116880e9",
-"9cdab63c0cf6b54e",
-"9d54b3cda980a549",
-"9d6f206c5ef384d9",
-"a14a03be0df8fbf2",
-"a1beb3ebe0dfb8c4",
-"a31b8460a99a9cd3",
-"a380400fef50a5f5",
-"a412db44948de563",
-"a4d3b527eaaa2383",
-"a5951340c558aa8d",
-"a64768827d70723a",
-"a79e62d6496d3ea0",
-"aa0eb2d4a11b7886",
-"ab67e8aa93ac1a70",
-"ac8aefb43ab3eda0",
-"b01f23290e7bf663",
-"b12ce87440008b0e",
-"b2a8f0aa29984cf7",
-"b2c741ef5330054d",
-"b557d2a397e3d664",
-"b5933b36e5dc23b6",
-"b5c5a397eedcbfd6",
-"b7e63e31bf35310c",
-"bb92432a6320ab8a",
-"bea62a829649641a",
-"bf8a70e962351cee",
-"c1261591ccb0a12b",
-"c18a798269633d21",
-"c2df87a9d56ed968",
-"c3bf427495480f24",
-"c423aa559f81c15f",
-"c48d28275eeb7495",
-"c4c42dc29cedc469",
-"c50b0452e9386eb1",
-"c513f3ca00586912",
-"c6a5e2bd3e62ce1c",
-"cbbb52ebef5399ae",
-"cbc4adce2e913b5c",
-"cd191bd59ce949d1",
-"cd2d82cd79b2ea9e",
-"cd4e7ca0bfbe4232",
-"ce1c03ba82df9f0b",
-"cfc415a8504d66e9",
-"d0932d89cd9c9f8b",
-"d39d9f7f29a956fc",
-"d5ee9a582b32b353",
-"d5f1f87b1e98c3ab",
-"d6d147c49e8b8341",
-"d8a27cb385b9bc60",
-"da680c94c3e4f2bf",
-"dab79655645c4b68",
-"dcdaedf1d33c0585",
-"dd2a0f9fcb038fc5",
-"ddceaac170a5d26f",
-"debdbfd0cfde6557",
-"dfc4228e2825895a",
-"e075f860385844a0",
-"e2314a9a0df2b6a2",
-"e32b167877a27676",
-"e565cb070221892b",
-"e8eceec0121eab15",
-"e9a464ac2f20adcd",
-"ea2e20a876473b01",
-"eafa3ed27db5b0f7",
-"ebdfbc705cf27057",
-"ef31cf64953ede39",
-"ef613185da39a2c5",
-"efd37c8c4875e7c9",
-"f1387fbd922698b8",
-"f21e79d437732af4",
-"f260ac263b2fd089",
-"f6e2ff8ec287e68d",
-"fa5eba725bf22bc3",
-"faca64dd2327a371",
-"fb5b92b0751e46d1",
-"fc0d048ad7b4888b",
-"fd04ec3e94d54e2b",
-"fe8b54992a42fc4a",
-"ff833db8325f93d9"
+"01146e25e8df639a",
+"0147083e098c4d73",
+"0329c194c0487027",
+"03b48411f7f87472",
+"03efeeab58adf2c2",
+"04bb2af05017670f",
+"097fb97a7ba178f4",
+"09c07a83a9b1e6dc",
+"0b870bd67e808702",
+"0be2d632be12a9c0",
+"0cb1f84b18b7c295",
+"0f62dab1089175be",
+"0fa86252286b1c10",
+"145780c464842ecf",
+"149efb342f34914b",
+"158cf670e3682510",
+"17c9df23720f0215",
+"1812f35f15d43893",
+"185163ca5ce23411",
+"196703162fb00e74",
+"1ab132a47e63923a",
+"1c7bb648c04e1a67",
+"1cb4d2cb44a1ac79",
+"1e75c8dc85a23f87",
+"1fb8cecc8e5b53e0",
+"1fd3d7046cd74ff1",
+"20c7089be277126e",
+"20cacbb3523d57b5",
+"21b7e34184013a2f",
+"21c0566a508d7ba0",
+"22245d951c62bb75",
+"23a4d8989ff84fc6",
+"25dcea3bcd7264f6",
+"26a23bdf3954cd2c",
+"28eb0fbea8012439",
+"297562412ee4858b",
+"2ade4a82717a4df7",
+"2bc016cdaa5c8bea",
+"2bd014868d3ce4b2",
+"2d4a96e231830cfa",
+"2e233a78cf08b01a",
+"2ee97ab8325c637e",
+"2fe6113120447335",
+"30239cc418cc2577",
+"31a90c7052d5ceba",
+"31c3ab3ab15c6054",
+"32f334529a10573b",
+"33701cae451c4a65",
+"36338e2081e7aa8a",
+"38abf2d0ade0bb9a",
+"3c19d19ff42fc512",
+"3d8111db011f965d",
+"3dc7b6ee3e349e2e",
+"3e39574215f304f4",
+"3f6ea8e13201320e",
+"42776a1d53d3fda0",
+"42bb875760aa38ce",
+"4407fb4f13579589",
+"4513a5715514ffab",
+"46028495de50b82f",
+"461bed3ba73932cd",
+"48c54c6ab03a8922",
+"4b61c202ca12f927",
+"4cad5ed0a1516e81",
+"4dacb167506932d5",
+"4e0c2f38363b4e09",
+"51719d40dd22702b",
+"52fd880d78d49f4f",
+"53404f1b4254440e",
+"53f844c37dccd497",
+"55724190a010a8fd",
+"57adf3fb758962a9",
+"59b7f50a18d40faa",
+"5a82589684d0964e",
+"5a98af049fceb992",
+"5b01d109aa2bcbd1",
+"5b2880904a323d20",
+"5bbcd9b333113563",
+"5d8d6dedf30cd5f5",
+"6177535b0f289f9a",
+"61b7bf5c1cc0801b",
+"6768c4bfd468d9b2",
+"69df9d317b2856e3",
+"6cd41022176729d4",
+"6cf9e0f1465ac7cf",
+"6d991450636b293b",
+"717b3e236eba89e1",
+"71dae94bc22f738a",
+"738aabe8e9891d9c",
+"76a730bda188f563",
+"77e2edf087f8af8c",
+"7bc0b561c7a0e9f4",
+"800d0010a5cb154d",
+"802791040d956ba0",
+"828bb310a8d7083d",
+"85c64db6f2c9f8ca",
+"86239ca53452c9af",
+"8636a949a38bab79",
+"88adc52b432373e7",
+"88c78d395cf3ac84",
+"89701e2ac9a5d63e",
+"8a1acb9e25e4da16",
+"8b8a2225730ec402",
+"8bd6b306dcba4b57",
+"8bffda36cf2832fe",
+"8f4278bb119cffa9",
+"8fb6bb6e7a41e9ab",
+"8ff936cc43121c00",
+"91077626e5bbae7a",
+"91f3d2a0a64148a2",
+"92b53c10a87b5e25",
+"955437a6dc640cbc",
+"99f00a6a8c68a2ef",
+"9e8ebe4cc5d58a52",
+"a1bbd22ce4dd8a5f",
+"a1db8e73f5fa1edf",
+"a20596174384c6da",
+"a21e394fae5eda16",
+"a3a4a28645ee4c7f",
+"a3c381b5acfa8dfd",
+"a5e98dc1c6dd17cc",
+"aa383ae3cafc6c19",
+"ab838832b803dc4d",
+"af551ef7b2b71831",
+"b0a73a819ee40352",
+"b1310da7da539ccf",
+"b3108a50cd22d2b9",
+"b59fa5f0de71fb8a",
+"b5d114dcab7c559b",
+"b7793436d1138cde",
+"b7fe2790726b1d2a",
+"bc1bb7bab485c559",
+"bd61fbfc9f66d472",
+"be5c780c7a4cf11c",
+"bfdab5f0ca29c30d",
+"c16d1cc577b0ce82",
+"c1f34af13e1bb52a",
+"c2bde525ccb3b669",
+"c30550d0dfb4a738",
+"c39bc29c1ef09618",
+"c39d99f27662ddd2",
+"c783e522930476fa",
+"ca11300580b5fbad",
+"cd04779b5f885515",
+"cd5eb49cdaf51352",
+"ce006d014224b36e",
+"ce191b4496710030",
+"ced4a516649a0ded",
+"d12fa772f67df968",
+"d1f7c5b453965e42",
+"d3286a55d196a213",
+"d3cd633d747fcf46",
+"d4eb47905b2fb357",
+"d9bb2f260e264c81",
+"d9d0db04890686ea",
+"da2d2ea95e088211",
+"dd766e676e0d1afc",
+"e482e0444eb6e14d",
+"ea5cbc0e3d9db99c",
+"ea6f9a95f6d3d6f8",
+"ecb17a6c132b0f5f",
+"eda31a4c1989bb7e",
+"edaff265d8bc9a2b",
+"f16d779b73a39eac",
+"f17711a968a4f2f4",
+"f1ed3d5e650d1ce1",
+"f2803394772d7488",
+"f2982bc2138fd275",
+"f3104603fff47c56",
+"f31c7f12f9611066",
+"f55c445b3a772514",
+"f640cc6f02bd1f66",
+"f64109fd142aef66",
+"f93d9bc189cd9f6c",
+"fb07fec4ae722fd6"
 ],
-"funding_lag_ms": 1687310,
+"funding_lag_ms": 2189034,
 "hop": 0,
-"last_account_value": 3281683.446062,
+"last_account_value": 3282746.553386,
 "note": "HLP child vault",
 "parent": null,
 "source": "vault"
 },
 "0x020bbb92f73b51042572beb2cce4643c532320e9": {
 "active": true,
-"fills_cursor": 1798464085490,
+"fills_cursor": 1798471926464,
 "fills_edge": [
-"39f7c34749017728"
+"00e6d2ee785f7e1f",
+"05ba827bae2d4af6",
+"0ffe31bd364c7a29",
+"127ab45b7153e533",
+"12a8c7d50681114a",
+"1406397583677a84",
+"1574f5c3449a1efc",
+"20ad29e31098641a",
+"2108702b9e1cbb6b",
+"2137dc3984751d61",
+"282014edd28637da",
+"28a3b2dab90de5a6",
+"2b0f00c89d4326e9",
+"2c4fae9f15a896f2",
+"2d1a54a86c7c1b1a",
+"3118547de0ec4829",
+"341f2db70a887eb1",
+"3523c8f164d044ce",
+"35c3e3fac297ac13",
+"364f6b161aeef54d",
+"37949d2d6235c3a2",
+"3e0944bd9769d0fa",
+"40962cfc73c516d6",
+"424948c7e9f5044a",
+"47ff6334d5d44a62",
+"482cbe747d0d47be",
+"494b15e825297aeb",
+"52db027ad825e798",
+"5aa962aa9358562d",
+"5b00c1e409cbc0b8",
+"5d7a37cea3addd04",
+"5e94611f37d0d67a",
+"60b83d86e63ff415",
+"685c68dc62049391",
+"6b8dfd09e35ba64f",
+"6be8ea95c0bcba75",
+"7073b005c3739e29",
+"7692fb05b36a00d7",
+"76f822b7ee87965e",
+"79f261a2f29985d2",
+"8244b1d6f29432b8",
+"84965f011d56aa3e",
+"84e3fbda14986a72",
+"87f80c3af8838c10",
+"8a4fc5fabb1347f1",
+"8a81a1bf983c778d",
+"8cad1a2662fda535",
+"8fd72fe25b636c0a",
+"9175add96e32e2f3",
+"91f659b3175bdb0e",
+"928c2533a2583b3b",
+"96443c2eea786599",
+"99ef3c8bc8042031",
+"a22de85f6ea9c69d",
+"a5444af4780d4695",
+"a630388be31741db",
+"a6baf564347780e5",
+"ad54292012a8a992",
+"b39f1279bc699315",
+"b637cf9a9cf157ec",
+"b7ce1429781f57ea",
+"bef6b2cb5e435431",
+"c2777108a72777b1",
+"c31506f19a09d579",
+"cafaa68495f3d273",
+"cf533ec84e5cccb7",
+"d281e3590cd77c13",
+"d4d9e5e2cfb676d8",
+"d6edcb3c906659d8",
+"d7dd436985be07d4",
+"d859a87f4df41db0",
+"e1d5c51bd8a12b98",
+"e1ecf0951fdefacd",
+"e23cf0ff76cde95c",
+"e2584308f06157bc",
+"e26fa206b4b4b73b",
+"e27cfdeaa711cdc6",
+"e2a2f8a547ce95f4",
+"e3d47f4410964f7b",
+"e63497e56e834f18",
+"e6c3c6edc73b71cd",
+"e73992db40278f11",
+"e8f6bf9f07d0e110",
+"ebaa36f38e3bc2af",
+"ed8dd7501b07eb22",
+"edff76fd82f669fb",
+"f2cf05292c2f095c",
+"f3b48d8030ed470a",
+"f4b752d72f91e503",
+"f5abe6d598468c38",
+"f7795f230c9d1740",
+"f9071cef36b4a716",
+"fdad588a7fe5f66c",
+"fdd09d65af2c36b8"
 ],
-"fills_lag_ms": 403615,
+"fills_lag_ms": 266109,
 "first_seen": 1798464353146,
-"funding_cursor": 1798462800063,
+"funding_cursor": 1798470000006,
 "funding_edge": [
-"cf9a8d6d19b4115c"
+"1558b2c17efd80ec"
 ],
-"funding_lag_ms": 1691827,
+"funding_lag_ms": 2195352,
 "hop": 0,
-"last_account_value": 36113.429082,
-"ledger_cursor": 1798433199589,
+"last_account_value": 34820.119879,
+"ledger_cursor": 1798471637586,
 "ledger_edge": [
-"84d78f966a5931b3"
+"07176df7a7af5978"
 ],
-"ledger_lag_ms": 0,
+"ledger_lag_ms": 556438,
 "note": "$722,467 in BTC trades >= $500,000",
 "parent": null,
 "source": "big_trade"
@@ -553,191 +647,193 @@
 },
 "0x023a3d058020fb76cca98f01b3c48c8938a22355": {
 "active": true,
-"fills_cursor": 1798464451024,
+"fills_cursor": 1798471981005,
 "fills_edge": [
-"8b339fb88ed3a29a"
+"6a4b311108ef0554"
 ],
-"fills_lag_ms": 42416,
+"fills_lag_ms": 215834,
 "first_seen": 1797648502896,
-"funding_cursor": 1798462800063,
+"funding_cursor": 1798470000006,
 "funding_edge": [
-"0302edf77ba23ccf",
-"05fe7b3839208a92",
-"084764af7efc064c",
-"0886bd1f742a96d8",
-"09d736cc89db1878",
-"142f8314245bb23e",
-"171d9480cd7f3ee7",
-"176d4d1f1a239eea",
-"1b11eb11108404d2",
-"1f2c71b24b133a87",
-"2314c7364fcf489d",
-"23797e0295410fa9",
-"23f227570406cc0a",
-"28908aa43e8616f5",
-"311484c35b990f0c",
-"36117abb9430eff4",
-"3a1f5ede94ffde29",
-"3a84bf2970df72d9",
-"3caa4a40c60e4f6a",
-"3ff7a46614b46844",
-"416af7cb63bae9f0",
-"4243a24abd31e87a",
-"428d16d5abf6c8f8",
-"47adcfe12a05fa5a",
-"47d8b7d2d8fe3970",
-"4c486caa6aabe057",
-"4e70e8e74033685b",
-"4f32848329c52b56",
-"4f87fb260fa71ee8",
-"5140b97d178537ae",
-"5161af2e03c036a8",
-"54a1c6e8b2f27e92",
-"5ad2b9dd79f736cd",
-"5d397e8ab6e029af",
-"5e2eba1080b49ecb",
-"601c15dd4032ea9c",
-"60ba652e5fb8f694",
-"666fd40c66ce1714",
-"6d7bb2fea7ea6352",
-"6ed6df49948fbc0e",
-"6f2ecbc84c87412b",
-"7093f9cc3a6b7567",
-"730a5da42980e101",
-"769620d68de8dfea",
-"7dc1ee463183d84b",
-"7f712bb22572681c",
-"810d0a75060c4434",
-"81d8a2746aaa80e3",
-"82e97d09066a14d4",
-"8305faf2355ecb11",
-"8320e8c1509aa212",
-"837bc0da1b5799ce",
-"855808344e37258d",
-"8576ca3c1a616690",
-"867c9181248407f6",
-"8722775e420b5ff1",
-"882ca7abab1aafad",
-"8a13ee1ab275e61d",
-"8c1860d1184ebda0",
-"8c52819a90d8af67",
-"8d30333ac573701b",
-"8ede44d92556b7b6",
-"8f537a0dfe5483b9",
-"9097c23947f58a5e",
-"91d54adcaef68068",
-"95ca3f7a3694f02f",
-"9703ca12ce5195cd",
-"98b79964dda8804d",
-"99c75a7b49459172",
-"9c68f5f1c4d5dcf8",
-"9cc6415802d02357",
-"9d44bafc9240d254",
-"9e848665b67dc919",
-"9f0efd348f104a50",
-"9f2a68149db6a97e",
-"9f72532fdfdc8dc7",
-"a5e262922c832379",
-"a7f629f6f4c578ab",
-"a9e23902d7f834e3",
-"aa2a18be8d18e04a",
-"af55001c9d61d274",
-"b001b26529d8375f",
-"b2d946099c8bb70f",
-"b35a516c553c4214",
-"b4fbfe46fab95b66",
-"b78a6b44722c26ac",
-"b84eb7a1820df899",
-"bc2510bacce70f00",
-"bda3dbaf97539da4",
-"c15c57fd9f534061",
-"c16b4762e9bc617f",
-"c611b959d47d0453",
-"c803f4d624ed3729",
-"c81fe0717c42854f",
-"cc069138e3a2fc20",
-"ce2362468fff4971",
-"ce4e597f1898a7ac",
-"cfb931de18d54fad",
-"d015ea97469fd641",
-"d2055942fb3c0f82",
-"d26d1284c9af768b",
-"d39a546914f8b7b3",
-"d60f442a358cab41",
-"d70c95394b5da3fe",
-"d7ecae5c3e49ddc3",
-"dab9edbbde27dc1b",
-"dd6d08799674f231",
-"ddb5c76c64f1304b",
-"e43a63706b9fdba4",
-"e4ff01e4fdf1b32b",
-"ed8f13ea6f858e49",
-"f0ed7342d09fc765",
-"f221b1041a256a13",
-"f4592a2cec848e27",
-"f6092998c7e83eb3",
-"f651830f99cb2c57",
-"f76215946d456428",
-"fef97cef9d70633c",
-"ffa14b49cdffb08c"
+"01d04c04d124e3c2",
+"02416250a7018560",
+"0450ae3a208c9366",
+"0608146de260e805",
+"090d82d72823b05b",
+"0aab8d8c817cfe1f",
+"0b425f2049fbf282",
+"0cb19ab6bcd0a005",
+"0d906cd56e94b83f",
+"0f6e74b5178c36d1",
+"13fbf931200e4b58",
+"16e0eef8f1cedb45",
+"18d9e9bc65a3c980",
+"1a781294520738f1",
+"1bb3fae681e19c3f",
+"1f067fe1dc01541b",
+"2254d463f96efcbd",
+"22d69e6d71e6bcde",
+"238580d8254c411d",
+"240b45ecc9d00fd5",
+"2920ed02202e558d",
+"2a1da16743a49ab3",
+"2b9086c2e599a19e",
+"2e42a7ff0bd9effb",
+"31a068a7d175b08c",
+"3266784b6f23965a",
+"35f74074bd62c205",
+"39ea925ac4bbda7e",
+"3b5fd07843949783",
+"3bd0f19f03682fd5",
+"3be94c2ccec0aa54",
+"3c8cfa4798ed1652",
+"40ee4da342f08968",
+"42d8c00d75d0db75",
+"4420820a105037b1",
+"49d1a597bb5a64ef",
+"4ac4c88d3fceaace",
+"4d5ff15de12980a5",
+"4f059930a29aa23b",
+"50bd0fdc469f661f",
+"518d97bce64f5543",
+"519a6b6819b22ea6",
+"5ab837b2206fbd5d",
+"5c988b599384e1ef",
+"5c9a94c5216b9386",
+"5e037ca58f42d5bc",
+"5f1b2bcab7853952",
+"62fe939c8c7a464b",
+"6380993147fdb382",
+"644f92c0b685c949",
+"66c6090583f65e8b",
+"68b77aaf5860ecdb",
+"6a02c7095d4be64d",
+"6ac3d14edf95bfeb",
+"70a819e4a0b2bc71",
+"72bfbd425db56754",
+"72e3220b0f54c581",
+"740b3cf5b1285281",
+"7703ff8bb1873289",
+"7a2e3540b04fcc87",
+"7a3c94c287cbbe9d",
+"7e76f139cafa43f0",
+"812bf547a412006d",
+"81486d952333ec40",
+"856cf7f4c345a653",
+"883cb2287fa01deb",
+"8983af5a31bee04f",
+"899be809ee7f2dd4",
+"8f6bbef97bcc0067",
+"8fba50bd0baccb7c",
+"93c22c6f5228ccfc",
+"946f99764b683a17",
+"94e45c5257f7ad85",
+"9b3523dd1cfafc5b",
+"9bb98c695c97c11a",
+"a337ff0575a8dfad",
+"a3a5024ebbbe1512",
+"a47499c5b99c5b18",
+"a4b5f5b93256bfab",
+"a5140f1d3eb22645",
+"a79e0259be168ce0",
+"aa03633662a5e075",
+"acbd65f6ee063fcb",
+"af3df581cf0637c3",
+"af98be97222ed675",
+"b26de9de40ddae1e",
+"b8a10e2eec75e565",
+"b8e00eea1f39b99c",
+"b96a83cac06a5de0",
+"baddd0810e826a36",
+"bd77e28b2965fedb",
+"bdbb880153f62123",
+"bea39023f492e6ff",
+"c211c59f9c6974e5",
+"c56c131ab78b6fac",
+"c64b4644db5c2ef8",
+"c78e2a2fb0965580",
+"ccc42b1dad966439",
+"d2820ed22b74b03a",
+"d42ba251e9c24690",
+"d95457a99782aef1",
+"dacfafa657e49f97",
+"db525f47b2190486",
+"dc0c43d0527383ec",
+"e10332c47c2c39b1",
+"e282023799eda687",
+"e31353bef59cf6ea",
+"e3eaa98eb28743bc",
+"e44487ed4b516b00",
+"e807d1b27d32a664",
+"eb37fa7839441db3",
+"ebf5487e9263c145",
+"eda086ec2f7ab8fe",
+"efb964e156c41146",
+"f3fc02da7081bfaa",
+"f620fa1a45f33141",
+"f67e4fc692cfbcc0",
+"f88e13fc4cb63036",
+"fe31ea62105de174"
 ],
-"funding_lag_ms": 1697043,
+"funding_lag_ms": 2200634,
 "hop": 1,
-"last_account_value": 1102832.458881,
+"last_account_value": 1104022.293542,
 "ledger_cursor": 1798460459779,
 "ledger_edge": [
 "3214eb003e6810b6"
 ],
-"ledger_lag_ms": 4034977,
+"ledger_lag_ms": 0,
 "note": "spotTransfer $15,056",
 "parent": "0xa822a9ceb6d6cb5b565bd10098abcfa9cf18d748",
 "source": "transfer"
 },
 "0x024294c53a69c1e6b39810b3fac87385752fffa1": {
 "active": true,
-"fills_cursor": 1798464492556,
+"fills_cursor": 1798472206845,
 "fills_edge": [
-"077e19a7283f3294",
-"3b886f072b1840bd",
-"c1e0d26cea8f9ada"
+"a2f669678f587e5f",
+"b19a6eac004edbeb",
+"c752be1774175cf7"
 ],
-"fills_lag_ms": 10282,
+"fills_lag_ms": 6194,
 "first_seen": 1797623671664,
-"funding_cursor": 1798462800063,
+"funding_cursor": 1798470000006,
 "funding_edge": [
-"02a2dab8cd142cd6",
-"0a06d2ea520d16b8",
-"103b26784fe2a4ce",
-"11364ac467ee67f3",
-"1315d5582d9d611d",
-"1af8f6313f19e491",
-"27b7551445150520",
-"35c1457e339eb52b",
-"36c0609ffb209d96",
-"3c95a83e4af6c40c",
-"43cf5a1d8f5eb5fe",
-"462fc74ef31834cd",
-"71d0c7bc138e3c98",
-"74ed36950369139e",
-"7819e28185ff6d2f",
-"7f0c7c539700a617",
-"8b94c01461e57766",
-"8be2054fa02d70b5",
-"8dda11148313bdcf",
-"b36c7619ed1a1af1",
-"cb94de50d14f8adb",
-"cc6f2736b824a9d0",
-"d15e9de578f6a92f",
-"d3d9848ca842846d",
-"d762e023da96d74f",
-"dfaaa7bec186b79d",
-"e41674fc63294d77",
-"ea1b305c220e3015",
-"ec8674aa201477e0",
-"f6c367fbc8155245",
-"fe2df445cfe0525b"
+"01113a10632de53d",
+"0282f054b492e1e5",
+"095af81d4820d533",
+"137fd6e657a09f9f",
+"1e80a0de573298f5",
+"22131bb2b06ba880",
+"264fed1c59d48abf",
+"26df6f9593d197bb",
+"2d4ea0ad45028330",
+"324e09e3423de426",
+"3996f4a489a8351b",
+"3ff791dbaede60d8",
+"431657e6c92305f5",
+"4f976351bf9349f7",
+"54822c60796dd884",
+"5c24102f4ab19126",
+"691ca11a1c5d6c00",
+"6ebaabc6a78da048",
+"73641257a41d2f28",
+"7d1fab473452ca3d",
+"8e7a58cf24fdeeea",
+"93717f1a70180980",
+"985de4be3ef35337",
+"a5ca60068395de88",
+"a69049b8a5c7c112",
+"a962541bbddd4cc6",
+"bd16273b85dde721",
+"c7b2f8d1b562e658",
+"d087b81cd79d0ec6",
+"d4421cdb3ae64aa9",
+"dc43c2f8adac8c08",
+"f3b7e92d7da8f2dc",
+"f53decbd84b44e57"
 ],
-"funding_lag_ms": 1705708,
+"funding_lag_ms": 2215966,
 "hop": 0,
 "last_account_value": 0.0,
 "ledger_cursor": 1797598727263,
@@ -745,7 +841,7 @@
 "200961f47ec40a55"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 16 by 30d pnl",
+"note": "rank 22 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -797,238 +893,237 @@
 },
 "0x034d4f0b00827e4ac77d910071377f707ddd23d3": {
 "active": true,
-"fills_cursor": 1798464119282,
+"fills_cursor": 1798471731670,
 "fills_edge": [
-"5b525efffabd6ae1",
-"6de6c85c660274ba",
-"f05915b587ac1d7c"
+"fd7d8248095af39d"
 ],
-"fills_lag_ms": 388289,
+"fills_lag_ms": 486569,
 "first_seen": 1797632618075,
-"funding_cursor": 1798462800063,
+"funding_cursor": 1798470000006,
 "funding_edge": [
-"0041459f4f9d5506",
-"016c63512496014d",
-"0232cd4bed27eef4",
-"04ab8f0e5d99f337",
-"04d0b0d366c8e8e4",
-"06ab8087cf984939",
-"078abc18635ed4af",
-"084f2a20f6105f8f",
-"091a43de4be4415f",
-"0a1e44f868df452f",
-"0cfe276b120d98c5",
-"0d17cdbf87167e3b",
-"0d73a80900776539",
-"0f830e5021254cc5",
-"10d78669b3e20aa6",
-"11e3209ae40af649",
-"140b3f226959b67b",
-"143ae1376bf73bcc",
-"157becbb6ec7da54",
-"15c6dda240c4aaef",
-"16e9a2e3d4d6fded",
-"19f1fa3e32a2d934",
-"1a4bdcb0e46b1851",
-"1a5cc5311af847bf",
-"1af8a54127799ec8",
-"1c6a6ac852bc13cb",
-"1f4830160b6b0137",
-"1f4d085a138c3970",
-"1f82f84a8db10c5a",
-"21851ef828ee5795",
-"2195781608c7f649",
-"2205e9bc5eacb731",
-"223c0cd5a5cc1180",
-"2386c0b846f89c38",
-"23f93bf18a020943",
-"245496b6e4d71fbf",
-"26b2c9793879570c",
-"273348d2391aec79",
-"28917b52bbe6c859",
-"2b177781c8471ab9",
-"2d49a924b15503dc",
-"2d4e48b6bbe34d15",
-"2dd2f4d310beb120",
-"2de72b8ca09cc581",
-"2f451265e37ffac0",
-"2fb67c67e1d7e59e",
-"3147a4ebf8ae1688",
-"3533526ccf607cf2",
-"355d1acea117c99d",
-"3703254d3ac56488",
-"37cd0139e44f51a3",
-"3a04ccfee6194620",
-"3de54150f156f87c",
-"3eea8e7971785a41",
-"3fdadaf08b39d231",
-"40a2e14ec2f57f3f",
-"4159cfac10677bb5",
-"42f006191258d44d",
-"438a70d29fda05ad",
-"44c801f1d2318223",
-"466494b520df366d",
-"4801fa1700eefe5d",
-"4cfb44f2c87d6a6c",
-"4f16dee2ebfcc7fd",
-"4fa5e8ecd63aff9f",
-"5008621cb7758e6c",
-"503f5409840e1796",
-"50ad0f9537db8e2d",
-"50cf6ef4c0d01ccb",
-"51cc1783a21d0780",
-"529c13c9fb4fffbd",
-"52cf1d70533a51a9",
-"52e47bab08b591c9",
-"54211f0ae5893373",
-"54f1f7cce81ea2d5",
-"5514aba2c0ec68ac",
-"555bc5303d0719a5",
-"568ee04928ed5740",
-"574d72facc496ebb",
-"577b305570394302",
-"581005f6d06e09ac",
-"5872321f55f600d8",
-"59395affa87a5930",
-"59727ef77330ba02",
-"5adeef46a253fa12",
-"5af1dc4548c95663",
-"5ccc77939767bca4",
-"5de7a6dce0ff403b",
-"60d44444a2b912a8",
-"60fb47f71f84fd30",
-"645dd1b03b53de65",
-"663a279b13ec0f4b",
-"6950522da8106756",
-"6a12df7edf9d447d",
-"6d59260cd01d3304",
-"6e6ad4b0efae4c08",
-"6f1d3633419269d5",
-"70e4e4ea797291a6",
-"734ca5e8f8b7c081",
-"74808d46496edd79",
-"78fb8b0fd232512b",
-"7a08c6ccd4f433a7",
-"7be1055993235834",
-"7c681427147bdab7",
-"7c98b0e1c3ecd367",
-"7d6789587577a4a4",
-"7e7fd5a39331aeec",
-"7f1969a30e2e380b",
-"7f8770b7918a1d72",
-"7ff694d0be2a86fc",
-"805be9cb34a03e18",
-"8159e23741da19fb",
-"817dd4f243f4cf38",
-"84e3ef09dea5dd87",
-"86a22e4693594bf9",
-"86bb28fbc0c4d712",
-"8765dd76dc36cf68",
-"88bda54a04b3352a",
-"8a2515c31866fcb9",
-"8a50683b9cb9aa1e",
-"8b087a729f5ebb2d",
-"8c40032784396c7e",
-"8d549c8c820a5cdf",
-"8d79742a0a590a94",
-"911b18362bb292a0",
-"9463632ff2a34119",
-"94a5a2dea4579ea5",
-"956abc6dc457afb8",
-"96fce552970a20c6",
-"970b7400a82b4425",
-"97952a28394e47fd",
-"98f46b66831c73a1",
-"99a46fdfea01274a",
-"9b16d397ac097895",
-"9b375cdebd190bc3",
-"9c97f262559a60ad",
-"9d1b5377da5ac39a",
-"9deabddec086ac7d",
-"9e458ff4a5e25f1a",
-"9ec6e280bf47e6b2",
-"9f73ccbc9ba03a6a",
-"a10473e6a2380abb",
-"a2fb04bbbf7e8694",
-"a31519140e00e8a3",
-"a3287edb5dea1824",
-"a42252ce21cef898",
-"a4a9bae0c8fd2f6d",
-"a6a47b2f3a9b9e67",
-"a73e52b48301ada9",
-"aaaba5c876949de1",
-"ae6490d465317389",
-"b3a9af8c7578aefb",
-"b3f34d56d54b768a",
-"b4f5c529dab6adcb",
-"b68929f4c4a08b52",
-"ba0bbf4a92681eba",
-"bdfbea1feeb9aac6",
-"c3c12db936c58262",
-"c4847ff155b4b11a",
-"c50ec492e1f05b31",
-"c5f4da68d476d32e",
-"c756cc70857734ba",
-"c78be331405e8b87",
-"ca403990763d6d96",
-"cb7ed1c486650e1e",
-"cc3ab092423201a9",
-"cca327eacb7fb932",
-"d03979062d6ce017",
-"d1ccbbeef1ea94a6",
-"d265c0577a942c44",
-"d26e090a8c2919e4",
-"d31ca49e9275c3ff",
-"d486ac0ae1d486e2",
-"d4f8b500c7a86777",
-"d55a22888cc8e17a",
-"d703f65b58c36fac",
-"d9596706d5b4f7de",
-"dab5596e9dfbd317",
-"dafb067f6fa8aae4",
-"dc98728efd025943",
-"dd2c8194044595ed",
-"dda8b1a426ab8034",
-"dddddd3ad8c9151a",
-"de8ff3a81b2e606e",
-"df06158e427bda06",
-"df804a73b76ab885",
-"e029d35ec50a6ea6",
-"e1d0303f0a79adb1",
-"e2940912f46f146b",
-"e495e4bc975b4df3",
-"e6464e7ef7d5cdf6",
-"e6c306a0d5613af4",
-"e8e87eb46f413e9e",
-"ea6e58d70e69b798",
-"ebce7e8eef09558f",
-"ec39e2e2e80a282d",
-"edfaf501d41032d4",
-"ef18b1edac604a5b",
-"f0384c5f87ae2a41",
-"f199f2a217d0c407",
-"f22bf65ba691bf6b",
-"f2976940c3e7343f",
-"f2d78698fd968956",
-"f4d8fb673bdc32d5",
-"f4f3998ea01d22f0",
-"f55a114debf0fed0",
-"f576d9629e9b139e",
-"f83f8dd2748692ad",
-"fa6ccbdef57be71d",
-"fa8f75eab49525d8",
-"fab29873c5517ef5",
-"fb5ff6db5fcb9c11",
-"fdf65aeccd0b3368"
+"0111ba3d5a1dc978",
+"06c34144579a5a10",
+"09a02b96a1f2826c",
+"09f8796fc71641de",
+"0b3e6aae13895e71",
+"0e98ff1bd264593a",
+"113d08d3ae76a516",
+"134b3378b0793318",
+"140f322a29d7dce4",
+"14dfd2256450b4a3",
+"1736a5b8d1513de9",
+"1af6757285345d00",
+"1b691613cd569394",
+"1d1d1c2c02f13987",
+"1e1c7fc33be64b51",
+"1fa86315e3f29583",
+"20f9da37215d7a49",
+"21badaaec32012ae",
+"224b4f4a56588d29",
+"227cba2967ccedb8",
+"22dfabb693cff7a1",
+"26b60cde60fee98a",
+"26bd82b3cd50fd6a",
+"27966a573c3fde62",
+"280a93d620f9eaf8",
+"2817ebb3bbca418b",
+"298d23998aeffa22",
+"2a8edb72e83c5218",
+"2be595456dbbf9c1",
+"2c822e22662640a0",
+"2cf6c1061b9fc4b9",
+"2d56e6dd3c3f6831",
+"2e88302f8deabdc5",
+"2ec49753826712aa",
+"2f072c8ef397557c",
+"2f86a423f221ed04",
+"2fc1dc609104316e",
+"2fd1ff6120155b50",
+"3142ac8b965726b1",
+"32902ec4e88c5960",
+"330d1dd1548c04cf",
+"3485520ad379e04e",
+"34d6ffcf44981949",
+"367a3c372495bb0c",
+"373211cc3f519550",
+"39d68cf12a955f09",
+"3a97ed3afac60630",
+"3b04fb62dc4fae09",
+"3b5db0274bd4af07",
+"3b6a24072333c771",
+"3c8471e18303e5b2",
+"3d1e78efc1b5f2a3",
+"3e14488827933165",
+"3f6d2fbd79e9b021",
+"44e57711afb52fe9",
+"470e9e21334585ec",
+"4901e9213a5b28b0",
+"4a084ce3652b74ee",
+"4b5ec211f385ee75",
+"4c6d1ef8106a3858",
+"4e095523a833ea77",
+"4e76798140b1f8ca",
+"4ee7096edfabe209",
+"515fddccdf43076c",
+"53f2d89750cedbda",
+"54dd18059320685e",
+"553c2cc1479f418e",
+"5573d94f84cf616f",
+"562c0d47967cd95e",
+"5891ed2a2b95dde0",
+"58b052fc6040fcf1",
+"59ecc199e340e321",
+"5ac9ef7b858c34e4",
+"5ca709a0334a5fa0",
+"5fd67f30915ddcea",
+"601464af7365ec08",
+"610e926d29d31629",
+"61538b40c4b9e659",
+"647210969409ea07",
+"6494623b2dd31a70",
+"65744c61de8150a1",
+"6769e9b9304a5900",
+"699ab14c0cad0cc8",
+"69b8c3f3f4207069",
+"6e5c0a51c74268c6",
+"7109de2dbf7cd54e",
+"710d4eec4d9cd03b",
+"7281c0019271d3c3",
+"72883f1899c5d833",
+"762a77d5a218a7a5",
+"778a75f18bb798e7",
+"7871ddaf493a7bf7",
+"79c6a04f72e49170",
+"7e15c5a3873fa07f",
+"8245f190af7ec744",
+"82d6bb6e26b46350",
+"840f27634124ee3f",
+"8509b51c3f35f99f",
+"868703b2c7e08c4e",
+"87e80245316a7dc5",
+"881c4247bb28650e",
+"88816483db996b4e",
+"8a1a32f9eb2b76d4",
+"8b8a31655c535b75",
+"8f4d3eb66cea69c2",
+"91dcf5952c62ef01",
+"93edc5f1fa8bf8e1",
+"953c82e6d4fe48f2",
+"97f3c1a45b30dcb5",
+"9c3fd10585fafee9",
+"9cdca0f393aa257f",
+"9e0e5a4d21a7559a",
+"9e11bdc475f669eb",
+"9e147c493a324d68",
+"9f46a47f269b43a1",
+"9fb59776a8a88d76",
+"a09c7d7557aa6504",
+"a0efec80dfc1f9cf",
+"a187d4cc586ba4d6",
+"a1f5c7e376d48f2e",
+"a30580f6fe80e8c2",
+"a348d22837b9f6e7",
+"a3c78c64fcac5eea",
+"a4ef22351833e28b",
+"a512c9151195ebbc",
+"a543d15946611aa4",
+"a5a003032c2a791a",
+"a6b6f2b7b6e4d9f0",
+"a7054508f592d856",
+"a7136a1e5bdf518d",
+"a76834954815dcbf",
+"aaffcd9526fdc844",
+"af0bdc3726dc7f9c",
+"b003e13d4d548295",
+"b195e4d9aba937f9",
+"b1b7d34bfa33b91e",
+"b222481d8cb6cbf3",
+"b225b0cf8dbb577d",
+"b27e7f21f477245a",
+"b43484270aa5d21f",
+"b7d21d3d29508996",
+"b8c4e83a566ac5b8",
+"b9c666b1b97fda83",
+"baaea3bbe29d1a31",
+"bac06c57f20d21af",
+"bc2bc676aca31301",
+"bc3553ec68f53988",
+"bc75bf569eea887f",
+"bce3ce790b48d3bb",
+"bd6a5acd730fc94c",
+"bd74816d811eced2",
+"bda7162006a77968",
+"be1b3713dff64fcf",
+"be36a5f7a75b1cdd",
+"bfa8a4ba436d140e",
+"bfecb6ca7d47e91d",
+"c13b9e382a27dc70",
+"c33bcc6c6bd81311",
+"c614a390b23bb5af",
+"c96990e9fe6f904a",
+"cc81b0818d711dd4",
+"cce496e3db3e3fcb",
+"cead58955c950e21",
+"cfa2ca8738d69e4d",
+"d11b0bf16625b0d2",
+"d147cef6ec3a2736",
+"d279bd75e4b1e399",
+"d2b8cfa1241d2c97",
+"d2bea975940e21ae",
+"d301740998725803",
+"d35e0696d9b25b67",
+"d37ca2bd8e03f6ed",
+"d397fa3eb4c93863",
+"d43c503e63f93ceb",
+"da229ec092e7c866",
+"dab413fddf1aa5c2",
+"dac05103407f68ca",
+"db0bd20c92e7a32b",
+"db17da73a76731e7",
+"dbb220b107263bdc",
+"dee2454accb782ec",
+"df95f3394310248d",
+"e0a555b769bdb0aa",
+"e15eac4c0cf707f3",
+"e18d6d51e912f4f5",
+"e2a1eda084b67437",
+"e2e7ce061058887b",
+"e3f3f467cc8c9b40",
+"e5f2693b6c708c1b",
+"e69586a4dcbd38b9",
+"e91f6f52cb35f088",
+"e94d97bd21e561b3",
+"eb53f5f0861aa147",
+"ebb335c2492033db",
+"eec00f80f6e4dae6",
+"efce2340786812be",
+"f0b9ab470a0c075f",
+"f0fbd13e7c8eaf79",
+"f410cc4184de0df5",
+"f45a8d013f8d02a8",
+"f503e834e15c4488",
+"f5058af306844a2a",
+"f7520f0d85a876f5",
+"f8332eac9bd8cd3d",
+"f944686190ae0779",
+"fa72b1f8374b0b21",
+"fa9c1f5672e6fd48",
+"fd5b8f133140e307",
+"feb288055fe1f640",
+"ff5dfd9bd1c64aaa",
+"ff7ff596d1ebab4c",
+"ff904634b5d99272",
+"ffa95a49890f203c",
+"ffc41323a1c1a9a5"
 ],
-"funding_lag_ms": 1713843,
+"funding_lag_ms": 2227768,
 "hop": 1,
-"last_account_value": 489931.376664,
-"ledger_cursor": 1798444235619,
+"last_account_value": 516793.94824,
+"ledger_cursor": 1798471895606,
 "ledger_edge": [
-"10cd4f18f1efbb90"
+"a692f9814d879f34"
 ],
-"ledger_lag_ms": 0,
+"ledger_lag_ms": 324113,
 "note": "subAccountTransfer $90,159",
 "parent": "0xae6446c95cc4e455e9cf56f28757ab728d88e81e",
 "source": "transfer"
@@ -1103,45 +1198,45 @@
 },
 "0x039cc0690200bfba3bacc6a9bcc5f865ed970ebd": {
 "active": true,
-"fills_cursor": 1798460879264,
+"fills_cursor": 1798472080415,
 "fills_edge": [
-"e3120e937e248527"
+"8db66646a5bf0aa0"
 ],
-"fills_lag_ms": 3870609,
+"fills_lag_ms": 149157,
 "first_seen": 1797673273435,
-"funding_cursor": 1798462800063,
+"funding_cursor": 1798470000006,
 "funding_edge": [
-"0d5bb586483c9825",
-"10be9ec228c51930",
-"15216c8c76297ae9",
-"2a8d277eaae336bc",
-"3877a95379a36a9c",
-"3af77792cd32cd69",
-"3b8c458ea632dfd7",
-"4435a79de97fdefa",
-"48e346a4d839d704",
-"4d8c162f782c0ffd",
-"541dc5552b85bc76",
-"57abd7bdef68df0c",
-"606e3373c4bc8283",
-"66496590f3b01c3a",
-"777a59555b107393",
-"9366b333303d06e3",
-"95fe9e80ab0bc05b",
-"9921da53abaf9537",
-"a00f05f0f16dd283",
-"ada9aaf59d711826",
-"b05f599149e360f6",
-"b9903cab080d91ca",
-"bf62895dac5bd3c8",
-"d47755ec60a5cd86",
-"df3b41fefac7115a",
-"ea7124aeda74ee11",
-"f507ee3a3493bd9f"
+"0781efa035cb1e21",
+"0f70c97b62f4ce8d",
+"16b58afec52d4f78",
+"1e1d50bf670e4833",
+"25c7f10d2abf985d",
+"40171591aef9ec20",
+"477ebd0c1e1c0e9d",
+"4a8f3285c0bfc00d",
+"4b17b88401cabb8f",
+"55071896d519b402",
+"6316635fe0e22bf3",
+"696f51c83fb41528",
+"6e58e5380b7c82cf",
+"6ebe58a9ecaa0a1e",
+"7d2fd62f0d2daada",
+"7efe6dc44311f92d",
+"9474b73a5f0b389d",
+"95b0e56c87f331ea",
+"a232119d3bc2b6c1",
+"a5d876862b9bd47b",
+"a673c250d3ca7626",
+"b27e73eaff242020",
+"b3ba9823923b08e0",
+"ba08bc8c0d01aa6f",
+"ba6557e16e559711",
+"e2ac93bb571ea132",
+"f91778a1d7e74bf7"
 ],
-"funding_lag_ms": 1950155,
+"funding_lag_ms": 2232499,
 "hop": 1,
-"last_account_value": 513106.844072,
+"last_account_value": 522595.69057,
 "ledger_cursor": 1797670145696,
 "ledger_edge": [
 "f62b94816e7a367f"
@@ -1175,7 +1270,7 @@
 "9ea6543b73cc7c53"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 57 by 30d pnl",
+"note": "rank 61 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -1917,7 +2012,7 @@
 "b8b381999b9d504c"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 131 by 30d pnl",
+"note": "rank 130 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -1935,7 +2030,7 @@
 ],
 "funding_lag_ms": 1961988,
 "hop": 1,
-"last_account_value": 11168163.062725,
+"last_account_value": 11168070.948707,
 "ledger_cursor": 1798448454592,
 "ledger_edge": [
 "4f2ab7cf3de720b8"
@@ -2057,7 +2152,7 @@
 ],
 "funding_lag_ms": 1966167,
 "hop": 1,
-"last_account_value": 431776.480309,
+"last_account_value": 431394.284795,
 "ledger_cursor": 1797816005129,
 "ledger_edge": [
 "7c56729fd7b18340"
@@ -2079,7 +2174,7 @@
 ],
 "funding_lag_ms": 1970280,
 "hop": 1,
-"last_account_value": 17399122.024055,
+"last_account_value": 17080332.169595,
 "ledger_cursor": 1798190278247,
 "ledger_edge": [
 "02eb5fb8368fa2e1"
@@ -2192,7 +2287,7 @@
 "ledger_cursor": 1795228998205,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 109 by 30d pnl",
+"note": "rank 118 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -2230,7 +2325,7 @@
 ],
 "funding_lag_ms": 590835,
 "hop": 0,
-"last_account_value": 47884.476514,
+"last_account_value": 47288.130851,
 "ledger_cursor": 1798400662216,
 "ledger_edge": [
 "71121aebe065202f"
@@ -2257,7 +2352,7 @@
 ],
 "funding_lag_ms": 1978519,
 "hop": 1,
-"last_account_value": 2219248.208849,
+"last_account_value": 2232352.208849,
 "ledger_cursor": 1797689638357,
 "ledger_edge": [
 "db284bf1b86fe4ea"
@@ -2337,7 +2432,7 @@
 ],
 "funding_lag_ms": 1989983,
 "hop": 1,
-"last_account_value": 1340261.139511,
+"last_account_value": 1341005.585373,
 "ledger_cursor": 1796452430803,
 "ledger_edge": [
 "de7a54423aef2a73"
@@ -2542,13 +2637,13 @@
 ],
 "funding_lag_ms": 2268109,
 "hop": 0,
-"last_account_value": 146147.608495,
+"last_account_value": 150881.996575,
 "ledger_cursor": 1798340296516,
 "ledger_edge": [
 "e70e39fea085c09b"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 39 by 30d pnl",
+"note": "rank 32 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -2568,7 +2663,7 @@
 "97b21542044cb8b8"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 101 by 30d pnl",
+"note": "rank 97 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -2723,7 +2818,7 @@
 ],
 "funding_lag_ms": 2269571,
 "hop": 2,
-"last_account_value": 966382.878849,
+"last_account_value": 981554.816655,
 "ledger_cursor": 1797679735457,
 "ledger_edge": [
 "67e5a98872dce18f"
@@ -2747,7 +2842,7 @@
 "ledger_cursor": 1795229317983,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 97 by 30d pnl",
+"note": "rank 104 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -2776,7 +2871,7 @@
 ],
 "funding_lag_ms": 2273854,
 "hop": 0,
-"last_account_value": 4348512.69066,
+"last_account_value": 4325554.96698,
 "ledger_cursor": 1797439202213,
 "ledger_edge": [
 "d7ec187181da8f54"
@@ -3003,7 +3098,7 @@
 "9ce98aea771f5c61"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 115 by 30d pnl",
+"note": "rank 105 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -3203,7 +3298,7 @@
 ],
 "funding_lag_ms": 2289921,
 "hop": 1,
-"last_account_value": 1411313.811214,
+"last_account_value": 1406348.200178,
 "ledger_cursor": 1798005286060,
 "ledger_edge": [
 "225ac63dcd39df32"
@@ -3394,7 +3489,7 @@
 ],
 "funding_lag_ms": 2294760,
 "hop": 2,
-"last_account_value": 1404317.408847,
+"last_account_value": 1405458.519398,
 "ledger_cursor": 1797974932670,
 "ledger_edge": [
 "b11875340ccacbea"
@@ -3529,7 +3624,7 @@
 "a8d4e9bbcd8b294d"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 111 by 30d pnl",
+"note": "rank 123 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -3603,7 +3698,7 @@
 "a94fa792d5c422a0"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 103 by 30d pnl",
+"note": "rank 98 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -4027,7 +4122,7 @@
 "1be49810450cec68"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 84 by 30d pnl",
+"note": "rank 91 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -4047,7 +4142,7 @@
 "b917623bfb3cd4b7"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 99 by 30d pnl",
+"note": "rank 94 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -4121,7 +4216,7 @@
 "ledger_cursor": 1795229622392,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 106 by 30d pnl",
+"note": "rank 115 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -4154,7 +4249,7 @@
 ],
 "funding_lag_ms": 2562247,
 "hop": 1,
-"last_account_value": 161906.088165,
+"last_account_value": 162298.765426,
 "ledger_cursor": 1797973918209,
 "ledger_edge": [
 "896480c8c73f27fe"
@@ -4855,7 +4950,7 @@
 ],
 "funding_lag_ms": 2577796,
 "hop": 1,
-"last_account_value": 160639.230105,
+"last_account_value": 160684.957844,
 "ledger_cursor": 1795676393765,
 "ledger_edge": [
 "7d6d2b451a8367d5"
@@ -4911,7 +5006,7 @@
 ],
 "funding_lag_ms": 2585262,
 "hop": 1,
-"last_account_value": 1473692.036918,
+"last_account_value": 1449652.588283,
 "ledger_cursor": 1798048251574,
 "ledger_edge": [
 "7ac122ef2b2e9036"
@@ -4974,7 +5069,7 @@
 "ledger_cursor": 1795061880206,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 19 by 30d pnl",
+"note": "rank 15 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -4992,7 +5087,7 @@
 "ledger_cursor": 1795229929080,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 128 by 30d pnl",
+"note": "rank 127 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -7380,7 +7475,7 @@
 "ledger_cursor": 1795229929080,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 82 by 30d pnl",
+"note": "rank 86 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -7699,7 +7794,7 @@
 ],
 "funding_lag_ms": 2624468,
 "hop": 0,
-"last_account_value": 232327.646461,
+"last_account_value": 221727.646461,
 "ledger_cursor": 1798458281414,
 "ledger_edge": [
 "5355763c6a90e648"
@@ -8029,7 +8124,7 @@
 ],
 "funding_lag_ms": 2879750,
 "hop": 1,
-"last_account_value": 5105218.772832,
+"last_account_value": 4977371.536832,
 "ledger_cursor": 1798207377806,
 "ledger_edge": [
 "334b0bb501c58120"
@@ -8063,13 +8158,13 @@
 ],
 "funding_lag_ms": 2880778,
 "hop": 0,
-"last_account_value": 16189912.056211,
+"last_account_value": 16307360.819591,
 "ledger_cursor": 1798128859421,
 "ledger_edge": [
 "93cbe6236a525036"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 12 by 30d pnl",
+"note": "rank 13 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -8911,7 +9006,7 @@
 "2300808d9904d149"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 52 by 30d pnl",
+"note": "rank 55 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -9251,7 +9346,7 @@
 ],
 "funding_lag_ms": 2892973,
 "hop": 1,
-"last_account_value": 1710907.150494,
+"last_account_value": 1710011.011705,
 "ledger_cursor": 1798122749604,
 "ledger_edge": [
 "173ff4b0825c7a0e"
@@ -9732,7 +9827,7 @@
 ],
 "funding_lag_ms": 1917513,
 "hop": 0,
-"last_account_value": 1319.834297,
+"last_account_value": 1413.425897,
 "ledger_cursor": 1797907115701,
 "ledger_edge": [
 "395f16db8f10c985"
@@ -9843,7 +9938,7 @@
 ],
 "funding_lag_ms": 2900209,
 "hop": 0,
-"last_account_value": 34676.279507,
+"last_account_value": 33133.229747,
 "ledger_cursor": 1797525923888,
 "ledger_edge": [
 "a985567bd251ebbe"
@@ -10075,7 +10170,7 @@
 ],
 "funding_lag_ms": 2908575,
 "hop": 2,
-"last_account_value": 828322.637809,
+"last_account_value": 828270.703737,
 "ledger_cursor": 1798460461625,
 "ledger_edge": [
 "d0fa4c3c78cf54f9"
@@ -10613,7 +10708,7 @@
 ],
 "funding_lag_ms": 2924109,
 "hop": 0,
-"last_account_value": 3000077.206128,
+"last_account_value": 2998762.815789,
 "note": "HLP child vault",
 "parent": null,
 "source": "vault"
@@ -10653,7 +10748,7 @@
 ],
 "funding_lag_ms": 2954573,
 "hop": 0,
-"last_account_value": 7290914.708407,
+"last_account_value": 7287525.838589,
 "ledger_cursor": 1798435765557,
 "ledger_edge": [
 "0df21e68befa9c74"
@@ -10677,7 +10772,7 @@
 "ledger_cursor": 1795230535949,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 119 by 30d pnl",
+"note": "rank 106 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -10695,7 +10790,7 @@
 "ledger_cursor": 1795230535949,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 26 by 30d pnl",
+"note": "rank 27 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -10791,7 +10886,7 @@
 ],
 "funding_lag_ms": 3189432,
 "hop": 1,
-"last_account_value": 313026.081484,
+"last_account_value": 310283.441858,
 "ledger_cursor": 1795621778686,
 "ledger_edge": [
 "fe0c793e5c972eda"
@@ -10918,7 +11013,7 @@
 ],
 "funding_lag_ms": 3193841,
 "hop": 1,
-"last_account_value": 715559.831863,
+"last_account_value": 715632.212146,
 "ledger_cursor": 1798097771662,
 "ledger_edge": [
 "84f56306c4c85dc3"
@@ -11104,7 +11199,7 @@
 ],
 "funding_lag_ms": 3198573,
 "hop": 0,
-"last_account_value": 2997283.101726,
+"last_account_value": 2996395.177277,
 "ledger_cursor": 1796490203322,
 "ledger_edge": [
 "daac839f7368c9b2"
@@ -11191,7 +11286,7 @@
 "6a949d8165ab932c"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 116 by 30d pnl",
+"note": "rank 120 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -11788,7 +11883,7 @@
 "source": "transfer"
 },
 "0x384479d8dd251a326d3d8fb0879148d594b7efcd": {
-"active": true,
+"active": false,
 "fills_cursor": 1797218050301,
 "fills_edge": [],
 "fills_lag_ms": 0,
@@ -11985,7 +12080,7 @@
 ],
 "funding_lag_ms": 3211488,
 "hop": 0,
-"last_account_value": 3033425.958405,
+"last_account_value": 3033339.78184,
 "ledger_cursor": 1796490225021,
 "ledger_edge": [
 "5c47adb986cc9ff6"
@@ -12009,7 +12104,7 @@
 "ledger_cursor": 1795230850301,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 140 by 30d pnl",
+"note": "rank 144 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -12031,7 +12126,7 @@
 "feae1dfe893ea955"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 122 by 30d pnl",
+"note": "rank 128 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -12520,7 +12615,7 @@
 ],
 "funding_lag_ms": 3470631,
 "hop": 0,
-"last_account_value": 29227.752178,
+"last_account_value": 29152.63109,
 "ledger_cursor": 1798196010933,
 "ledger_edge": [
 "5e5af0ac0ad4e306"
@@ -12552,7 +12647,7 @@
 ],
 "funding_lag_ms": 3471206,
 "hop": 0,
-"last_account_value": 3773746.969564,
+"last_account_value": 3774344.59757,
 "ledger_cursor": 1797522643164,
 "ledger_edge": [
 "d9bfdd8ada31aab4"
@@ -12772,7 +12867,7 @@
 "ledger_cursor": 1795231152776,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 74 by 30d pnl",
+"note": "rank 84 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -12812,7 +12907,7 @@
 ],
 "funding_lag_ms": 3479266,
 "hop": 1,
-"last_account_value": 186408.344693,
+"last_account_value": 186348.917133,
 "ledger_cursor": 1798366244823,
 "ledger_edge": [
 "2965a5e5fd8c19d9"
@@ -12858,7 +12953,7 @@
 "2d41e70fc7083c1a"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 63 by 30d pnl",
+"note": "rank 65 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -12924,7 +13019,7 @@
 ],
 "funding_lag_ms": 3493540,
 "hop": 1,
-"last_account_value": 664227.968884,
+"last_account_value": 664020.063707,
 "ledger_cursor": 1798346182778,
 "ledger_edge": [
 "691de6aae08256bc"
@@ -12957,11 +13052,11 @@
 ],
 "funding_lag_ms": 3497810,
 "hop": 0,
-"last_account_value": 2020568.325637,
+"last_account_value": 2016918.289605,
 "ledger_cursor": 1795037142460,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 92 by 30d pnl",
+"note": "rank 87 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -13033,7 +13128,7 @@
 ],
 "funding_lag_ms": 3502201,
 "hop": 1,
-"last_account_value": 14894053.142815,
+"last_account_value": 14903339.382484,
 "ledger_cursor": 1798447345543,
 "ledger_edge": [
 "031a987237834ee8"
@@ -13178,7 +13273,7 @@
 ],
 "funding_lag_ms": 3507206,
 "hop": 1,
-"last_account_value": 481330.326916,
+"last_account_value": 479581.481293,
 "ledger_cursor": 1798200468242,
 "ledger_edge": [
 "8c9a560f914f7450"
@@ -13359,7 +13454,7 @@
 "ledger_cursor": 1795231469866,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 126 by 30d pnl",
+"note": "rank 131 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -13409,7 +13504,7 @@
 ],
 "funding_lag_ms": 3516406,
 "hop": 1,
-"last_account_value": 173079.176954,
+"last_account_value": 172885.499464,
 "ledger_cursor": 1796645372813,
 "ledger_edge": [
 "6f2af5976aa13352"
@@ -13492,7 +13587,7 @@
 ],
 "funding_lag_ms": 170602,
 "hop": 1,
-"last_account_value": 331933.78392,
+"last_account_value": 331226.68756,
 "ledger_cursor": 1796968234243,
 "ledger_edge": [
 "65f38f7ba45d6881"
@@ -13746,7 +13841,7 @@
 ],
 "funding_lag_ms": 179136,
 "hop": 1,
-"last_account_value": 568700.201264,
+"last_account_value": 567962.723468,
 "ledger_cursor": 1797287548676,
 "ledger_edge": [
 "3771f11a1237392b"
@@ -13811,7 +13906,7 @@
 ],
 "funding_lag_ms": 186799,
 "hop": 1,
-"last_account_value": 486478.295196,
+"last_account_value": 486799.646159,
 "ledger_cursor": 1798458894486,
 "ledger_edge": [
 "539dc505c03c0370"
@@ -13861,7 +13956,7 @@
 ],
 "funding_lag_ms": 190872,
 "hop": 1,
-"last_account_value": 1124789.616487,
+"last_account_value": 1124662.470444,
 "ledger_cursor": 1796289034584,
 "ledger_edge": [
 "6bf9020be69af0cf"
@@ -13944,13 +14039,13 @@
 ],
 "funding_lag_ms": 195551,
 "hop": 0,
-"last_account_value": 13344307.698909,
+"last_account_value": 13405329.976163,
 "ledger_cursor": 1796427806988,
 "ledger_edge": [
 "010c5dee16525fe0"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 13 by 30d pnl",
+"note": "rank 12 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -14098,13 +14193,13 @@
 ],
 "funding_lag_ms": 200357,
 "hop": 0,
-"last_account_value": 3059759.627697,
+"last_account_value": 3076516.380597,
 "ledger_cursor": 1798195121994,
 "ledger_edge": [
 "4550f8eb6e4ba354"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 90 by 30d pnl",
+"note": "rank 82 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -14218,7 +14313,7 @@
 ],
 "funding_lag_ms": 207537,
 "hop": 0,
-"last_account_value": 106809.629453,
+"last_account_value": 106309.629453,
 "ledger_cursor": 1798417622343,
 "ledger_edge": [
 "4cd16a1f8a4fe349"
@@ -14346,7 +14441,7 @@
 ],
 "funding_lag_ms": 215687,
 "hop": 2,
-"last_account_value": 447879.587207,
+"last_account_value": 448800.354143,
 "ledger_cursor": 1798466604383,
 "ledger_edge": [
 "d5d0a0e9d891685c"
@@ -14534,7 +14629,7 @@
 "source": "big_trade"
 },
 "0x484bc1608211d0604bf70bae72792a56884562f8": {
-"active": true,
+"active": false,
 "fills_cursor": 1797024342460,
 "fills_edge": [],
 "fills_lag_ms": 0,
@@ -14546,7 +14641,7 @@
 ],
 "funding_lag_ms": 220007,
 "hop": 0,
-"last_account_value": 138497.081719,
+"last_account_value": 138853.449871,
 "ledger_cursor": 1798123774028,
 "ledger_edge": [
 "ad6a804657e2d1ab"
@@ -14636,7 +14731,7 @@
 "ledger_cursor": 1795231773505,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 27 by 30d pnl",
+"note": "rank 30 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -14736,7 +14831,7 @@
 ],
 "funding_lag_ms": 496222,
 "hop": 1,
-"last_account_value": 176728.215343,
+"last_account_value": 177008.830951,
 "ledger_cursor": 1795548165010,
 "ledger_edge": [
 "053130feeb65adac"
@@ -14765,7 +14860,7 @@
 "085696cc4f8e9cbd"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 67 by 30d pnl",
+"note": "rank 70 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -14892,7 +14987,7 @@
 "4687943222a9c92a"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 83 by 30d pnl",
+"note": "rank 74 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -16791,7 +16886,7 @@
 ],
 "funding_lag_ms": 500902,
 "hop": 1,
-"last_account_value": 167099.661542,
+"last_account_value": 168484.800483,
 "ledger_cursor": 1796125142986,
 "ledger_edge": [
 "41d408debb6b7b5a"
@@ -16835,7 +16930,7 @@
 "d14cea104df07b85"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 68 by 30d pnl",
+"note": "rank 57 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -16855,7 +16950,7 @@
 "dea8bcdab264e797"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 100 by 30d pnl",
+"note": "rank 85 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -16981,7 +17076,7 @@
 "ledger_cursor": 1795231773505,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 32 by 30d pnl",
+"note": "rank 39 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -17214,7 +17309,7 @@
 "ledger_cursor": 1795218992048,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 129 by 30d pnl",
+"note": "rank 132 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -17300,7 +17395,7 @@
 ],
 "funding_lag_ms": 526881,
 "hop": 1,
-"last_account_value": 431151.822264,
+"last_account_value": 429874.844801,
 "ledger_cursor": 1796815353194,
 "ledger_edge": [
 "1492e4167463aa53"
@@ -17454,7 +17549,7 @@
 ],
 "funding_lag_ms": 800490,
 "hop": 1,
-"last_account_value": 335030.180053,
+"last_account_value": 335494.31217,
 "ledger_cursor": 1798460535958,
 "ledger_edge": [
 "b620c2228b3b1d96"
@@ -17788,7 +17883,7 @@
 ],
 "funding_lag_ms": 802643,
 "hop": 1,
-"last_account_value": 307316.083087,
+"last_account_value": 306848.394373,
 "ledger_cursor": 1798442451749,
 "ledger_edge": [
 "0cd1c84bebbafb98"
@@ -17923,7 +18018,7 @@
 ],
 "funding_lag_ms": 803362,
 "hop": 0,
-"last_account_value": 1221529.950237,
+"last_account_value": 1230529.950237,
 "ledger_cursor": 1795037446286,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
@@ -18371,7 +18466,7 @@
 ],
 "funding_lag_ms": 807998,
 "hop": 1,
-"last_account_value": 6331295.564838,
+"last_account_value": 6330795.925346,
 "ledger_cursor": 1798465970145,
 "ledger_edge": [
 "4c7aa34ad5be3851"
@@ -18517,7 +18612,7 @@
 ],
 "funding_lag_ms": 4415910,
 "hop": 0,
-"last_account_value": 114401.5,
+"last_account_value": 0.0,
 "ledger_cursor": 1798425918488,
 "ledger_edge": [
 "3a8fa329c30f2136"
@@ -18791,7 +18886,7 @@
 ],
 "funding_lag_ms": 827000,
 "hop": 1,
-"last_account_value": 463606.308567,
+"last_account_value": 463460.033147,
 "ledger_cursor": 1797977936326,
 "ledger_edge": [
 "d7e7c3285f56b569"
@@ -18988,7 +19083,7 @@
 "2bf4b5135b752221"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 59 by 30d pnl",
+"note": "rank 56 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -19111,7 +19206,7 @@
 "a18f17fb357432a2"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 91 by 30d pnl",
+"note": "rank 81 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -19187,7 +19282,7 @@
 ],
 "funding_lag_ms": 839772,
 "hop": 1,
-"last_account_value": 509501.425995,
+"last_account_value": 522237.327013,
 "ledger_cursor": 1798209353166,
 "ledger_edge": [
 "8e76f05cbfb9475a"
@@ -19241,7 +19336,7 @@
 ],
 "funding_lag_ms": 849347,
 "hop": 1,
-"last_account_value": 526509.117016,
+"last_account_value": 526663.246145,
 "ledger_cursor": 1798343570948,
 "ledger_edge": [
 "e7c804865fca81ae"
@@ -19297,7 +19392,7 @@
 ],
 "funding_lag_ms": 853599,
 "hop": 0,
-"last_account_value": 1222705.259592,
+"last_account_value": 1217285.984622,
 "ledger_cursor": 1797949951418,
 "ledger_edge": [
 "3b7e5a1a31e629d2"
@@ -19761,7 +19856,7 @@
 ],
 "funding_lag_ms": 1102974,
 "hop": 1,
-"last_account_value": 903719.573389,
+"last_account_value": 903934.090003,
 "ledger_cursor": 1798272121862,
 "ledger_edge": [
 "05e8affe76def3b7"
@@ -19867,7 +19962,7 @@
 ],
 "funding_lag_ms": 1103811,
 "hop": 0,
-"last_account_value": 14775.155057,
+"last_account_value": 15490.982897,
 "ledger_cursor": 1798455744193,
 "ledger_edge": [
 "1af571c630e6d702"
@@ -19938,7 +20033,7 @@
 "ledger_cursor": 1795232378123,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 48 by 30d pnl",
+"note": "rank 51 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -19976,7 +20071,7 @@
 "ledger_cursor": 1795219623622,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 62 by 30d pnl",
+"note": "rank 68 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -20202,7 +20297,7 @@
 "ledger_cursor": 1795219623622,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 80 by 30d pnl",
+"note": "rank 77 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -20240,7 +20335,7 @@
 ],
 "funding_lag_ms": 1114263,
 "hop": 2,
-"last_account_value": 275135.95932,
+"last_account_value": 275138.165561,
 "ledger_cursor": 1798450937423,
 "ledger_edge": [
 "353cac1e88f22072"
@@ -20383,13 +20478,13 @@
 ],
 "funding_lag_ms": 1118633,
 "hop": 0,
-"last_account_value": 6159251.415107,
+"last_account_value": 6091190.056147,
 "ledger_cursor": 1796483253396,
 "ledger_edge": [
 "2659426d46a4a5af"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 24 by 30d pnl",
+"note": "rank 25 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -20407,7 +20502,7 @@
 "ledger_cursor": 1795219623622,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 61 by 30d pnl",
+"note": "rank 66 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -20660,11 +20755,11 @@
 ],
 "funding_lag_ms": 1129864,
 "hop": 0,
-"last_account_value": 3402629.963274,
+"last_account_value": 3406853.105925,
 "ledger_cursor": 1795037767973,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 138 by 30d pnl",
+"note": "rank 134 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -20714,7 +20809,7 @@
 ],
 "funding_lag_ms": 1134273,
 "hop": 1,
-"last_account_value": 894926.551052,
+"last_account_value": 921576.096343,
 "ledger_cursor": 1798209365459,
 "ledger_edge": [
 "7a2e564503cb9d2f"
@@ -20816,7 +20911,7 @@
 "ledger_cursor": 1795232999420,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 142 by 30d pnl",
+"note": "rank 136 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -20836,7 +20931,7 @@
 "607f8dcacae2a4af"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 72 by 30d pnl",
+"note": "rank 73 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -21078,7 +21173,7 @@
 ],
 "funding_lag_ms": 1425905,
 "hop": 1,
-"last_account_value": 6672257.602093,
+"last_account_value": 6674693.133134,
 "ledger_cursor": 1797518382110,
 "ledger_edge": [
 "886a919105333241"
@@ -21102,7 +21197,7 @@
 "ledger_cursor": 1795232999420,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 85 by 30d pnl",
+"note": "rank 101 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -21122,7 +21217,7 @@
 "42cdf37fbab2c554"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 132 by 30d pnl",
+"note": "rank 95 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -21220,7 +21315,7 @@
 ],
 "funding_lag_ms": 1433251,
 "hop": 1,
-"last_account_value": 16373473.156125,
+"last_account_value": 16416076.857215,
 "ledger_cursor": 1798450444409,
 "ledger_edge": [
 "5671550062dbe2ee"
@@ -21872,7 +21967,7 @@
 "6207e1ccdc5fb3f8"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 25 by 30d pnl",
+"note": "rank 24 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -21925,7 +22020,7 @@
 "source": "big_trade"
 },
 "0x6666885961fec8ed58ddb45637ea41c02d6423f5": {
-"active": false,
+"active": true,
 "fills_cursor": 1797231684938,
 "fills_edge": [],
 "fills_lag_ms": 0,
@@ -21940,7 +22035,7 @@
 "ledger_cursor": 1795244484938,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 150 by 30d pnl",
+"note": "rank 147 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -22277,7 +22372,7 @@
 ],
 "funding_lag_ms": 1448919,
 "hop": 1,
-"last_account_value": 284031.422108,
+"last_account_value": 283935.32977,
 "ledger_cursor": 1798427129601,
 "ledger_edge": [
 "12066cd1222fb227"
@@ -22297,7 +22392,7 @@
 "funding_edge": [],
 "funding_lag_ms": 0,
 "hop": 1,
-"last_account_value": 17151.201975,
+"last_account_value": 17367.815628,
 "ledger_cursor": 1798467844109,
 "ledger_edge": [
 "02c055d84062fbac"
@@ -22469,7 +22564,7 @@
 "ledger_cursor": 1795233301207,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 94 by 30d pnl",
+"note": "rank 96 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -22673,13 +22768,13 @@
 ],
 "funding_lag_ms": 1463449,
 "hop": 0,
-"last_account_value": 2136125.980646,
+"last_account_value": 2650332.085043,
 "ledger_cursor": 1798249567469,
 "ledger_edge": [
 "cb2795ec71370bb1"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 87 by 30d pnl",
+"note": "rank 88 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -22708,7 +22803,7 @@
 "ledger_cursor": 1795038092029,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 29 by 30d pnl",
+"note": "rank 28 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -22878,7 +22973,7 @@
 ],
 "funding_lag_ms": 0,
 "hop": 2,
-"last_account_value": 543090.647643,
+"last_account_value": 543096.980333,
 "ledger_cursor": 1798427725770,
 "ledger_edge": [
 "265151dea29edc3b"
@@ -22902,7 +22997,7 @@
 "ledger_cursor": 1795220253794,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 76 by 30d pnl",
+"note": "rank 72 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -23205,7 +23300,7 @@
 "ce99676d565b6fd9"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 60 by 30d pnl",
+"note": "rank 58 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -23276,7 +23371,7 @@
 "ledger_cursor": 1795233609242,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 125 by 30d pnl",
+"note": "rank 111 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -23322,7 +23417,7 @@
 ],
 "funding_lag_ms": 1744782,
 "hop": 0,
-"last_account_value": 266486.924033,
+"last_account_value": 276581.470852,
 "ledger_cursor": 1797770978408,
 "ledger_edge": [
 "d1b7b48f542b228b"
@@ -23600,7 +23695,7 @@
 "eeb0ec6e6894e34a"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 139 by 30d pnl",
+"note": "rank 143 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -23642,7 +23737,7 @@
 ],
 "funding_lag_ms": 1757438,
 "hop": 1,
-"last_account_value": 1179721.702792,
+"last_account_value": 1177990.498635,
 "ledger_cursor": 1798397508216,
 "ledger_edge": [
 "4e480f0bd3674456"
@@ -23694,7 +23789,7 @@
 ],
 "funding_lag_ms": 1761619,
 "hop": 1,
-"last_account_value": 1123680.384877,
+"last_account_value": 1123384.417087,
 "ledger_cursor": 1796452430803,
 "ledger_edge": [
 "8651d89727669a4f"
@@ -23727,7 +23822,7 @@
 ],
 "funding_lag_ms": 1766922,
 "hop": 1,
-"last_account_value": 901152.106247,
+"last_account_value": 900457.660338,
 "ledger_cursor": 1798122748657,
 "ledger_edge": [
 "bcd5809b02124b13"
@@ -24666,13 +24761,13 @@
 ],
 "funding_lag_ms": 1771120,
 "hop": 0,
-"last_account_value": 3086516.166564,
+"last_account_value": 3096406.809264,
 "ledger_cursor": 1797787630701,
 "ledger_edge": [
 "6d14b9a01583c453"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 71 by 30d pnl",
+"note": "rank 67 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -24905,13 +25000,13 @@
 ],
 "funding_lag_ms": 1775246,
 "hop": 0,
-"last_account_value": 459226.931347,
+"last_account_value": 467322.005081,
 "ledger_cursor": 1796846999781,
 "ledger_edge": [
 "0ae956b722f42f65"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 120 by 30d pnl",
+"note": "rank 119 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -24990,7 +25085,7 @@
 "4ef0e549a0b6b3c2"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 65 by 30d pnl",
+"note": "rank 60 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -25363,7 +25458,7 @@
 ],
 "funding_lag_ms": 2055930,
 "hop": 1,
-"last_account_value": 135558.713064,
+"last_account_value": 135723.793812,
 "ledger_cursor": 1798464634063,
 "ledger_edge": [
 "d1ab3ac2e11ed534"
@@ -25414,7 +25509,7 @@
 "ledger_cursor": 1795054228356,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 33 by 30d pnl",
+"note": "rank 36 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -25432,7 +25527,7 @@
 ],
 "funding_lag_ms": 2057715,
 "hop": 0,
-"last_account_value": 196571.83286,
+"last_account_value": 196576.946956,
 "ledger_cursor": 1798020345003,
 "ledger_edge": [
 "2c66f1146fcf5b5f"
@@ -25456,7 +25551,7 @@
 "ledger_cursor": 1795223370629,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 127 by 30d pnl",
+"note": "rank 112 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -26091,7 +26186,7 @@
 ],
 "funding_lag_ms": 2074671,
 "hop": 1,
-"last_account_value": 7398747.775512,
+"last_account_value": 7447345.104265,
 "ledger_cursor": 1798460955414,
 "ledger_edge": [
 "965c1cce9bbdfd3a"
@@ -26145,7 +26240,7 @@
 ],
 "funding_lag_ms": 2078872,
 "hop": 1,
-"last_account_value": 1228801.940669,
+"last_account_value": 1206694.377049,
 "ledger_cursor": 1798443117881,
 "ledger_edge": [
 "9da74097f53c9dd9"
@@ -26372,7 +26467,7 @@
 ],
 "funding_lag_ms": 2096036,
 "hop": 0,
-"last_account_value": 18665012.762711,
+"last_account_value": 18707707.396217,
 "ledger_cursor": 1798463773711,
 "ledger_edge": [
 "50f86b6afaa5dea9"
@@ -26425,7 +26520,7 @@
 ],
 "funding_lag_ms": 2104853,
 "hop": 1,
-"last_account_value": 2110759.54619,
+"last_account_value": 2116668.728906,
 "ledger_cursor": 1797202289872,
 "ledger_edge": [
 "4cde8c02c8a9f167"
@@ -26544,13 +26639,13 @@
 ],
 "funding_lag_ms": 2108864,
 "hop": 0,
-"last_account_value": 22790.239597,
+"last_account_value": 22980.239597,
 "ledger_cursor": 1795861562391,
 "ledger_edge": [
 "db9f3c5a2fa6e3c8"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 136 by 30d pnl",
+"note": "rank 135 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -26653,7 +26748,7 @@
 "ledger_cursor": 1795223673208,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 70 by 30d pnl",
+"note": "rank 78 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -27341,7 +27436,7 @@
 "925047b263da1027"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 96 by 30d pnl",
+"note": "rank 92 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -27876,7 +27971,7 @@
 "ledger_cursor": 1795054530001,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 15 by 30d pnl",
+"note": "rank 16 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -27926,13 +28021,13 @@
 ],
 "funding_lag_ms": 2360100,
 "hop": 0,
-"last_account_value": 196672.966723,
+"last_account_value": 196751.295148,
 "ledger_cursor": 1798450444409,
 "ledger_edge": [
 "5671550062dbe2ee"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 17 by 30d pnl",
+"note": "rank 18 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -28079,13 +28174,13 @@
 ],
 "funding_lag_ms": 2363556,
 "hop": 0,
-"last_account_value": 3904306.643912,
+"last_account_value": 3880088.576232,
 "ledger_cursor": 1797621371214,
 "ledger_edge": [
 "d66477f8a3de2b3e"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 55 by 30d pnl",
+"note": "rank 54 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -28189,7 +28284,7 @@
 "ledger_cursor": 1795223989693,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 130 by 30d pnl",
+"note": "rank 129 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -28411,7 +28506,7 @@
 ],
 "funding_lag_ms": 2384450,
 "hop": 0,
-"last_account_value": 3809804.899394,
+"last_account_value": 3828871.90465,
 "ledger_cursor": 1796428031833,
 "ledger_edge": [
 "fdeec293362f65a9"
@@ -28565,7 +28660,7 @@
 ],
 "funding_lag_ms": 2388851,
 "hop": 1,
-"last_account_value": 922536.859091,
+"last_account_value": 929219.991524,
 "ledger_cursor": 1798340519556,
 "ledger_edge": [
 "c5e4fce035e3034d"
@@ -28919,7 +29014,7 @@
 "ledger_cursor": 1795039634576,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 58 by 30d pnl",
+"note": "rank 59 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -29102,7 +29197,7 @@
 ],
 "funding_lag_ms": 2648860,
 "hop": 1,
-"last_account_value": 183932.319778,
+"last_account_value": 183961.643873,
 "ledger_cursor": 1796378166525,
 "ledger_edge": [
 "642bd6a1f0a0c636"
@@ -29177,13 +29272,13 @@
 ],
 "funding_lag_ms": 2655628,
 "hop": 0,
-"last_account_value": 1603831.571553,
+"last_account_value": 1613475.463637,
 "ledger_cursor": 1796538540708,
 "ledger_edge": [
 "0597be8349a395c3"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 66 by 30d pnl",
+"note": "rank 62 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -29256,13 +29351,13 @@
 ],
 "funding_lag_ms": 2659757,
 "hop": 0,
-"last_account_value": 0.046175,
+"last_account_value": 0.046535,
 "ledger_cursor": 1796433568190,
 "ledger_edge": [
 "af51b6ce90f9577d"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 121 by 30d pnl",
+"note": "rank 107 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -29907,7 +30002,7 @@
 "ledger_cursor": 1795224303728,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 56 by 30d pnl",
+"note": "rank 63 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -29974,7 +30069,7 @@
 "442b62466f26c87d"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 118 by 30d pnl",
+"note": "rank 125 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -30168,7 +30263,7 @@
 "ledger_cursor": 1795224303728,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 77 by 30d pnl",
+"note": "rank 75 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -30212,13 +30307,13 @@
 ],
 "funding_lag_ms": 2676359,
 "hop": 0,
-"last_account_value": 881410.293586,
+"last_account_value": 876392.293586,
 "ledger_cursor": 1795205431884,
 "ledger_edge": [
 "c05c2588cc516a2e"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 143 by 30d pnl",
+"note": "rank 138 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -30396,7 +30491,7 @@
 ],
 "funding_lag_ms": 2682560,
 "hop": 0,
-"last_account_value": 1703338.291126,
+"last_account_value": 1701983.623646,
 "ledger_cursor": 1797675472158,
 "ledger_edge": [
 "f7ea3820a7dbca83"
@@ -30700,7 +30795,7 @@
 "d1d64ed366a7091a"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 107 by 30d pnl",
+"note": "rank 117 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -30718,7 +30813,7 @@
 "ledger_cursor": 1795224606959,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 105 by 30d pnl",
+"note": "rank 114 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -30972,7 +31067,7 @@
 ],
 "funding_lag_ms": 2975762,
 "hop": 0,
-"last_account_value": 61666.359724,
+"last_account_value": 60216.187564,
 "ledger_cursor": 1797921231068,
 "ledger_edge": [
 "15ef386784e08944"
@@ -31069,7 +31164,7 @@
 ],
 "funding_lag_ms": 2976593,
 "hop": 1,
-"last_account_value": 462596.642785,
+"last_account_value": 462324.917076,
 "ledger_cursor": 1797668155382,
 "ledger_edge": [
 "00d3d9f4bfa7de64"
@@ -31339,7 +31434,7 @@
 ],
 "funding_lag_ms": 2979435,
 "hop": 1,
-"last_account_value": 957041.551182,
+"last_account_value": 956948.853012,
 "ledger_cursor": 1798125392798,
 "ledger_edge": [
 "1307dbb0c9e41bbf"
@@ -31367,7 +31462,7 @@
 "ledger_cursor": 1795039943647,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 18 by 30d pnl",
+"note": "rank 19 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -31752,7 +31847,7 @@
 ],
 "funding_lag_ms": 2995718,
 "hop": 1,
-"last_account_value": 297555.618392,
+"last_account_value": 297979.110766,
 "ledger_cursor": 1798443761285,
 "ledger_edge": [
 "9c27fe2a875e672b"
@@ -32730,7 +32825,7 @@
 ],
 "funding_lag_ms": 3000174,
 "hop": 1,
-"last_account_value": 8007093.975637,
+"last_account_value": 8007421.886841,
 "ledger_cursor": 1798123774028,
 "ledger_edge": [
 "ad6a804657e2d1ab"
@@ -32872,7 +32967,7 @@
 "7975a56f84889815"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 148 by 30d pnl",
+"note": "rank 146 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -33008,7 +33103,7 @@
 "ledger_cursor": 1795224930636,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 110 by 30d pnl",
+"note": "rank 122 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -33131,7 +33226,7 @@
 ],
 "funding_lag_ms": 3016316,
 "hop": 2,
-"last_account_value": 3052747.753725,
+"last_account_value": 3054069.523571,
 "ledger_cursor": 1797958560576,
 "ledger_edge": [
 "227d7a5882e6cdeb"
@@ -33871,7 +33966,7 @@
 ],
 "funding_lag_ms": 3281243,
 "hop": 1,
-"last_account_value": 470266.195571,
+"last_account_value": 470176.565974,
 "ledger_cursor": 1798062393699,
 "ledger_edge": [
 "675369c65b8428b3"
@@ -33982,7 +34077,7 @@
 ],
 "funding_lag_ms": 3281944,
 "hop": 1,
-"last_account_value": 990269.28072,
+"last_account_value": 1003119.094608,
 "ledger_cursor": 1798248079119,
 "ledger_edge": [
 "09e40296106f42ca"
@@ -34408,7 +34503,7 @@
 "ledger_cursor": 1795224930636,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 124 by 30d pnl",
+"note": "rank 109 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -34686,7 +34781,7 @@
 ],
 "funding_lag_ms": 3292172,
 "hop": 1,
-"last_account_value": 431544.263121,
+"last_account_value": 443097.890829,
 "ledger_cursor": 1798083729480,
 "ledger_edge": [
 "a29c9d518fde6468"
@@ -34736,13 +34831,13 @@
 ],
 "funding_lag_ms": 3296303,
 "hop": 0,
-"last_account_value": 1910544.218685,
+"last_account_value": 1863887.718685,
 "ledger_cursor": 1797959657113,
 "ledger_edge": [
 "e8563af2e864fd51"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 117 by 30d pnl",
+"note": "rank 124 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -34762,7 +34857,7 @@
 "30f1afe2bcfc3642"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 73 by 30d pnl",
+"note": "rank 80 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -35363,13 +35458,13 @@
 ],
 "funding_lag_ms": 3311959,
 "hop": 0,
-"last_account_value": 5470297.794806,
+"last_account_value": 5400953.73541,
 "ledger_cursor": 1798188160150,
 "ledger_edge": [
 "f589e467d9786a8a"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 95 by 30d pnl",
+"note": "rank 100 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -35446,7 +35541,7 @@
 ],
 "funding_lag_ms": 3316444,
 "hop": 0,
-"last_account_value": 3685870.798539,
+"last_account_value": 3687991.119224,
 "ledger_cursor": 1796439397755,
 "ledger_edge": [
 "8b75a13f16368278"
@@ -35751,7 +35846,7 @@
 ],
 "funding_lag_ms": 3583638,
 "hop": 1,
-"last_account_value": 3392908.752129,
+"last_account_value": 3375035.387865,
 "ledger_cursor": 1797667383329,
 "ledger_edge": [
 "43fd1dc51e9a2365"
@@ -35946,7 +36041,7 @@
 ],
 "funding_lag_ms": 3584368,
 "hop": 2,
-"last_account_value": 71014.704918,
+"last_account_value": 70447.097482,
 "ledger_cursor": 1798464777799,
 "ledger_edge": [
 "4d4c5289eea3872a"
@@ -35975,7 +36070,7 @@
 ],
 "funding_lag_ms": 3585277,
 "hop": 1,
-"last_account_value": 1939778.870421,
+"last_account_value": 1949730.317241,
 "ledger_cursor": 1797983932866,
 "ledger_edge": [
 "1a7ed0be2ed7f99f"
@@ -36106,7 +36201,7 @@
 "ledger_cursor": 1795225555303,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 134 by 30d pnl",
+"note": "rank 140 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -36366,7 +36461,7 @@
 ],
 "funding_lag_ms": 3588693,
 "hop": 1,
-"last_account_value": 559939.69722,
+"last_account_value": 560191.101744,
 "ledger_cursor": 1798131586458,
 "ledger_edge": [
 "dff34dc8a9fbd030"
@@ -36566,13 +36661,13 @@
 ],
 "funding_lag_ms": 3593143,
 "hop": 0,
-"last_account_value": 2940443.412302,
+"last_account_value": 2956662.008926,
 "ledger_cursor": 1798364217837,
 "ledger_edge": [
 "cd968f84422196ee"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 14 by 30d pnl",
+"note": "rank 17 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -36598,7 +36693,7 @@
 "ledger_cursor": 1795225555303,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 78 by 30d pnl",
+"note": "rank 76 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -37245,7 +37340,7 @@
 ],
 "funding_lag_ms": 8151,
 "hop": 1,
-"last_account_value": 1628632.406287,
+"last_account_value": 1631200.703133,
 "ledger_cursor": 1796392398821,
 "ledger_edge": [
 "e9031eb31d326c30"
@@ -38218,7 +38313,7 @@
 "ledger_cursor": 1795225876833,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 104 by 30d pnl",
+"note": "rank 116 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -39172,7 +39267,7 @@
 ],
 "funding_lag_ms": 20794,
 "hop": 1,
-"last_account_value": 213537.906678,
+"last_account_value": 213214.712541,
 "ledger_cursor": 1798312583058,
 "ledger_edge": [
 "bb53b6c8e89be679"
@@ -39410,7 +39505,7 @@
 "ledger_cursor": 1795225876833,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 108 by 30d pnl",
+"note": "rank 121 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -39450,7 +39545,7 @@
 ],
 "funding_lag_ms": 273581,
 "hop": 1,
-"last_account_value": 1870817.55676,
+"last_account_value": 1866161.83419,
 "ledger_cursor": 1796321952282,
 "ledger_edge": [
 "01b6b2ca9cc66a80"
@@ -39799,7 +39894,7 @@
 ],
 "funding_lag_ms": 288081,
 "hop": 1,
-"last_account_value": 324283.437087,
+"last_account_value": 324895.177498,
 "ledger_cursor": 1798443930210,
 "ledger_edge": [
 "5c2b7eefc82f891c"
@@ -39989,7 +40084,7 @@
 ],
 "funding_lag_ms": 309546,
 "hop": 0,
-"last_account_value": 267751.349839,
+"last_account_value": 258511.152359,
 "ledger_cursor": 1798457462834,
 "ledger_edge": [
 "2a274ad3455f9cfa"
@@ -40137,7 +40232,7 @@
 ],
 "funding_lag_ms": 313891,
 "hop": 1,
-"last_account_value": 917211.11379,
+"last_account_value": 925291.44116,
 "ledger_cursor": 1798248166356,
 "ledger_edge": [
 "ce99676d565b6fd9"
@@ -40322,7 +40417,7 @@
 ],
 "funding_lag_ms": 318680,
 "hop": 1,
-"last_account_value": 550322.247255,
+"last_account_value": 549710.284862,
 "ledger_cursor": 1798460349080,
 "ledger_edge": [
 "3cc6bd3a41f5d446"
@@ -41115,7 +41210,7 @@
 ],
 "funding_lag_ms": 328541,
 "hop": 0,
-"last_account_value": 417134.647172,
+"last_account_value": 417135.657232,
 "ledger_cursor": 1795445036761,
 "ledger_edge": [
 "26ac02910cc57dfe"
@@ -41640,13 +41735,13 @@
 ],
 "funding_lag_ms": 338010,
 "hop": 0,
-"last_account_value": 16486293.100189,
+"last_account_value": 16569037.000939,
 "ledger_cursor": 1798465174072,
 "ledger_edge": [
 "d68b13d82e92ab21"
 ],
 "ledger_lag_ms": 5162608,
-"note": "rank 38 by 30d pnl",
+"note": "rank 34 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -42680,7 +42775,7 @@
 ],
 "funding_lag_ms": 593040,
 "hop": 1,
-"last_account_value": 7187933.273766,
+"last_account_value": 7185438.499084,
 "ledger_cursor": 1798467345845,
 "ledger_edge": [
 "089f385d965fc95f"
@@ -42926,16 +43021,16 @@
 ],
 "funding_lag_ms": 593828,
 "hop": 0,
-"last_account_value": 6878900.890371,
+"last_account_value": 6916665.682491,
 "ledger_cursor": 1795041475488,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 45 by 30d pnl",
+"note": "rank 44 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
 "0xcfe2729438475c5eb9e8e6da6b314a0b9e2d8fb3": {
-"active": false,
+"active": true,
 "fills_cursor": 1797225226385,
 "fills_edge": [],
 "fills_lag_ms": 0,
@@ -42952,7 +43047,7 @@
 "0ed7a687c3b6dbdc"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 149 by 30d pnl",
+"note": "rank 145 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -43179,7 +43274,7 @@
 ],
 "funding_lag_ms": 595412,
 "hop": 1,
-"last_account_value": 408520.903117,
+"last_account_value": 408997.005089,
 "ledger_cursor": 1798421429598,
 "ledger_edge": [
 "7a435ac3fc7f1824"
@@ -43581,7 +43676,7 @@
 ],
 "funding_lag_ms": 0,
 "hop": 2,
-"last_account_value": 270923.716097,
+"last_account_value": 270946.689242,
 "ledger_cursor": 1798446086917,
 "ledger_edge": [
 "c589ad1cb1d51bc6"
@@ -43731,13 +43826,13 @@
 ],
 "funding_lag_ms": 611785,
 "hop": 0,
-"last_account_value": 1390890.338231,
+"last_account_value": 1411033.735901,
 "ledger_cursor": 1797984256358,
 "ledger_edge": [
 "f9ab8d7adc32031c"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 102 by 30d pnl",
+"note": "rank 99 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -43918,7 +44013,7 @@
 ],
 "funding_lag_ms": 616768,
 "hop": 0,
-"last_account_value": 95376.667241,
+"last_account_value": 98982.320661,
 "ledger_cursor": 1798398285405,
 "ledger_edge": [
 "119008efa99fc7f6"
@@ -43953,7 +44048,7 @@
 "83298ea6b896ab17"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 98 by 30d pnl",
+"note": "rank 93 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -44428,7 +44523,7 @@
 ],
 "funding_lag_ms": 625656,
 "hop": 0,
-"last_account_value": 1005236.271728,
+"last_account_value": 1018362.174098,
 "ledger_cursor": 1797939510204,
 "ledger_edge": [
 "a83e0862ce3ea677"
@@ -44550,7 +44645,7 @@
 "74fffec914771c37"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 145 by 30d pnl",
+"note": "rank 149 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -44711,7 +44806,7 @@
 ],
 "funding_lag_ms": 634102,
 "hop": 1,
-"last_account_value": 2001692.745067,
+"last_account_value": 2002869.52587,
 "ledger_cursor": 1796742089303,
 "ledger_edge": [
 "ecb7ee7def000316"
@@ -44792,7 +44887,7 @@
 "ledger_cursor": 1795227115190,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 81 by 30d pnl",
+"note": "rank 90 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -44896,7 +44991,7 @@
 "022d494cd75163af"
 ],
 "ledger_lag_ms": 454323,
-"note": "rank 86 by 30d pnl",
+"note": "rank 83 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -45080,7 +45175,7 @@
 "ledger_cursor": 1795227115190,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 93 by 30d pnl",
+"note": "rank 89 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -45213,13 +45308,13 @@
 ],
 "funding_lag_ms": 895855,
 "hop": 0,
-"last_account_value": 8080035.518787,
+"last_account_value": 8072968.307819,
 "ledger_cursor": 1796789295837,
 "ledger_edge": [
 "aba9c847fb32dadf"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 144 by 30d pnl",
+"note": "rank 142 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -45796,7 +45891,7 @@
 ],
 "funding_lag_ms": 898925,
 "hop": 0,
-"last_account_value": 337551.666621,
+"last_account_value": 336051.666621,
 "ledger_cursor": 1798149962454,
 "ledger_edge": [
 "53c0c8ac936d02ef"
@@ -46628,11 +46723,11 @@
 ],
 "funding_lag_ms": 906788,
 "hop": 0,
-"last_account_value": 956752.526833,
+"last_account_value": 965152.526833,
 "ledger_cursor": 1795042096906,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 49 by 30d pnl",
+"note": "rank 48 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -46685,7 +46780,7 @@
 ],
 "funding_lag_ms": 914939,
 "hop": 1,
-"last_account_value": 786721.105824,
+"last_account_value": 788682.021182,
 "ledger_cursor": 1798464550204,
 "ledger_edge": [
 "e74ed8fa05313b16"
@@ -46909,13 +47004,13 @@
 ],
 "funding_lag_ms": 945228,
 "hop": 0,
-"last_account_value": 14893846.039524,
+"last_account_value": 14877533.445995,
 "ledger_cursor": 1798468828878,
 "ledger_edge": [
 "354c14dee187212f"
 ],
 "ledger_lag_ms": 2111612,
-"note": "rank 20 by 30d pnl",
+"note": "rank 14 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -47104,7 +47199,7 @@
 "funding_edge": [],
 "funding_lag_ms": 0,
 "hop": 0,
-"last_account_value": 7703323.020799,
+"last_account_value": 7703432.926657,
 "note": "HLP parent vault",
 "parent": null,
 "source": "vault"
@@ -47292,7 +47387,7 @@
 ],
 "funding_lag_ms": 952374,
 "hop": 1,
-"last_account_value": 39697.252865,
+"last_account_value": 39547.147665,
 "ledger_cursor": 1797890544903,
 "ledger_edge": [
 "74c4bc2cf5b0e237"
@@ -47348,7 +47443,7 @@
 ],
 "funding_lag_ms": 957606,
 "hop": 0,
-"last_account_value": 207851.6122,
+"last_account_value": 210325.053992,
 "ledger_cursor": 1797860748162,
 "ledger_edge": [
 "1a007f9104e3e6d9"
@@ -47417,7 +47512,7 @@
 ],
 "funding_lag_ms": 1210138,
 "hop": 2,
-"last_account_value": 593564.611219,
+"last_account_value": 593502.038931,
 "ledger_cursor": 1797336654965,
 "ledger_edge": [
 "d30b2aff0f36a46c"
@@ -47546,7 +47641,7 @@
 ],
 "funding_lag_ms": 4811199,
 "hop": 1,
-"last_account_value": 1211923.764931,
+"last_account_value": 1211952.800158,
 "ledger_cursor": 1796475721763,
 "ledger_edge": [
 "1652b544d571c3ff"
@@ -48117,13 +48212,13 @@
 ],
 "funding_lag_ms": 1212180,
 "hop": 0,
-"last_account_value": 875813.570521,
+"last_account_value": 870719.445521,
 "ledger_cursor": 1798035673323,
 "ledger_edge": [
 "aa6d148a4e68dd69"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 22 by 30d pnl",
+"note": "rank 20 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -48658,7 +48753,7 @@
 ],
 "funding_lag_ms": 1223184,
 "hop": 1,
-"last_account_value": 1876538.648567,
+"last_account_value": 1875438.687878,
 "ledger_cursor": 1798120591124,
 "ledger_edge": [
 "095705331bd2c039"
@@ -48728,7 +48823,7 @@
 ],
 "funding_lag_ms": 1227804,
 "hop": 1,
-"last_account_value": 1240029.149091,
+"last_account_value": 1241539.283218,
 "ledger_cursor": 1797930648232,
 "ledger_edge": [
 "890c207ae60e9ac9"
@@ -49123,7 +49218,7 @@
 "c78e1d9a19f8478c"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 146 by 30d pnl",
+"note": "rank 150 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -49315,7 +49410,7 @@
 ],
 "funding_lag_ms": 1259916,
 "hop": 0,
-"last_account_value": 31101221.96047,
+"last_account_value": 31181514.079611,
 "ledger_cursor": 1798470735760,
 "ledger_edge": [
 "123af4e0a4efbd9b"
@@ -49752,7 +49847,7 @@
 ],
 "funding_lag_ms": 1271540,
 "hop": 2,
-"last_account_value": 903703.865211,
+"last_account_value": 917018.772155,
 "ledger_cursor": 1796441190768,
 "ledger_edge": [
 "d6f8b85ddcfae031"
@@ -49806,7 +49901,7 @@
 "af3bbf95496acf61"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 141 by 30d pnl",
+"note": "rank 139 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -49827,13 +49922,13 @@
 ],
 "funding_lag_ms": 1279974,
 "hop": 0,
-"last_account_value": 112846.86729,
+"last_account_value": 123786.76575,
 "ledger_cursor": 1796456822354,
 "ledger_edge": [
 "4a83a4428e188655"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 114 by 30d pnl",
+"note": "rank 126 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -49985,13 +50080,13 @@
 ],
 "funding_lag_ms": 1522084,
 "hop": 0,
-"last_account_value": 3169308.0,
+"last_account_value": 3159740.0,
 "ledger_cursor": 1797550632459,
 "ledger_edge": [
 "52645dfa8826198f"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 88 by 30d pnl",
+"note": "rank 102 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -50112,7 +50207,7 @@
 ],
 "funding_lag_ms": 1530541,
 "hop": 2,
-"last_account_value": 542552.630685,
+"last_account_value": 548446.235723,
 "ledger_cursor": 1797339603107,
 "ledger_edge": [
 "4c4e9651052ef556"
@@ -50782,7 +50877,7 @@
 ],
 "funding_lag_ms": 1536171,
 "hop": 1,
-"last_account_value": 1083101.843991,
+"last_account_value": 1083108.009024,
 "ledger_cursor": 1798097824843,
 "ledger_edge": [
 "d92f4344a1ae0249"
@@ -50808,7 +50903,7 @@
 "0bf80581a41c6338"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 51 by 30d pnl",
+"note": "rank 49 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -50893,7 +50988,7 @@
 "source": "big_trade"
 },
 "0xf447ff9a69a5df096669a4369d43ecf2a2ed45ac": {
-"active": true,
+"active": false,
 "fills_cursor": 1797379980216,
 "fills_edge": [],
 "fills_lag_ms": 0,
@@ -51037,7 +51132,7 @@
 ],
 "funding_lag_ms": 1555226,
 "hop": 1,
-"last_account_value": 437661.452435,
+"last_account_value": 438327.481153,
 "ledger_cursor": 1797901698736,
 "ledger_edge": [
 "97ccc1e2dfc39e2c"
@@ -51219,13 +51314,13 @@
 ],
 "funding_lag_ms": 1566233,
 "hop": 0,
-"last_account_value": 10611488.005986,
+"last_account_value": 10530263.382599,
 "ledger_cursor": 1798409852813,
 "ledger_edge": [
 "8f8f12c195091de3"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 40 by 30d pnl",
+"note": "rank 41 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -51527,7 +51622,7 @@
 "2f30c286ea313a79"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 135 by 30d pnl",
+"note": "rank 141 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -51555,7 +51650,7 @@
 "8e8753308a32c76c"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 89 by 30d pnl",
+"note": "rank 103 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -51644,7 +51739,7 @@
 ],
 "funding_lag_ms": 1581436,
 "hop": 1,
-"last_account_value": 280470.760684,
+"last_account_value": 280750.994165,
 "ledger_cursor": 1798037106790,
 "ledger_edge": [
 "8304172b17f54b72"
@@ -51746,7 +51841,7 @@
 "funding_edge": [],
 "funding_lag_ms": 0,
 "hop": 2,
-"last_account_value": 1222172.116039,
+"last_account_value": 1225890.939624,
 "ledger_cursor": 1798471850909,
 "ledger_edge": [
 "257d957512c79243"
@@ -52035,7 +52130,7 @@
 "ledger_cursor": 1795214990072,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 41 by 30d pnl",
+"note": "rank 38 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -52147,7 +52242,7 @@
 "ledger_cursor": 1795228046175,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 44 by 30d pnl",
+"note": "rank 45 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -52167,7 +52262,7 @@
 "16b4a43b571175bd"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 75 by 30d pnl",
+"note": "rank 71 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -52497,13 +52592,13 @@
 ],
 "funding_lag_ms": 1874121,
 "hop": 0,
-"last_account_value": 10877248.8117,
+"last_account_value": 10945229.424392,
 "ledger_cursor": 1798421678238,
 "ledger_edge": [
 "6eeb79493daa7378"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 36 by 30d pnl",
+"note": "rank 40 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -52627,13 +52722,13 @@
 ],
 "funding_lag_ms": 1891121,
 "hop": 0,
-"last_account_value": 13588748.141863,
+"last_account_value": 13577024.77629,
 "ledger_cursor": 1798136804156,
 "ledger_edge": [
 "ee0ae9bc418dd82d"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 35 by 30d pnl",
+"note": "rank 33 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -52678,7 +52773,7 @@
 ],
 "funding_lag_ms": 1895415,
 "hop": 1,
-"last_account_value": 389137.136127,
+"last_account_value": 393417.275159,
 "ledger_cursor": 1798190290136,
 "ledger_edge": [
 "9a386bc00966d817"
@@ -52769,7 +52864,7 @@
 "ae3a9eb003d10a63"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 123 by 30d pnl",
+"note": "rank 108 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -52908,7 +53003,7 @@
 "ledger_cursor": 1795228359701,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 112 by 30d pnl",
+"note": "rank 110 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -53000,7 +53095,7 @@
 ],
 "funding_lag_ms": 1914921,
 "hop": 0,
-"last_account_value": 5197310.051552,
+"last_account_value": 5231148.859039,
 "ledger_cursor": 1798470960767,
 "ledger_edge": [
 "43906c0c44583926"
@@ -53061,7 +53156,7 @@
 "ledger_cursor": 1795228359701,
 "ledger_edge": [],
 "ledger_lag_ms": 0,
-"note": "rank 34 by 30d pnl",
+"note": "rank 35 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -53139,7 +53234,7 @@
 "47029023d6df6ded"
 ],
 "ledger_lag_ms": 0,
-"note": "rank 30 by 30d pnl",
+"note": "rank 29 by 30d pnl",
 "parent": null,
 "source": "leaderboard"
 },
@@ -53194,11 +53289,13 @@
 },
 "0xffc03f2cfbc0b2dc47e84003800ad296eb6caf0b": {
 "active": true,
-"fills_cursor": 1798464234320,
+"fills_cursor": 1798472002932,
 "fills_edge": [
-"e8f951784cd6fe5e"
+"48c22104f1475196",
+"a68f95db1cb34e1d",
+"ebce40cf85c5dd78"
 ],
-"fills_lag_ms": 231384,
+"fills_lag_ms": 166641,
 "first_seen": 1798447525297,
 "funding_cursor": 1798257600003,
 "funding_edge": [
@@ -53206,7 +53303,7 @@
 ],
 "funding_lag_ms": 0,
 "hop": 0,
-"last_account_value": 2184962.840995,
+"last_account_value": 2184982.962893,
 "ledger_cursor": 1798429341758,
 "ledger_edge": [
 "975856b7fb51e63d"
