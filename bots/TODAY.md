@@ -1,89 +1,94 @@
-# Paper trades, Friday 01 January 2027
+# Paper trades, Saturday 02 January 2027
 
-Written 06:10 India time by code on GitHub. Paper only: nothing was bought or sold. A test, not advice.
+Written 06:15 India time by code on GitHub. Paper only: nothing was bought or sold. A test, not advice.
 
 **Problems today:**
 - Business Standard feed: HTTPError 403: 'Forbidden'
 - Business Standard feed: HTTPError 403: 'Forbidden'
-- Bitcoin news tone: GDELT did not answer HTTPError 429: 'Too Many Requests'
 
-## Indian shares, for the next market open (prices up to 31 Dec)
+## Indian shares, for the next market open (prices up to 01 Jan)
 
 **Buy** (paper), at the opening price:
 
 | Share | Last price | Team score | Chart | Volume | News | Why |
 |---|---|---|---|---|---|---|
-| ETERNAL | ₹417.00 | +84 | +80 | +88 | +78 | high delivery on up days, high volume on up days, 1 month |
+| SUNPHARMA | ₹2,139.00 | +81 | +90 | +90 | +0 | high delivery on up days, high volume on up days, 1 month |
 
 Scores run from -100 to +100.
 
 **Sell** (paper), at the opening price:
 
-- CUPID: fell out of the top 30%
+- TFCILTD: fell out of the top 30%
 
 **Holding now:**
 
 | Share | Bought | At | Now | Result so far, before selling costs |
 |---|---|---|---|---|
-| COFORGE | 2026-12-28 | ₹2,180.00 | ₹2,290.00 | +4.7% |
-| ANGELONE | 2026-12-28 | ₹375.70 | ₹388.80 | +3.2% |
-| BIOCON | 2026-12-28 | ₹417.70 | ₹431.10 | +2.9% |
-| GLENMARK | 2026-12-28 | ₹3,292.80 | ₹3,361.30 | +1.7% |
-| TORNTPHARM | 2026-12-28 | ₹5,115.00 | ₹5,185.00 | +1.0% |
-| LENSKART | 2026-12-28 | ₹711.50 | ₹721.00 | +1.0% |
-| AUROPHARMA | 2026-12-28 | ₹1,921.00 | ₹1,922.60 | -0.3% |
-| PVRINOX | 2026-12-28 | ₹1,609.50 | ₹1,607.50 | -0.5% |
-| TFCILTD | 2026-12-28 | ₹162.00 | ₹99.90 | -38.7% |
-| CUPID | 2026-12-28 | ₹402.00 | ₹198.15 | -51.0% |
+| ANGELONE | 2026-12-28 | ₹375.70 | ₹394.60 | +4.7% |
+| COFORGE | 2026-12-28 | ₹2,180.00 | ₹2,271.20 | +3.8% |
+| LENSKART | 2026-12-28 | ₹711.50 | ₹730.00 | +2.3% |
+| GLENMARK | 2026-12-28 | ₹3,292.80 | ₹3,374.70 | +2.2% |
+| BIOCON | 2026-12-28 | ₹417.70 | ₹427.45 | +2.0% |
+| ETERNAL | 2027-01-01 | ₹414.00 | ₹417.95 | +0.6% |
+| TORNTPHARM | 2026-12-28 | ₹5,115.00 | ₹5,130.00 | -0.0% |
+| PVRINOX | 2026-12-28 | ₹1,609.50 | ₹1,607.60 | -0.5% |
+| AUROPHARMA | 2026-12-28 | ₹1,921.00 | ₹1,913.20 | -0.7% |
+| TFCILTD | 2026-12-28 | ₹162.00 | ₹89.91 | -44.8% |
 
 | Paper account of ₹2,00,000 | Worth now | Since start | Closed trades | Won |
 |---|---|---|---|---|
-| **The team** | ₹1,84,808 | -7.6% | 0 |  |
-| Just holding a Nifty 50 fund | ₹2,00,669 | +0.3% |  |  |
-| Same bots, equal votes, never learning | ₹1,85,367 | -7.3% | 0 |  |
-| Chart bot alone | ₹2,02,324 | +1.2% | 1 | 0% |
-| Volume bot alone | ₹1,83,407 | -8.3% | 1 | 0% |
-| News bot alone | ₹1,99,217 | -0.4% | 1 | 0% |
+| **The team** | ₹1,82,583 | -8.7% | 1 | 0% |
+| Just holding a Nifty 50 fund | ₹2,01,505 | +0.8% |  |  |
+| Same bots, equal votes, never learning | ₹1,83,119 | -8.4% | 1 | 0% |
+| Chart bot alone | ₹2,02,197 | +1.1% | 1 | 0% |
+| Volume bot alone | ₹1,82,934 | -8.5% | 1 | 0% |
+| News bot alone | ₹1,99,495 | -0.3% | 1 | 0% |
 
-**Too early to tell.** 4 of 126 days and 0 of 100 closed trades so far. Not a reason to use real money.
+**Too early to tell.** 5 of 126 days and 1 of 100 closed trades so far. Not a reason to use real money.
 
 **News the bot counted** (the shares above first):
 
-- ETERNAL +0.50: General Updates: Eternal Limited has filed with exchange order received from Additional Commissioner, Chennai North Commissionerate, Tamil N
-- CUPID +0.38: CUPID shares crash: ₹28,550 crore gone in a month 5 lessons for investors after a multibagger rally Mint
-- DATAPATTNS +0.75: Bagging/Receiving of orders/contracts: Data Patterns India Limited has informed the Exchange about Bagging/Receiving of orders/contracts NSE
-- HINDALCO +0.75: Sensex, Nifty open higher; Hindalco jumps nearly 4% BusinessLine
-- POLYCAB +0.75: Polycab ends 8% higher as copper stocks rally on US tariff BusinessLine
-- SBIN +0.75: IPO market 2026: 141 companies raise record ₹1.98 lakh crore; Jio Platforms, NSE, SBI Funds top the list Mint
-- ADANIPOWER +0.50: Adani Power’s ₹2 trillion expansion sparks bonanza for L&T, Bhel, other vendors Mint
-- ADANIENT +0.38: Adani Power and Adani Enterprises among 5 Adani group stocks that surge upto 27% in 2026. Do you hold any of these shares? Economic Times
+- ADANIPORTS -0.75: Stock Market Highlights: Sensex falls 95 points, Nifty ends below 25,300 on 2027's 1st day; Adani Ports, SBI Life drop up to 3% Economic Tim
+- COALINDIA +0.75: Coal India December production rises 8.6% to 82.2 mt; offtake jumps 16.1% BusinessLine
+- FORCEMOT +0.75: Hyundai, Kia, Force Motors mark record growth in CY2026 BusinessLine
+- HYUNDAI +0.75: Hyundai, Kia, Force Motors mark record growth in CY2026 BusinessLine
+- NYKAA -0.75: Resignation of Director/KMP/SMP: FSN E Commerce Ventures Limited has informed the Exchange about Resignation of Director/KMP/SMP NSE filing
+- SBILIFE -0.75: Stock Market Highlights: Sensex falls 95 points, Nifty ends below 25,300 on 2027's 1st day; Adani Ports, SBI Life drop up to 3% Economic Tim
+- SBIN -0.75: Stock Market Highlights: Sensex falls 95 points, Nifty ends below 25,300 on 2027's 1st day; Adani Ports, SBI Life drop up to 3% Economic Tim
+- TCS +0.75: Upcoming dividend, bonus, split in January 2027: TCS, Sheetal Cool Products, Shukra Medtech, more - Check record dates Mint
 
-## Bitcoin ($49,388 at the last daily close)
+## Bitcoin ($47,377 at the last daily close)
 
-**Stay in cash**. Team score -33 of 100: chart -57, volume -31, news -8. It buys above +10 and sells below 0.
+**Stay in cash**. Team score -47 of 100: chart -81, volume -46, news -6. It buys above +10 and sells below 0.
 
 | Paper account of ₹2,00,000 | Worth now | Since start | Closed trades | Won |
 |---|---|---|---|---|
 | **The team** | ₹2,00,000 | +0.0% | 0 |  |
-| Just holding Bitcoin | ₹2,00,068 | +0.0% |  |  |
+| Just holding Bitcoin | ₹1,91,922 | -4.0% |  |  |
 | Same bots, equal votes, never learning | ₹2,00,000 | +0.0% | 0 |  |
 | Chart bot alone | ₹2,00,000 | +0.0% | 0 |  |
 | Volume bot alone | ₹2,00,000 | +0.0% | 0 |  |
 | News bot alone | ₹1,94,397 | -2.8% | 1 | 0% |
 
-**Too early to tell.** 7 of 365 days so far. Not a reason to use real money.
+**Too early to tell.** 8 of 365 days so far. Not a reason to use real money.
 
-World news about Bitcoin has a tone of -1.48 this week against -1.03 this month (higher is better).
+World news about Bitcoin has a tone of -1.39 this week against -1.02 this month (higher is better).
 
 Latest headlines, shown for you and not used in the score:
 
-- Out of Crypto, Into AI: Why Treasury Firms Swapped Tokens for Data Centers, Decrypt
-- Crypto’s New Year’s resolutions: What industry leaders want to see in 2027, Cointelegraph
-- Bitcoin battles for $50K as US stocks fall in last 2026 trading session, Cointelegraph
+- Satoshi-Era Wallets Keep Waking Up. Here's Who Moved Their Bitcoin in 2026, Decrypt
+- Where crypto’s biggest predictions went wrong in 2026, Cointelegraph
+- Bitcoin mining difficulty posts first annual decline as AI reshapes the industry, Cointelegraph
 
 ## Why losing trades lost
 
-No losing trade has closed yet. Each one will get its likely reason here.
+Worked out by code from prices, votes and headlines, so it's the likely reason and not proof.
+
+| Share | Result | Likely reason | What happened | Lesson |
+|---|---|---|---|---|
+| CUPID, 2027-01-01 | -56.2% | One bad day, with bad news that day | 32.2% of the fall came on 2026-12-31, 9 times a normal day. News that day: Cupid sinks 23% on F&O debut, drags linked stocks BusinessLine | Before buying, the price was jumpier than most. Trades like that averaged +4.5% against +4.0% for the rest, not a clear enough gap to act on. |
+
+**All 1 losses so far:** one bad day, with bad news that day: 1.
 
 ## What the bots learned lately
 
@@ -97,5 +102,11 @@ No losing trade has closed yet. Each one will get its likely reason here.
 | 2026-12-25 | bitcoin | votes | chart 32% to 30%, volume 44% to 41%, news 24% to 29%. Recent results after costs decide this. |
 | 2026-12-23 | bitcoin | start | Votes: chart 32%, volume 44%, news 24% |
 | 2026-12-23 | shares | start | Votes: chart 32%, volume 58%, news 10% |
+
+## Last closed trades
+
+| Share | Bought | Sold | Result after costs | Index over the same days | Why sold |
+|---|---|---|---|---|---|
+| CUPID | 2026-12-28 at 402.00 | 2027-01-01 at 178.34 | -56.2% | +0.3% | fell out of the top 30% |
 
 [How it works](README.md) · [Plan](PLAN.md) · [Test on past prices](RESULTS.md) · [All paper trades](paper/trades.csv) · [Why each trade won or lost](paper/reviews.csv) · [Everything learned](paper/learning.csv)
